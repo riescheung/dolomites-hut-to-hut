@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Five days on the northern Alta Via 1, from Lago di Braies to Passo Staulanza, with four mountain-hut nights.">
+  <title>Five days in the Dolomites | Alta Via 1</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="route-map.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f5ed;
+      --stone: #eeeadf;
+      --ink: #232f29;
+      --muted: #4e5c51;
+      --line: #c5c9b9;
+      --forest: #254c3d;
+      --lichen: #e2e9d9;
+      --rust: #853b26;
+      --clay: #f4e5d7;
+      --serif: Georgia, "Palatino Linotype", serif;
+      --sans: "Avenir Next", Avenir, "Gill Sans", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-block-start: 1rem; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 10% 0%, var(--lichen), transparent 53rem), var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 var(--sans);
+    }
+    ::selection { background: var(--forest); color: var(--paper); }
+    a { color: var(--forest); text-underline-offset: .19em; }
+    a:hover { color: var(--rust); }
+    a:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+    p { margin: 0 0 .85rem; max-width: 69ch; }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+    h1 { font-size: clamp(2.9rem, 6.1vw, 5.9rem); }
+    h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+    h3 { font-size: clamp(1.5rem, 2.9vw, 2.4rem); }
+    figure { margin: 0; }
+    .wrap { width: min(100% - 3rem, 74rem); margin-inline: auto; }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      column-gap: 1.5rem;
+      padding-block: .65rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .masthead p { margin: 0; font-weight: 700; }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: .94rem; }
+    .masthead nav a { display: inline-block; padding-block: .65rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding-block: clamp(2.25rem, 5vw, 4rem) 2.3rem;
+    }
+    .lead { margin-block: 1.25rem; max-width: 49ch; font-size: clamp(1rem, 1.6vw, 1.19rem); }
+    .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 14 / 9; object-fit: cover; background: var(--lichen); }
+    figcaption { color: var(--muted); font-size: .84rem; margin-block-start: .5rem; }
+    .photo-credit { font-size: .86rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .6rem 1rem;
+      background: var(--forest);
+      border: 1px solid var(--forest);
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .button:hover { background: var(--ink); color: var(--paper); }
+    .button:focus-visible { outline-offset: 5px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.1rem; }
+    .hero-actions > a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+    .route { padding-block: 1.5rem 1.75rem; border-block: 1px solid var(--line); }
+    .route-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .7rem 1.5rem;
+      margin-block-end: 1rem;
+    }
+    .route-head p, .route > p:last-child { margin: 0; }
+    .route-summary { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .route-stops {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding: 0;
+      margin: 0 0 .9rem;
+    }
+    .route-stops li { position: relative; border-block-start: 2px solid var(--line); }
+    .route-stops li::before {
+      content: "";
+      position: absolute;
+      inset: -.4rem auto auto 0;
+      width: .7rem;
+      height: .7rem;
+      border: 2px solid var(--forest);
+      border-radius: 50%;
+      background: var(--paper);
+      pointer-events: none;
+    }
+    .route-stops li:nth-child(n+2):nth-child(-n+5)::before { background: var(--forest); }
+    .route-stops a {
+      display: block;
+      min-height: 44px;
+      padding: .8rem .75rem .45rem 0;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .route-stops small { display: block; margin-block-end: .3rem; color: var(--muted); font-size: .88rem; font-weight: 500; }
+    .map-picker { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 0 .8rem; }
+    .map-picker[hidden], .map-layout[hidden], .route-stops[hidden] { display: none; }
+    .map-picker button {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 44px;
+      padding: .42rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 650 .93rem/1.25 var(--sans);
+      cursor: pointer;
+    }
+    .map-picker button:hover, .map-picker button[aria-pressed="true"] { background: var(--lichen); border-color: var(--forest); }
+    .map-picker button:focus-visible, .map-stop:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+    .map-swatch { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--stage); flex: 0 0 .6rem; }
+    .map-layout { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(17rem, 1fr); border: 1px solid var(--line); }
+    #trail-map { min-width: 0; height: clamp(460px, 64vh, 610px); background: var(--lichen); font: inherit; z-index: 0; }
+    #trail-map .leaflet-tile-pane { filter: saturate(.67); }
+    #trail-map .leaflet-control-zoom a { color: var(--ink); }
+    #trail-map .leaflet-control-attribution { font-size: 11px; background: var(--paper); }
+    #trail-map .leaflet-tooltip {
+      border-color: var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font: 700 .78rem/1.2 var(--sans);
+    }
+    #trail-map .leaflet-popup-content { font-family: var(--sans); }
+    #trail-map .leaflet-popup-content small { display: block; color: var(--muted); }
+    .map-pin {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: var(--stage);
+      color: white;
+      box-shadow: 0 2px 5px #232f2940;
+      font: 700 12px/1 var(--sans);
+    }
+    #trail-map .map-pin:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+    .map-details { min-width: 0; padding: 1rem 1.15rem; border-inline-start: 1px solid var(--line); background: var(--stone); }
+    .map-details h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+    .map-stage-summary { margin-block: .45rem .6rem; color: var(--muted); font-size: .9rem; }
+    .map-stops { margin: .7rem 0; padding: 0; list-style: none; }
+    .map-stops li { border-block-start: 1px solid var(--line); }
+    .map-stop {
+      display: grid;
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+      align-items: start;
+      gap: .6rem;
+      width: 100%;
+      padding: .52rem 0;
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: start;
+      font: inherit;
+      cursor: pointer;
+    }
+    .map-stop:hover strong { text-decoration: underline; text-underline-offset: .18em; }
+    .map-stop-index {
+      display: grid;
+      place-items: center;
+      width: 1.4rem;
+      height: 1.4rem;
+      margin-block-start: .1rem;
+      border-radius: 50%;
+      background: var(--stage);
+      color: white;
+      font: 700 .73rem/1 var(--sans);
+    }
+    .map-stop strong { display: block; font-size: .95rem; line-height: 1.4; }
+    .map-stop small { display: block; color: var(--muted); font-size: .83rem; line-height: 1.4; }
+    .map-stage-link { display: inline-block; padding-block: .55rem; }
+    .map-caption { margin-block: .75rem 0; color: var(--muted); font-size: .89rem; }
+    .trail-video { padding-block: 1.75rem; border-block-end: 1px solid var(--line); }
+    .trail-video h2 { margin-block-end: .7rem; font-size: clamp(1.85rem, 3.8vw, 2.8rem); }
+    .reel-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1.5rem; margin: 1.05rem 0 0; padding: 0; list-style: none; }
+    .reel-list li { min-width: 0; padding-block-start: .6rem; border-block-start: 1px solid var(--line); }
+    .reel-list a { display: inline-block; padding-block: .35rem; font-weight: 700; }
+    .reel-list p { margin: .3rem 0 0; color: var(--muted); font-size: .91rem; }
+    .context { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; padding-block: 1.75rem; }
+    .context h3 { margin-block-end: .65rem; font-size: 1.43rem; }
+    .context p:last-child { margin: 0; }
+    .context > div { padding: 1.15rem 1.3rem; background: var(--stone); }
+    .context > .camping { background: var(--clay); }
+    .camping h3 { color: var(--rust); }
+    .days { margin-block: 2rem 3.25rem; }
+    .days > p { margin-block: .75rem 1.4rem; color: var(--muted); }
+    .day {
+      display: grid;
+      grid-template-columns: minmax(11rem, .85fr) minmax(0, 2fr);
+      gap: 1.15rem 2.25rem;
+      padding-block: 1.65rem;
+      border-block-start: 1px solid var(--line);
+    }
+    .day:last-child { border-block-end: 1px solid var(--line); }
+    .day:target { background: linear-gradient(100deg, var(--lichen), transparent 58%); }
+    .day h3 { margin-block-end: .7rem; }
+    .day h3 span {
+      display: block;
+      margin-block-start: .48rem;
+      color: var(--forest);
+      font: 700 .89rem/1.35 var(--sans);
+      letter-spacing: .04em;
+    }
+    .metrics { margin-block: 0 .75rem; color: var(--muted); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .day-links { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .93rem; }
+    .day-links a { display: inline-block; padding-block: .45rem; }
+    .day-photo { margin-block: .65rem .4rem; }
+    .day-photo img, .activity-body img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      background: var(--lichen);
+    }
+    .day-photo img { aspect-ratio: 8 / 5; }
+    .day-photo figcaption, .activity-body figcaption { font-size: .79rem; line-height: 1.5; }
+    .schedule { align-self: start; width: 100%; border-collapse: collapse; background: var(--paper); font-size: .94rem; }
+    .schedule th, .schedule td { border: 1px solid var(--line); text-align: start; vertical-align: top; }
+    .schedule thead { background: var(--stone); }
+    .schedule th { padding: .55rem .75rem; }
+    .schedule tbody th { width: 6.25rem; padding-block-start: .73rem; color: var(--forest); }
+    .schedule td { padding: 0; }
+    .schedule .day-meals :is(th, td) { padding: .45rem .75rem; background: var(--lichen); }
+    .meal-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem); align-items: start; gap: .6rem 1rem; }
+    .meal-entry p { margin: 0; }
+    .meal-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--stone); }
+    .meal-photo .ciabatta { object-position: 50% 36%; }
+    .meal-photo figcaption { margin-block-start: .3rem; font-size: .79rem; line-height: 1.5; }
+    .meal-photo figcaption strong { display: block; color: var(--ink); }
+    .activity > summary { min-height: 44px; padding: .65rem .75rem; cursor: pointer; font-weight: 650; }
+    .activity > summary::marker { color: var(--forest); }
+    .activity > summary:hover, .activity[open] > summary { background: var(--stone); }
+    .activity > summary:focus-visible { outline: 2px solid var(--rust); outline-offset: -2px; }
+    .activity-body {
+      display: grid;
+      grid-template-columns: min(42%, 14rem) minmax(0, 1fr);
+      align-items: start;
+      gap: .6rem .9rem;
+      margin: .25rem .5rem .55rem;
+      padding: .65rem;
+      background: var(--lichen);
+    }
+    .activity-body img { aspect-ratio: 3 / 2; }
+    .activity-body .biella-photo { object-position: 50% 80%; }
+    .activity-body p { margin-block-end: .35rem; }
+    .activity-links { display: flex; flex-wrap: wrap; gap: 0 .75rem; font-size: .88rem; }
+    .activity-links a, .night-status > a { padding-block: .25rem; }
+    .booking { margin-block-end: 1.25rem; padding-block: 1.45rem 0; border-block-start: 1px solid var(--line); }
+    .booking h2 { margin-block-end: .7rem; }
+    .booking-checked { color: var(--muted); font-size: .9rem; }
+    .booking-budget { font-variant-numeric: tabular-nums; }
+    .booking-nights { list-style: none; margin: 1.15rem 0; padding: 0; border-block-end: 1px solid var(--line); }
+    .booking-nights li {
+      display: grid;
+      grid-template-columns: minmax(6rem, .52fr) minmax(9rem, .8fr) minmax(0, 2.3fr);
+      gap: .4rem 1rem;
+      padding-block: .85rem;
+      border-block-start: 1px solid var(--line);
+    }
+    .booking-nights li:target { background: var(--lichen); }
+    .night-date { color: var(--forest); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .night-hut { font-weight: 700; }
+    .night-status .night-price { margin: 0 0 .45rem; color: var(--forest); font-variant-numeric: tabular-nums; }
+    .night-status p { margin: .1rem 0 .3rem; color: var(--muted); }
+    .night-status > a { display: inline-block; margin-inline-end: .8rem; }
+    .practical {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2.3rem;
+      margin-block-end: 2.25rem;
+      padding: clamp(1.1rem, 3vw, 2.2rem);
+      background: var(--lichen);
+    }
+    .practical h2 { margin-block-end: .8rem; font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
+    .practical p:last-child { margin-block-end: 0; }
+    .options { padding-block-end: 1.5rem; }
+    .options h2 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); margin-block-end: .8rem; }
+    .options p { max-width: 82ch; }
+    footer { padding-block: 1rem 1.8rem; border-block-start: 1px solid var(--line); color: var(--muted); }
+    footer p { max-width: 83ch; margin-block: .3rem; }
+    .skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-170%); }
+    .skip:focus { transform: none; }
+
+    @media (max-width: 52rem) {
+      .hero { gap: 1.5rem; }
+      .day { grid-template-columns: 1fr; }
+      .day-photo { max-width: 38rem; }
+      .route-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: .75rem; }
+      .map-layout { grid-template-columns: minmax(0, 1fr); }
+      #trail-map { height: clamp(350px, 57vh, 500px); }
+      .map-details { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+    }
+    @media (max-width: 40rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero, .context, .day, .practical { grid-template-columns: 1fr; }
+      .hero { padding-block: 1.9rem 1.5rem; }
+      .hero h1 { max-width: 12ch; }
+      .hero-photo img { aspect-ratio: 16 / 10; }
+      .context { gap: .8rem; }
+      .day { gap: .6rem; }
+      .day-links a { padding-block: .6rem; }
+      .schedule th { padding-inline: .48rem; }
+      .schedule tbody th { width: 4.85rem; }
+      .schedule .day-meals :is(th, td) { padding-inline: .48rem; }
+      .meal-entry { grid-template-columns: minmax(0, 1fr); }
+      .meal-photo { max-width: 16rem; }
+      .activity > summary { padding-inline: .55rem; }
+      .activity-body { grid-template-columns: 1fr; margin-inline: .32rem; padding: .5rem; }
+      .activity-links a, .night-status > a { display: inline-flex; align-items: center; min-height: 44px; }
+      .booking-nights li { grid-template-columns: 5.1rem minmax(0, 1fr); }
+      .night-status { grid-column: 2; }
+      .reel-list { grid-template-columns: 1fr; }
+    }
+    @media print {
+      :root { --ink: #141414; --muted: #343434; --forest: #244536; }
+      body { background: white; font-size: 10pt; }
+      .wrap { width: 100%; }
+      .masthead nav, .button { display: none; }
+      .map-layout[hidden], .map-layout { display: none; }
+      .map-picker[hidden], .map-picker { display: none; }
+      .route-stops[hidden] { display: grid; }
+      .hero, .practical, .context { grid-template-columns: 1fr 1fr; }
+      .hero { padding-block: 1rem; gap: 1rem; }
+      h1 { font-size: 31pt; }
+      h2 { font-size: 20pt; }
+      h3 { font-size: 15pt; }
+      .hero-photo img { max-height: 36mm; }
+      .route-stops { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .route-stops a { min-height: 0; }
+      .route, .context, .day { break-inside: avoid; }
+      .day { grid-template-columns: 1fr 2fr; }
+      .day:target { background: none; }
+      .day-photo img { max-height: 36mm; }
+      .meal-entry { display: block; }
+      .meal-photo { display: none; }
+      .activity::details-content { content-visibility: visible; }
+      .activity > summary { min-height: 0; padding: .25rem .4rem; list-style: none; }
+      .activity-body { display: block; margin: 0; padding: 0 .4rem; background: none; }
+      .activity-body figure, .activity-links { display: none; }
+      .booking-nights li { break-inside: avoid; }
+      .context > div, .practical { background: none; border: 1px solid var(--line); }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip button" href="#main">Skip to itinerary</a>
+  <header class="masthead wrap">
+    <p>Alta Via 1 &middot; Northern section</p>
+    <nav aria-label="Guide sections">
+      <a href="#route">Route map</a>
+      <a href="#days">Day plan</a>
+      <a href="#reels">Route videos</a>
+      <a href="#logistics">What to book</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Five days in the Dolomites.</h1>
+        <p class="lead">Start at Lago di Braies, walk south to Passo Staulanza, and sleep in a different mountain hut each night. No base town, no shuttles between hiking days.</p>
+        <div class="hero-actions">
+          <a class="button" href="#route">See the route by day</a>
+          <a href="#logistics">September 2027 booking check</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Blick_aufs_Tofane-Felsenfenster_in_den_Dolomiten%2C_Tofana_di_Mezzo_und_Tofana_di_Rozes_-_Cinque_Torri_am_Morgen_-_5torri_illuminate_dal_rifugio_Nuvolau_%28cropped%29.jpg/1280px-thumbnail.jpg" width="1280" height="901" alt="Morning light hits the Cinque Torri rock towers below the Tofane cliffs, viewed from Rifugio Nuvolau.">
+        <figcaption>Cinque Torri from Nuvolau, looking over the terrain you cross on Day 4.</figcaption>
+      </figure>
+    </section>
+
+    <section id="route" class="route" aria-labelledby="route-title">
+      <div class="route-head">
+        <h2 id="route-title">The route</h2>
+        <p class="route-summary">~64 km &middot; 5 walking days &middot; 4 hut nights</p>
+      </div>
+      <div id="map-picker" class="map-picker" role="group" aria-label="Choose a day to show on the map" hidden>
+        <button type="button" data-stage="0" aria-pressed="true">All days</button>
+        <button type="button" data-stage="1" aria-pressed="false">Day 1</button>
+        <button type="button" data-stage="2" aria-pressed="false">Day 2</button>
+        <button type="button" data-stage="3" aria-pressed="false">Day 3</button>
+        <button type="button" data-stage="4" aria-pressed="false">Day 4</button>
+        <button type="button" data-stage="5" aria-pressed="false">Day 5</button>
+      </div>
+      <div id="map-layout" class="map-layout" hidden>
+        <div id="trail-map" role="region" aria-label="Interactive map of the northern Alta Via 1" aria-describedby="map-caption"></div>
+        <aside class="map-details" aria-labelledby="map-stage-title">
+          <h3 id="map-stage-title" aria-live="polite">Lago di Braies to Passo Staulanza</h3>
+          <p class="map-stage-summary" id="map-stage-summary">Four mountain huts, walking north to south.</p>
+          <ol class="map-stops" id="map-stops" aria-label="Map stops in walking order"></ol>
+          <a class="map-stage-link" id="map-stage-link" href="#days">Read the day-by-day plan</a>
+        </aside>
+      </div>
+      <ol id="route-fallback" class="route-stops" aria-label="Stops in walking order">
+        <li><a href="#day-1"><small>Trailhead</small>Lago di Braies</a></li>
+        <li><a href="#day-1"><small>Night 1</small>Sennes</a></li>
+        <li><a href="#day-2"><small>Night 2</small>Fanes</a></li>
+        <li><a href="#day-3"><small>Night 3</small>Lagazuoi</a></li>
+        <li><a href="#day-4"><small>Night 4</small>Averau</a></li>
+        <li><a href="#day-5"><small>Day 5 finish</small>Passo Staulanza</a></li>
+      </ol>
+      <p class="map-caption" id="map-caption">Select a day to see its walking route and stops. The lines are simplified for planning, not for navigation. <a href="https://dolomites-guide.com/hiking-map/?hike=alta-via-1">Full Alta Via 1 map</a> (may show different variants).</p>
+    </section>
+
+    <section id="reels" class="trail-video" aria-labelledby="reels-title">
+      <h2 id="reels-title">Watch the route</h2>
+      <p><strong>Closest match:</strong> <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=34s">Prepared Explorer's Alta Via 1 hike</a> (~6.5K views). Days 1 and 2 match our hut stops, and Day 5 also goes from Averau to Staulanza via Passo Giau and Citt&agrave; di Fiume. They sleep at Scotoni on Night 3 and descend through the Lagazuoi tunnels on Day 4; we sleep at Lagazuoi and take the Tofana traverse instead.</p>
+      <p>Jump to <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=34s">Braies to Sennes</a>, <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=230s">Sennes to Fanes</a>, or <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=917s">Averau to Staulanza</a>. For a look at the Day 3 stretch, see <a href="https://www.youtube.com/watch?v=K3cTn9XfOsE&amp;t=526s">The Hiking Journal's Fanes to Lagazuoi chapter</a>.</p>
+      <ul class="reel-list">
+        <li>
+          <a href="https://www.youtube.com/watch?v=5QFsLh3zKis&amp;t=188s">Full-trail film &middot; Abbie Barnes</a>
+          <p>~64K views. Starts at Braies and reaches Staulanza at the end of her fourth day. Her hut stops differ; <a href="https://www.youtube.com/watch?v=5QFsLh3zKis&amp;t=3245s">jump to 54:05</a> for the walk from Scoiattoli to our finish.</p>
+        </li>
+        <li id="reel-day-2">
+          <a href="https://www.instagram.com/reel/DcLS10xsqom/">Day 2 terrain &middot; @ascendjosh</a>
+          <p>Starts at Sennes and stops at Fanes for lunch, just before their overnight hut. We sleep at Fanes.</p>
+        </li>
+        <li id="reel-day-5">
+          <a href="https://www.instagram.com/reel/DOtPgX-DT4e/">Day 5 finish &middot; @straysheepco</a>
+          <p>Same finish at Passo Staulanza, starting at Scoiattoli near Cinque Torri instead of our hut at Averau.</p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="context">
+      <div>
+        <h3>Why five days</h3>
+        <p>Five gets you Braies, the Fanes plateau, a night at Lagazuoi, Cinque Torri and the Mondeval meadows without combining two big stages. For a start after September 12, try <a href="#logistics">September 13&ndash;17, 2027</a> first, subject to beds and trail conditions. This is a summer high route, not a May hike.</p>
+      </div>
+      <div class="camping">
+        <h3>Hut beds, not tent pitches</h3>
+        <p><a href="https://nature-parks.province.bz.it/en/code-of-conduct-for-the-nature-parks">South Tyrol's nature-park rules</a> prohibit planned camping on the opening stages; the exceptional alpine bivouac rule is not a booking workaround. If you want a tent every night, use the <a href="https://www.thehiking.club/av1-dolomites-itineraries">six-day established-campground variant</a> instead. It stays point-to-point but makes valley detours.</p>
+      </div>
+    </div>
+
+    <section id="days" class="days" aria-labelledby="days-title">
+      <h2 id="days-title">Day by day</h2>
+      <p>Breakfast, lunch and dinner are listed before each day's activities. The food photos show examples, not confirmed menus. Lunch is separate from the hut stay: carry food or ask for a packed lunch the night before. Don't rely on a lunch stop being open.</p>
+      <p>Tap an activity to see a photo of the stop, extra trail notes and its map pin. Walking times exclude breaks. No via ferrata is required on these lines in normal summer conditions; expect steep rock, loose scree and some exposure.</p>
+
+      <article id="day-1" class="day" aria-labelledby="day-1-title">
+        <div>
+          <h3 id="day-1-title">Braies to Sennes <span>Day 1 &middot; Sleep at Rifugio Sennes</span></h3>
+          <p class="metrics">9&ndash;10 km &middot; +900&ndash;1,000 m &middot; 4&frac12;&ndash;5&frac12; h</p>
+          <figure class="day-photo">
+            <img src="photos/braies.webp" width="1200" height="717" alt="Forested slopes and a rocky mountain reflected in Lago di Braies." loading="lazy" decoding="async">
+            <figcaption>Lago di Braies &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <div class="day-links">
+            <a href="https://dolomites-guide.com/hiking-dolomites/alta-via-1/#day-1">Route notes</a>
+            <a href="#night-1">Sennes booking status</a>
+          </div>
+        </div>
+        <table class="schedule" aria-labelledby="day-1-title">
+          <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
+          <tbody class="day-meals">
+            <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
+              <p>Eat in Dobbiaco or Villabassa before bus 442. Get food the night before if you're catching an early bus.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-cornetto.webp" width="600" height="450" alt="A flaky Italian pastry next to a small cup of cappuccino." loading="lazy" decoding="async">
+                <figcaption><strong>Example: cornetto and cappuccino</strong><a href="https://commons.wikimedia.org/wiki/File:Cornetto_e_cappuccino.jpg">Ensahequ</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Lunch</th><td><div class="meal-entry">
+              <p>Bring a picnic from town to eat near Rifugio Biella.</p>
+              <figure class="meal-photo">
+                <img class="ciabatta" src="photos/meal-ciabatta.webp" width="600" height="797" alt="A meat-filled ciabatta held in a paper wrapper." loading="lazy" decoding="async">
+                <figcaption><strong>Example: ciabatta to take along</strong><a href="https://commons.wikimedia.org/wiki/File:Meat_ciabatta_Napoli.jpg">MOs810</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Dinner</th><td><div class="meal-entry">
+              <p><a href="https://www.sennes.com/en/tour/the-kitchen/">Order dinner at Sennes</a>; it's separate from the bed-and-breakfast rate.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-mushroom-dumplings.webp" width="600" height="450" alt="A plate of bread dumplings in a creamy forest mushroom sauce." loading="lazy" decoding="async">
+                <figcaption><strong>Example: dumplings with mushrooms</strong><a href="https://commons.wikimedia.org/wiki/File:Semmelkn%C3%B6del_and_forest_mushrooms,_Oestrich.jpg">Gerda Arendt</a> &middot; <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption>
+              </figure>
+            </div></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Morning</th><td><details class="activity">
+              <summary>Start at Lago di Braies and climb to Forcella Sora Forno.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/braies.webp" width="1200" height="717" alt="Lago di Braies seen from the shore with rocky slopes across the water." loading="lazy" decoding="async">
+                  <figcaption>The trailhead lake &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Take bus 442 from Dobbiaco or Villabassa. Walk the west shore, then follow trail 1 to the saddle. Start early: most of the day's ascent is before the pass.</p>
+                  <div class="activity-links"><a href="?day=1&amp;stop=braies#route">Show on day map</a><a href="https://www.prags.bz/en">Braies access</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Midday</th><td><details class="activity">
+              <summary>Stop near Rifugio Biella for lunch.</summary>
+              <div class="activity-body">
+                <figure><img class="biella-photo" src="photos/biella.webp" width="720" height="540" alt="Rifugio Biella below the rock slabs of Croda del Becco." loading="lazy" decoding="async">
+                  <figcaption>Biella below Croda del Becco &middot; <a href="https://commons.wikimedia.org/wiki/File:Croda_del_Becco_and_Rifugio_Biella_202008.jpg">Marie-Lan Ta&yuml; Pamart</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Carry lunch in case the hut isn't serving. From Biella, cross the plateau to Sennes rather than adding the Croda del Becco summit.</p>
+                  <div class="activity-links"><a href="?day=1&amp;stop=biella#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Evening</th><td><details class="activity">
+              <summary>Dinner and the first hut night at Sennes.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/sennes.webp" width="720" height="480" alt="Rifugio Sennes on the open Sennes plateau." loading="lazy" decoding="async">
+                  <figcaption>Rifugio Sennes &middot; <a href="https://commons.wikimedia.org/wiki/File:%C3%9C%C4%87ia_de_S%C3%A9nes_20180820.jpg">Marie-Lan Ta&yuml; Pamart</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Book a bed with breakfast; dinner is ordered separately. Ask about bedding and bring a sleeping-bag liner for dorms.</p>
+                  <div class="activity-links"><a href="?day=1&amp;stop=sennes#route">Show on day map</a><a href="#night-1">Sennes booking status</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article id="day-2" class="day" aria-labelledby="day-2-title">
+        <div>
+          <h3 id="day-2-title">Sennes to Fanes <span>Day 2 &middot; Sleep at Rifugio Fanes</span></h3>
+          <p class="metrics">10&ndash;12 km &middot; +500&ndash;600 m &middot; 4&ndash;4&frac12; h</p>
+          <figure class="day-photo">
+            <img src="photos/fanes.webp" width="1200" height="900" alt="Timber balconies and a terrace at Rifugio Fanes beside the treeline." loading="lazy" decoding="async">
+            <figcaption>Rifugio Fanes &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Fanes_01.JPG">Bbruno</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+          </figure>
+          <div class="day-links">
+            <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-2-en/">Stage map and notes</a>
+            <a href="#night-2">Fanes booking status</a>
+          </div>
+        </div>
+        <table class="schedule" aria-labelledby="day-2-title">
+          <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
+          <tbody class="day-meals">
+            <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
+              <p>At Sennes, included with the bed-and-breakfast stay.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-bread-and-jam.webp" width="600" height="400" alt="Slices of bread with red and apricot jam, butter and a cup of coffee." loading="lazy" decoding="async">
+                <figcaption><strong>Example: bread, jam and coffee</strong><a href="https://commons.wikimedia.org/wiki/File:Petit_d%C3%A9jeuner_fran%C3%A7ais.jpg">Nat</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Lunch</th><td><div class="meal-entry">
+              <p>Eat at <a href="https://www.pederue.it/en">Peder&uuml;</a> if the kitchen is serving, or eat a packed lunch before the climb to Fanes.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-goulash.webp" width="600" height="400" alt="A plate of red goulash with a bread dumpling." loading="lazy" decoding="async">
+                <figcaption><strong>Example: goulash and a dumpling</strong><a href="https://commons.wikimedia.org/wiki/File:Gulasch_nach_der_Klamm_(18829270025).jpg">Jenud</a> &middot; <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Dinner</th><td><div class="meal-entry">
+              <p>At <a href="https://www.rifugiofanes.com/en/cuisine">Fanes</a>. Confirm dinner and next-morning breakfast when you book.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-dumpling-soup.webp" width="600" height="400" alt="Two round speck dumplings in a bowl of broth." loading="lazy" decoding="async">
+                <figcaption><strong>Example: canederli in broth</strong><a href="https://commons.wikimedia.org/wiki/File:Speckkn%C3%B6del_in_Br%C3%BChe.JPG">Benreis</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Morning</th><td><details class="activity">
+              <summary>Cross the Sennes pastures to Fodara Vedla.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/fodara.webp" width="720" height="480" alt="The Fodara Vedla refuge in the alpine hamlet." loading="lazy" decoding="async">
+                  <figcaption>Fodara Vedla &middot; <a href="https://commons.wikimedia.org/wiki/File:Fodara-03.jpg">Fischer.H</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Walk through Fodara Vedla, then descend the steep switchbacks to Peder&uuml;. The published stage linked under the day photo starts one hut earlier, at Biella.</p>
+                  <div class="activity-links"><a href="?day=2&amp;stop=fodara#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Midday</th><td><details class="activity">
+              <summary>Stop at Peder&uuml; before climbing into the Fanes valley.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/pederu.webp" width="720" height="539" alt="The approach road to Rifugio Peder&uuml; beneath steep valley walls." loading="lazy" decoding="async">
+                  <figcaption>Valley floor at Peder&uuml; &middot; <a href="https://commons.wikimedia.org/wiki/File:20050904130DR_Enneberg_(S%C3%BCdtirol)_Rautal_an_der_Peder%C3%BC-H%C3%BCtte.jpg">J&ouml;rg Blobelt</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Eat at Rifugio Peder&uuml; if it's serving, or use a packed lunch. Take trail 7 up the Fanes valley and follow the Fanes signs at the final fork.</p>
+                  <div class="activity-links"><a href="?day=2&amp;stop=pederu#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Evening</th><td><details class="activity">
+              <summary>Arrive at Fanes for dinner and the second hut night.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/fanes.webp" width="1200" height="900" alt="The Fanes hut and its surrounding alpine pasture." loading="lazy" decoding="async">
+                  <figcaption>Rifugio Fanes &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Fanes_01.JPG">Bbruno</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Ask the hut about conditions at Forcella del Lago and order a packed lunch if available. Nearby Lavarella is an alternate, not a second stop to book.</p>
+                  <div class="activity-links"><a href="?day=2&amp;stop=fanes#route">Show on day map</a><a href="#night-2">Fanes booking status</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article id="day-3" class="day" aria-labelledby="day-3-title">
+        <div>
+          <h3 id="day-3-title">Fanes to Lagazuoi <span>Day 3 &middot; Sleep at Rifugio Lagazuoi</span></h3>
+          <p class="metrics">11&ndash;13 km &middot; +1,100&ndash;1,200 m &middot; 5&ndash;6 h</p>
+          <figure class="day-photo">
+            <img src="photos/lagazuoi.webp" width="1152" height="768" alt="Rifugio Lagazuoi on a rocky ridge with layers of Dolomite peaks behind it." loading="lazy" decoding="async">
+            <figcaption>Rifugio Lagazuoi &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Lagazuoi_07-2010_-_panoramio.jpg">adirricor</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+          </figure>
+          <div class="day-links">
+            <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-3-en/">Stage map and notes</a>
+            <a href="#night-3">Lagazuoi booking status</a>
+          </div>
+        </div>
+        <table class="schedule" aria-labelledby="day-3-title">
+          <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
+          <tbody class="day-meals">
+            <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
+              <p>Buffet at Fanes before leaving for Passo di Limo.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-cereal-buffet.webp" width="600" height="353" alt="Open jars of cereal, oats and seeds on a breakfast buffet." loading="lazy" decoding="async">
+                <figcaption><strong>Example: breakfast buffet</strong><a href="https://commons.wikimedia.org/wiki/File:Cereals-Breakfast.jpg">Burkhard M&uuml;cke</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Lunch</th><td><div class="meal-entry">
+              <p>Carry lunch and water for the Forcella del Lago stage. Ask Fanes the night before if they can pack lunch.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-focaccia.webp" width="600" height="399" alt="A tray of focaccia sandwiches topped with herbs." loading="lazy" decoding="async">
+                <figcaption><strong>Example: focaccia for a packed lunch</strong><a href="https://commons.wikimedia.org/wiki/File:Vegetable_Focaccia_Sandwich_-_Rajarhat_-_North_24_Parganas_2013-06-15_0612.JPG">Biswarup Ganguly</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Dinner</th><td><div class="meal-entry">
+              <p>At Lagazuoi. Add dinner when you reserve the bed; it's not included in the bed-and-breakfast rate.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-polenta.webp" width="600" height="400" alt="Soft yellow polenta topped with mushrooms and herbs." loading="lazy" decoding="async">
+                <figcaption><strong>Example: polenta with mushrooms</strong><a href="https://commons.wikimedia.org/wiki/File:Polenta_con_i_funghi_(49653224713).jpg">&#12420;&#12414;&#12375;&#12371;</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Morning</th><td><details class="activity">
+              <summary>Leave early for Passo di Limo and the lake.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/limo.webp" width="720" height="480" alt="Lago di Limo on the high plateau above Fanes." loading="lazy" decoding="async">
+                  <figcaption>Lago di Limo &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Limo,_Parco_Naturale_Fanes_-_Sennes_-_Braies_(BZ).jpg">53cri021</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Walk over Passo di Limo, past Lago di Limo, then onward to the signed 20B turnoff for Forcella del Lago.</p>
+                  <div class="activity-links"><a href="?day=3&amp;stop=limo#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Midday</th><td><details class="activity">
+              <summary>Cross Forcella del Lago and descend to Lago di Lagazuoi.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/lagazuoi-lake.webp" width="720" height="540" alt="Lago di Lagazuoi in a rocky basin below the pass." loading="lazy" decoding="async">
+                  <figcaption>Lago di Lagazuoi &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_lagazuoi_-_panoramio.jpg">Maurizio Ceol</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>The steep, loose descent is the hardest part of the stage. Carry lunch and water. If snow or storms threaten, ask Fanes for a safe alternative before committing to the gully.</p>
+                  <div class="activity-links"><a href="?day=3&amp;stop=forcella#route">Show pass on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Evening</th><td><details class="activity">
+              <summary>Climb to Lagazuoi for dinner and sunset.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/lagazuoi-view.webp" width="720" height="480" alt="Layered mountain silhouettes seen from Rifugio Lagazuoi." loading="lazy" decoding="async">
+                  <figcaption>View from Lagazuoi &middot; <a href="https://commons.wikimedia.org/wiki/File:Panorama_dal_rifugio_Lagazuoi.jpg">Stefo2212</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Allow time for the final climb from the lake on trails 20 and 401. The terrace is at about 2,750 m; check the hut's arrival and dinner cutoffs before you leave Fanes.</p>
+                  <div class="activity-links"><a href="?day=3&amp;stop=lagazuoi#route">Show on day map</a><a href="#night-3">Lagazuoi booking status</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article id="day-4" class="day" aria-labelledby="day-4-title">
+        <div>
+          <h3 id="day-4-title">Lagazuoi to Averau <span>Day 4 &middot; Sleep at Rifugio Averau</span></h3>
+          <p class="metrics">15&ndash;16 km &middot; +500&ndash;650 m &middot; 5&ndash;6 h</p>
+          <figure class="day-photo">
+            <img src="photos/cinque-torri.webp" width="1200" height="800" alt="The Cinque Torri rock towers seen from the west." loading="lazy" decoding="async">
+            <figcaption>Cinque Torri &middot; <a href="https://commons.wikimedia.org/wiki/File:Cinque_Torri_01.jpg">Clemens Stockner</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <div class="day-links">
+            <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-4-en/">Stage map and notes</a>
+            <a href="#night-4">Averau booking status</a>
+          </div>
+        </div>
+        <table class="schedule" aria-labelledby="day-4-title">
+          <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
+          <tbody class="day-meals">
+            <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
+              <p>At Lagazuoi. The hut lists 7&ndash;8 a.m. for September; confirm when booking.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-jam-roll.webp" width="600" height="450" alt="A buttered bread roll spread with rose hip jam." loading="lazy" decoding="async">
+                <figcaption><strong>Example: bread roll with jam</strong><a href="https://commons.wikimedia.org/wiki/File:Rose_hip_jam_on_a_bread_roll.jpg">SKopp</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Lunch</th><td><div class="meal-entry">
+              <p>Order a packed lunch from Lagazuoi the evening before, or detour to Rifugio Dibona if it's serving.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-sandwich.webp" width="600" height="399" alt="A sliced sandwich roll filled with cold cuts and greens." loading="lazy" decoding="async">
+                <figcaption><strong>Example: sandwich for the trail</strong><a href="https://commons.wikimedia.org/wiki/File:Cold_cut_sandwich.jpg">jeffreyw</a> &middot; <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Dinner</th><td><div class="meal-entry">
+              <p>At <a href="https://www.rifugioaverau.it/en/cuisine/the-restaurant/">Averau</a>. Confirm dinner and next-morning breakfast with the hut.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-tagliatelle.webp" width="600" height="800" alt="A plate of flat ribbons of pasta with porcini mushrooms." loading="lazy" decoding="async">
+                <figcaption><strong>Example: tagliatelle with porcini</strong><a href="https://commons.wikimedia.org/wiki/File:Tagliatelle_ai_funghi_da_Luciana,_San_Piero_Patti,_Italia.jpg">Gius.arena</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Morning</th><td><details class="activity">
+              <summary>Traverse below Tofana di Rozes via Col dei Bos.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/col-dei-bos.webp" width="720" height="540" alt="Rocky Dolomites terrain viewed from Forcella Col dei Bos." loading="lazy" decoding="async">
+                  <figcaption>View from Col dei Bos &middot; <a href="https://commons.wikimedia.org/wiki/File:Dalla_forcella_Col_dei_Bos_(Dolomiti_d%27Ampezzo).jpg">Stefano Carati</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Walk via Forcella Travenanzes to Col dei Bos, then take trail 404 below the Tofana. Stay on the hiking trail, not the ferrata or cave detours. Falzarego is the early road exit from Travenanzes.</p>
+                  <div class="activity-links"><a href="?day=4&amp;stop=bos#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Midday</th><td><details class="activity">
+              <summary>Carry lunch or take the short detour to Rifugio Dibona.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/dibona.webp" width="720" height="540" alt="The mountain hut at Rifugio Angelo Dibona." loading="lazy" decoding="async">
+                  <figcaption>Optional lunch hut &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Dibona.jpg">Lorenzo Colombo (Olonia)</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Take 403 toward Dibona. If you skip the hut, continue via 412 and the signed connection to the SR48 crossing at Ra Nona.</p>
+                  <div class="activity-links"><a href="?day=4&amp;stop=dibona#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Afternoon</th><td><details class="activity">
+              <summary>Climb to Scoiattoli and see Cinque Torri.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/cinque-torri.webp" width="1200" height="800" alt="Rock towers of Cinque Torri above the hillside." loading="lazy" decoding="async">
+                  <figcaption>Cinque Torri &middot; <a href="https://commons.wikimedia.org/wiki/File:Cinque_Torri_01.jpg">Clemens Stockner</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>From Ra Nona, take 440 toward Rifugio Scoiattoli. Add the short loop below the towers only if weather and time allow.</p>
+                  <div class="activity-links"><a href="?day=4&amp;stop=torri#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Evening</th><td><details class="activity">
+              <summary>Finish at Averau for the fourth hut night.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/averau.webp" width="720" height="482" alt="Rifugio Averau standing on the high saddle." loading="lazy" decoding="async">
+                  <figcaption>Rifugio Averau &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Averau_2.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>The official stage continues to Nuvolau; our plan stops at Averau. Ask the hut about the signed walking bypass to Passo Giau for the morning.</p>
+                  <div class="activity-links"><a href="?day=4&amp;stop=averau#route">Show on day map</a><a href="#night-4">Averau booking status</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article id="day-5" class="day" aria-labelledby="day-5-title">
+        <div>
+          <h3 id="day-5-title">Averau to Staulanza <span>Day 5 &middot; Finish at Passo Staulanza</span></h3>
+          <p class="metrics">16&ndash;17 km &middot; +450&ndash;600 m &middot; 6&ndash;7 h</p>
+          <figure class="day-photo">
+            <img src="photos/mondeval.webp" width="1200" height="875" alt="Monte Pelmo beyond the little lake on the Mondeval plateau." loading="lazy" decoding="async">
+            <figcaption>Lago delle Baste, Mondeval &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_delle_baste_-_mondeval.jpg">El-turbio</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <div class="day-links">
+            <a href="https://altavia1dolomites.com/alta-via-1-stages/">Giau walking variant</a>
+            <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-6-en/">Staulanza exit (Option 1)</a>
+          </div>
+        </div>
+        <table class="schedule" aria-labelledby="day-5-title">
+          <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
+          <tbody class="day-meals">
+            <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
+              <p>At Averau before the walk to Passo Giau. Confirm the earliest serving time.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-rolls-and-coffee.webp" width="600" height="440" alt="A breakfast table with bread rolls, cups and a coffee pot beside a window." loading="lazy" decoding="async">
+                <figcaption><strong>Example: rolls and coffee</strong><a href="https://commons.wikimedia.org/wiki/File:Fr%C3%BChst%C3%BCck_in_Osterwieck.jpg">Oxfordian Kissuth</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Lunch</th><td><div class="meal-entry">
+              <p>Carry a picnic for Mondeval. Ask Averau the night before if they can pack lunch.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-speck.webp" width="600" height="400" alt="An open sandwich with thin slices of South Tyrolean speck and a pickle." loading="lazy" decoding="async">
+                <figcaption><strong>Example: South Tyrolean speck sandwich</strong><a href="https://commons.wikimedia.org/wiki/File:Speck_sandwich_at_the_Rifugio_Sint_Crusc.jpg">Kritzolina</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+            <tr><th scope="row">Dinner</th><td><div class="meal-entry">
+              <p>After the Staulanza pickup, eat in Cortina if you're stopping there, or at your onward destination.</p>
+              <figure class="meal-photo">
+                <img src="photos/meal-casunziei.webp" width="600" height="450" alt="Half-moon filled pasta arranged on a plate with grated cheese and garnish." loading="lazy" decoding="async">
+                <figcaption><strong>Example: casunziei, beet-filled pasta</strong><a href="https://commons.wikimedia.org/wiki/File:Casunziei_alle_rape_rosse_al_rifugio_Venezia_-_panoramio.jpg">ildirettore</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+              </figure>
+            </div></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Morning</th><td><details class="activity">
+              <summary>Take the walking bypass around Nuvolau to Passo Giau.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/giau.webp" width="720" height="480" alt="The road at Passo Giau crossing an alpine saddle." loading="lazy" decoding="async">
+                  <figcaption>Passo Giau &middot; <a href="https://commons.wikimedia.org/wiki/File:Passo_Giau_SP638.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Take trails 464 and 452, not the ladder-and-cable descent from Rifugio Nuvolau. From the Giau road pass, take 436 up to Forcella Giau.</p>
+                  <div class="activity-links"><a href="?day=5&amp;stop=giau#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Midday</th><td><details class="activity">
+              <summary>Picnic on the Mondeval plateau and cross Forcella Ambrizzola.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/mondeval.webp" width="1200" height="875" alt="A small lake and open terrain on the Mondeval plateau." loading="lazy" decoding="async">
+                  <figcaption>Mondeval plateau &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_delle_baste_-_mondeval.jpg">El-turbio</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Bring lunch. Continue through the meadows to Forcella Ambrizzola, then take 458 and 467 toward Citt&agrave; di Fiume below Monte Pelmo.</p>
+                  <div class="activity-links"><a href="?day=5&amp;stop=mondeval#route">Show on day map</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Afternoon</th><td><details class="activity">
+              <summary>Pass Rifugio Citt&agrave; di Fiume below Monte Pelmo.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/fiume.webp" width="720" height="540" alt="Rifugio Citt&agrave; di Fiume along the walkout below Monte Pelmo." loading="lazy" decoding="async">
+                  <figcaption>Rifugio Citt&agrave; di Fiume &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Citt%C3%A0_di_Fiume_2.jpg">Triedros</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Keep walking for the five-day plan. If you want a sixth day, this is the extra hut to book; move the pickup to the following morning.</p>
+                  <div class="activity-links"><a href="?day=5&amp;stop=fiume#route">Show on day map</a><a href="#variants">Six-day option</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+            <tr><th scope="row">Finish</th><td><details class="activity">
+              <summary>Walk out to Passo Staulanza and meet the driver.</summary>
+              <div class="activity-body">
+                <figure><img src="photos/staulanza.webp" width="720" height="452" alt="View of Monte Civetta from Passo Staulanza." loading="lazy" decoding="async">
+                  <figcaption>View from Staulanza &middot; <a href="https://commons.wikimedia.org/wiki/File:Monte_Civetta_from_Passo_Staulanza.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>Allow around 90 minutes from Citt&agrave; di Fiume on trail 472. Meet at Rifugio Passo Staulanza, not at the lower Citt&agrave; di Fiume trailhead car park.</p>
+                  <div class="activity-links"><a href="?day=5&amp;stop=staulanza#route">Show on day map</a><a href="https://www.staulanza.it/">Pickup location</a></div>
+                </div>
+              </div>
+            </details></td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section id="logistics" class="booking" aria-labelledby="booking-title">
+      <h2 id="booking-title">What to book</h2>
+      <p><strong>Try September 13&ndash;17, 2027.</strong> That's four hut nights, with no bed needed at Staulanza on Day 5. If the 13th is flexible, ask about September 20&ndash;24 as a backup and confirm that every hut is still serving overnight guests.</p>
+      <p class="booking-checked">Checked <time datetime="2026-12-06">December 6, 2026</time> for three adults. No four-night chain is confirmed. No online offer or a disabled date is not proof that a hut is sold out.</p>
+      <p class="booking-budget"><strong>Four-night dorm budget: about $393 per person, or $1,179 for three.</strong> Includes breakfast after each hut night and dinner at Fanes, Lagazuoi and Averau. Add dinner at Sennes, lunches, drinks, local taxes and transport.</p>
+      <p class="booking-checked">Prices are per adult, per night in USD. Totals use the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html">ECB rate on December 4, 2026</a> (&euro;1 = $1.0801) before rounding. Sennes is the only summer 2027 rate I could verify; the other figures are for budgeting, not quotes.</p>
+      <p id="room-split"><strong>Room split for three (2 + 1):</strong> In one enquiry per hut, ask for two beds together and a private room for one person. A bed in a different dorm still comes with roommates. This split isn't confirmed for these dates, and the dorm budget doesn't include a private room. Ask for the total price and confirm the room split before paying.</p>
+      <ol class="booking-nights" aria-label="Hut nights in order">
+        <li id="night-1">
+          <div class="night-date"><time datetime="2027-09-13">Sep 13</time><br>Night 1</div>
+          <div class="night-hut">Rifugio Sennes</div>
+          <div class="night-status">
+            <p class="night-price"><strong>About $64</strong> (&euro;59) for a dorm bed and breakfast. Dinner is separate. Published summer 2027 rate.</p>
+            <strong>Request only</strong>
+            <p>September 13 falls within the published June 6&ndash;October 2 season. The hut takes enquiries and does not show live beds.</p>
+            <p><strong>2 + 1:</strong> Sennes lists rooms and dorms, but no dedicated single. Ask whether one guest can have a room to themselves.</p>
+            <a href="https://www.sennes.com/en/contact/">Request Sennes beds</a>
+            <a href="https://www.sennes.com/en/tour/the-rooms/">Season and rates</a>
+          </div>
+        </li>
+        <li id="night-2">
+          <div class="night-date"><time datetime="2027-09-14">Sep 14</time><br>Night 2</div>
+          <div class="night-hut">Rifugio Fanes</div>
+          <div class="night-status">
+            <p class="night-price"><strong>About $103</strong> (&euro;95) for a dorm bed, dinner and breakfast. <a href="https://altavia1dolomites.com/alta-via-1-cost/#list-of-2026-prices-for-alta-via-1-huts">2026 planning rate</a>.</p>
+            <strong>No online offer for three adults</strong>
+            <p>The one-night search for three adults in one room returned no offer for September 14 or 21. Nearby Lavarella also showed no offer for three in one room on September 14.</p>
+            <p><strong>2 + 1:</strong> Fanes lists a <a href="https://www.rifugiofanes.com/en/rates-request/prices-conditions">single room with a shared bathroom</a>. Separate searches for one and two adults also showed no offers for September 14. Ask directly for the single plus two beds together.</p>
+            <a href="https://www.rifugiofanes.com/en/booking">Fanes calendar</a>
+            <a href="https://www.rifugiofanes.com/en/rates-request/request-reservation/">Enquire with Fanes</a>
+            <a href="https://lavarella.it/en/book-online">Check Lavarella beds</a>
+          </div>
+        </li>
+        <li id="night-3">
+          <div class="night-date"><time datetime="2027-09-15">Sep 15</time><br>Night 3</div>
+          <div class="night-hut">Rifugio Lagazuoi</div>
+          <div class="night-status">
+            <p class="night-price"><strong>About $130</strong> (&euro;120) for a dorm bed with breakfast and dinner: about $92 for bed and breakfast plus $38 for dinner. Published summer 2026 tariff.</p>
+            <strong>No September beds shown online</strong>
+            <p>The calendar marks all of September closed, and the rates page still lists summer 2026 and winter 2027. Ask whether September booking has opened.</p>
+            <p><strong>2 + 1:</strong> No single is listed. Ask if one person can book a twin or double for sole use. The summer 2026 rate was about $270&ndash;$281 per room (&euro;250&ndash;260), including breakfast but not dinner.</p>
+            <a href="https://rifugiolagazuoi.com/EN/disponibilita.php#TabDisp">Lagazuoi availability</a>
+            <a href="https://rifugiolagazuoi.com/EN/p2-Overnight-stay-in-the-Rifugio">Published rates</a>
+            <a href="mailto:info@rifugiolagazuoi.com">Email Lagazuoi</a>
+          </div>
+        </li>
+        <li id="night-4">
+          <div class="night-date"><time datetime="2027-09-16">Sep 16</time><br>Night 4</div>
+          <div class="night-hut">Rifugio Averau</div>
+          <div class="night-status">
+            <p class="night-price"><strong>About $97</strong> (&euro;90) for a dorm bed, dinner and breakfast. <a href="https://altavia1dolomites.com/alta-via-1-cost/#list-of-2026-prices-for-alta-via-1-huts">2026 planning rate</a>.</p>
+            <strong>September dates disabled</strong>
+            <p>The online calendar did not let me select September 16 or 23. Ask when autumn beds are released. If Averau can't take you, try Scoiattoli near Cinque Torri and adjust the start of Day 5.</p>
+            <p><strong>2 + 1:</strong> Averau lists a <a href="https://www.rifugioaverau.it/en/sleep/">private two-bed bunk room</a>. Ask if one person can reserve it, and what the whole room would cost.</p>
+            <a href="https://rifugioaverau.bukly.com/booking">Averau calendar</a>
+            <a href="mailto:rifugioaverau@gmail.com">Email Averau</a>
+            <a href="https://www.rifugioscoiattoli.it/booking/eng/">Check Scoiattoli</a>
+          </div>
+        </li>
+      </ol>
+      <p><strong>Booking order:</strong> Ask Lagazuoi and Averau first, get all four nights confirmed, then pay for nonrefundable transport. Check dinner and breakfast, arrival cutoff, bedding, deposit and cancellation terms with each hut. No bookings or enquiries have been sent.</p>
+    </section>
+
+    <section class="practical" aria-label="Transport and trail preparation">
+      <div>
+        <h2>Transport to arrange</h2>
+        <p><strong>Start:</strong> Optional hotel in Dobbiaco or Villabassa on September 12, then bus 442 to Lago di Braies. Check the <a href="https://www.prags.bz/en">official Braies access page</a> for the 2027 timetable and whether you need an advance ticket.</p>
+        <p><strong>Finish:</strong> Prebook a September 17 pickup at <a href="https://www.staulanza.it/">Rifugio Passo Staulanza</a>, not the lower trailhead. Arrange a transfer to Cortina (for the <a href="https://www.cortinaexpress.it/en/">coach toward Venice</a>) or to a rail station; leave a buffer for the hike.</p>
+      </div>
+      <div>
+        <h2>Before you leave</h2>
+        <p>Pack a hut liner, grippy footwear, waterproofs, warm layers, a headlamp, cash and offline trail maps. Mid-September can bring early snow or ice on the passes. Check trail conditions with the huts, especially before crossing Forcella del Lago on Day 3.</p>
+      </div>
+    </section>
+
+    <section id="variants" class="options" aria-labelledby="options-title">
+      <h2 id="options-title">If you have four or six days</h2>
+      <p><strong>Four days:</strong> Exit on Day 4 at Passo Falzarego after the Lagazuoi night. Use the signed 402 walking descent from Forcella Travenanzes in suitable conditions, or the cable car if operating. You'll miss Cinque Torri and Mondeval.</p>
+      <p><strong>Six days:</strong> Stop at <a href="https://rifugiocittadifiume.it/prenota/">Rifugio Citt&agrave; di Fiume</a> on Day 5 for a fifth hut night, then walk trail 472 to the same pickup point the next morning. Pick this if you'd rather linger at Mondeval than watch the clock for a transfer.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Route references: <a href="https://www.prenotarifugi.cai.it/itinerario/alta-via-n-1-dolomiti/">Club Alpino Italiano</a>, <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-4-en/">Dolomiti Cortina</a> and <a href="https://altavia1dolomites.com/alta-via-1-stages/">Alta Via 1 Dolomites stage notes</a>. Check current conditions, dates and maps before departure.</p>
+    <p class="photo-credit">Cover: <a href="https://commons.wikimedia.org/wiki/File:Blick_aufs_Tofane-Felsenfenster_in_den_Dolomiten,_Tofana_di_Mezzo_und_Tofana_di_Rozes_-_Cinque_Torri_am_Morgen_-_5torri_illuminate_dal_rifugio_Nuvolau_(cropped).jpg">Madame74, Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &middot; displayed cropped.</p>
+    <p class="photo-credit">Day, activity and meal photos are from Wikimedia Commons, resized and displayed cropped. Each caption links to the original and its license.</p>
+  </footer>
+</body>
+</html>

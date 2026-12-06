@@ -11,7 +11,7 @@ const trailStops = {
   limo: { name: 'Passo di Limo', note: 'Pass above Rifugio Fanes', point: [46.60936, 12.01531] },
   forcella: { name: 'Forcella del Lago', note: 'Steep descent on trail 20B', point: [46.55660, 12.00627] },
   lagolagazuoi: { name: 'Lago di Lagazuoi', note: 'Lake below the pass', point: [46.55166, 12.00491] },
-  lagazuoi: { name: 'Rifugio Lagazuoi', note: 'Night 3 at about 2,750 m', point: [46.52785, 12.00796] },
+  lagazuoi: { name: 'Rifugio Lagazuoi', note: 'Night 3 at about 9,000 ft', point: [46.52785, 12.00796] },
   travenanzes: { name: 'Forcella Travenanzes', note: 'Falzarego exit branches off here', point: [46.53091, 12.01997] },
   bos: { name: 'Col dei Bos', note: 'Traverse below Tofana di Rozes', point: [46.53356, 12.03547] },
   dibona: { name: 'Rifugio Dibona', note: 'Optional lunch detour', point: [46.53245, 12.06973] },
@@ -140,7 +140,7 @@ function initTrailMap(L) {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
-  L.control.scale({ imperial: false }).addTo(map);
+  L.control.scale({ metric: false }).addTo(map);
   const markings = L.layerGroup().addTo(map);
   const overview = [trailStages[0].stops[0], ...trailStages.map(stage => stage.stops.at(-1))];
   const fitOptions = { padding: [35, 30], maxZoom: 14, animate: false };

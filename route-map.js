@@ -5,25 +5,90 @@ const trailStops = {
   forno: { name: 'Forcella Sora Forno', note: 'First high pass', point: [46.66760, 12.08320] },
   biella: { name: 'Rifugio Biella', note: 'Lunch stop below Croda del Becco', point: [46.66570, 12.08454] },
   sennes: { name: 'Rifugio Sennes', note: 'Night 1 on the Sennes plateau', point: [46.65353, 12.05950] },
-  fodara: { name: 'Fodara Vedla', note: 'Mountain hamlet above the descent', point: [46.63612, 12.05998] },
+  fodara: { name: 'Fodara Vedla', note: 'Mountain hamlet above the descent', point: [46.63564, 12.06096] },
   pederu: { name: 'Peder\u00fc', note: 'Lunch or water stop on the valley floor', point: [46.63891, 12.04169] },
   fanes: { name: 'Rifugio Fanes', note: 'Night 2', point: [46.61227, 12.01403] },
+  lavarella: { name: 'Rifugio Lavarella', point: [46.61123, 12.00699] },
   limo: { name: 'Passo di Limo', note: 'Pass above Rifugio Fanes', point: [46.60936, 12.01531] },
   forcella: { name: 'Forcella del Lago', note: 'Steep descent on trail 20B', point: [46.55660, 12.00627] },
   lagolagazuoi: { name: 'Lago di Lagazuoi', note: 'Lake below the pass', point: [46.55166, 12.00491] },
   lagazuoi: { name: 'Rifugio Lagazuoi', note: 'Night 3 at about 9,000 ft', point: [46.52785, 12.00796] },
   travenanzes: { name: 'Forcella Travenanzes', note: 'Falzarego exit branches off here', point: [46.53091, 12.01997] },
   bos: { name: 'Col dei Bos', note: 'Traverse below Tofana di Rozes', point: [46.53356, 12.03547] },
-  dibona: { name: 'Rifugio Dibona', note: 'Optional lunch detour', point: [46.53245, 12.06973] },
+  dibona: { name: 'Rifugio Dibona', note: 'Optional lunch detour', point: [46.53240, 12.06991] },
   ranona: { name: 'Ra Nona', note: 'Cross SR48 and pick up trail 440', point: [46.51914, 12.02752] },
-  torri: { name: 'Scoiattoli / Cinque Torri', note: 'Optional loop below the towers', point: [46.50809, 12.04661] },
+  torri: { name: 'Rifugio Scoiattoli', note: 'Optional loop below Cinque Torri', point: [46.50809, 12.04661] },
   averau: { name: 'Rifugio Averau', note: 'Night 4', point: [46.49958, 12.04044] },
+  croda: { name: 'Rifugio Croda da Lago', point: [46.48652, 12.10574] },
   giau: { name: 'Passo Giau', note: 'Road pass reached on the 452 walking bypass', point: [46.48252, 12.05367] },
   mondeval: { name: 'Mondeval', note: 'Meadows after Forcella Giau', point: [46.46992, 12.08854] },
   ambrizzola: { name: 'Forcella Ambrizzola', note: 'Turn south toward Monte Pelmo', point: [46.46881, 12.10769] },
   fiume: { name: 'Citt\u00e0 di Fiume', note: 'Optional fifth hut night on the six-day plan', point: [46.43696, 12.12248] },
   staulanza: { name: 'Passo Staulanza', note: 'Finish and prearranged pickup at the rifugio', point: [46.42106, 12.10433] }
 };
+
+// First hut in each group is the original overnight stop. Alternatives are
+// locations, not waypoints to splice into the walking lines.
+const hutNights = [
+  [
+    {
+      key: 'sennes', appeal: 'Open plateau',
+      stay: 'Views across the Sennes plateau and a shorter first day than Fodara. Ask for a room with its own shower. Breakfast is included, dinner is separate.',
+      url: 'https://www.sennes.com/en/contact/'
+    },
+    {
+      key: 'fodara', appeal: 'South Tyrolean cooking',
+      stay: 'Walk about 1.3 mi farther on Day 1 and save that distance on Day 2. The family serves a seasonal dinner. Private rooms have their own bathrooms; bunk rooms share.',
+      url: 'https://www.fodara.it/en'
+    },
+    {
+      key: 'biella', appeal: 'Shortest first day',
+      stay: 'Stop below Croda del Becco about an hour before Sennes. Expect shared rooms and bathrooms, and an extra hour of walking the next morning.',
+      url: 'https://rifugiobiella.it/en/contact/'
+    }
+  ],
+  [
+    {
+      key: 'fanes', appeal: 'Private bath option',
+      stay: 'A Ladin dinner and a breakfast buffet. The Piz Stiga offer was one room for three with a private bathroom. Check the third bed before paying.',
+      url: 'https://www.rifugiofanes.com/en/booking'
+    },
+    {
+      key: 'lavarella', appeal: 'Three-bed rooms and a brewery',
+      stay: 'Stay on the same plateau with little change to the hike. Ask about a three-bed room. For dorms, add each bed separately in the booking form.',
+      url: 'https://lavarella.it/en/book-online'
+    }
+  ],
+  [
+    {
+      key: 'lagazuoi', appeal: 'Sunset at 9,000 ft',
+      stay: 'On a clear evening you can watch the sun set over layers of peaks from the terrace. Even private rooms share bathrooms, and hot showers cost extra.',
+      url: 'https://rifugiolagazuoi.com/EN/disponibilita.php#TabDisp'
+    },
+    {
+      key: 'dibona', appeal: 'Below the Tofana cliffs',
+      stay: 'Going via Lagazuoi adds roughly 4 mi to Day 3, including the rocky traverse. Check daylight and dinner time. If a room is empty, ask about blocking the spare bunks for privacy.',
+      url: 'https://www.rifugiodibona.app/en'
+    }
+  ],
+  [
+    {
+      key: 'averau', appeal: 'Dinner on the saddle',
+      stay: 'The pick for local pasta, a long wine list and breakfast facing the peaks. Some rooms have private bathrooms. The original walk continues to Passo Giau.',
+      url: 'https://www.rifugioaverau.it/en/sleep/'
+    },
+    {
+      key: 'croda', appeal: 'Lakeside sunrise and sauna',
+      stay: 'Dorms sleep 6, 9 or 15. The route from Cinque Torri via Lake Federa skips Passo Giau and Mondeval, rejoining at Forcella Ambrizzola. Replan Days 4 and 5 before booking.',
+      url: 'https://www.crodadalago.it/en/booking/'
+    },
+    {
+      key: 'torri', appeal: 'Front row at Cinque Torri', photo: 'cinque-torri',
+      stay: 'Stop at the rock towers before the climb to Averau. That climb moves to Day 5 if you follow the original walk. The hut offered a waitlist, not three beds.',
+      url: 'https://www.rifugioscoiattoli.it/booking/eng/'
+    }
+  ]
+];
 
 // Simplified from OSM's Alta Via 1 and signed trail relations, including the
 // Day 4 Tofana traverse and the Day 5 hiking bypass (464/452) and exit (472).
@@ -133,7 +198,11 @@ function initTrailMap(L) {
   const title = document.getElementById('map-stage-title');
   const summary = document.getElementById('map-stage-summary');
   const details = document.getElementById('map-stage-link');
+  const compare = document.getElementById('map-compare');
+  const hutDetail = document.getElementById('map-hut-detail');
+  const hutLink = document.getElementById('map-hut-link');
   const buttons = [...picker.querySelectorAll('[data-stage]')];
+  const nights = [...picker.querySelectorAll('[data-night]')];
   const map = L.map('trail-map', { scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 1 });
 
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -143,45 +212,67 @@ function initTrailMap(L) {
   L.control.scale({ metric: false }).addTo(map);
   const markings = L.layerGroup().addTo(map);
   const overview = [trailStages[0].stops[0], ...trailStages.map(stage => stage.stops.at(-1))];
-  const fitOptions = { padding: [35, 30], maxZoom: 14, animate: false };
   const stacked = window.matchMedia('(max-width: 52rem)');
-  let currentDay = null;
+  let currentDay = 0;
   let currentStop = null;
+  let currentHut = null;
+  let bounds;
 
-  for (const [i, button] of buttons.entries()) {
-    if (i) {
+  function fitMap() {
+    map.invalidateSize({ pan: false });
+    map.fitBounds(bounds, { padding: currentHut ? [66, 72] : [35, 30], maxZoom: 14, animate: false });
+  }
+
+  function mapUrl(selection) {
+    const url = new URL(location.href);
+    for (const key of ['day', 'stop', 'hut']) {
+      if (selection[key]) url.searchParams.set(key, selection[key]);
+      else url.searchParams.delete(key);
+    }
+    url.hash = 'route';
+    return url;
+  }
+
+  function remember() {
+    if (location.protocol === 'file:') return;
+    const selection = currentHut ? { hut: currentHut } : { day: currentDay, stop: currentStop };
+    history.replaceState(null, '', mapUrl(selection));
+  }
+
+  for (const button of [...buttons, ...nights]) {
+    const number = Number(button.dataset.stage || button.dataset.night);
+    if (number) {
       const swatch = document.createElement('span');
       swatch.className = 'map-swatch';
-      swatch.style.setProperty('--stage', trailStages[i - 1].color);
+      swatch.style.setProperty('--stage', trailStages[number - 1].color);
       swatch.setAttribute('aria-hidden', 'true');
       button.prepend(swatch);
     }
     button.addEventListener('click', () => {
-      render(i);
-      if (location.protocol !== 'file:') {
-        const url = new URL(location.href);
-        if (i) url.searchParams.set('day', i);
-        else url.searchParams.delete('day');
-        url.searchParams.delete('stop');
-        url.hash = 'route';
-        history.replaceState(null, '', url);
-      }
+      if (button.dataset.night) showHuts(number);
+      else showDay(number);
+      remember();
     });
   }
+  compare.addEventListener('click', () => {
+    if (currentHut) showDay(currentDay, currentStop);
+    else showHuts(Math.min(currentDay || 1, hutNights.length));
+    remember();
+  });
 
-  function render(day, selectedStop = null) {
-    currentDay = day;
-    currentStop = selectedStop;
-    const stage = trailStages[day - 1];
-    const visible = stage ? [stage] : trailStages;
-    const keys = stage ? stage.stops : overview;
-    buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === day)));
+  function drawRoute(visible, night = 0) {
+    const comparing = Boolean(night);
+    picker.classList.toggle('comparing', comparing);
+    layout.classList.toggle('comparing', comparing);
+    picker.setAttribute('aria-label', comparing ? 'Compare huts by night' : 'Choose a day to show on the map');
+    list.setAttribute('aria-label', comparing ? `Night ${night} huts` : 'Map stops in walking order');
+    compare.querySelector('span').textContent = comparing ? 'Back to route' : 'Compare huts';
+    buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === currentDay)));
+    nights.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i + 1 === night)));
+    hutDetail.hidden = hutLink.hidden = !comparing;
+    summary.hidden = comparing;
     markings.clearLayers();
     list.replaceChildren();
-
-    const bounds = L.latLngBounds(visible.flatMap(leg => leg.line));
-    for (const key of keys) bounds.extend(trailStops[key].point);
-    map.fitBounds(bounds, fitOptions);
 
     for (const leg of visible) {
       L.polyline(leg.line, { color: '#fffdf6', weight: 8, interactive: false }).addTo(markings);
@@ -189,6 +280,120 @@ function initTrailMap(L) {
     for (const leg of visible) {
       L.polyline(leg.line, { color: leg.color, weight: 5, interactive: false }).addTo(markings);
     }
+  }
+
+  function addStopRow(index, name, note, color, onClick) {
+    const row = document.createElement('li');
+    const button = document.createElement('button');
+    const text = document.createElement('span');
+    const heading = document.createElement('strong');
+    const description = document.createElement('small');
+    button.type = 'button';
+    button.className = 'map-stop';
+    button.style.setProperty('--stage', color);
+    heading.textContent = name;
+    description.textContent = note;
+    text.append(heading, description);
+    button.append(index, text);
+    button.addEventListener('click', onClick);
+    row.append(button);
+    list.append(row);
+    return button;
+  }
+
+  function showHuts(night, selected = hutNights[night - 1][0].key) {
+    const choices = hutNights[night - 1];
+    currentHut = selected;
+    const color = trailStages[night - 1].color;
+    const [arrival, departure] = document.querySelectorAll(`#night-${night} time`);
+    drawRoute(trailStages, night);
+    title.textContent = `Night ${night} \u00b7 ${arrival.textContent}\u2013${departure.textContent}`;
+    details.href = `#night-${night}`;
+    details.textContent = `Night ${night} plan`;
+    bounds = L.latLngBounds(choices.map(hut => trailStops[hut.key].point));
+    fitMap();
+
+    const controls = new Map();
+    function select(hut, userAction = true) {
+      currentHut = hut.key;
+      for (const [key, { icon, button }] of controls) {
+        icon.setAttribute('aria-pressed', String(key === currentHut));
+        button.setAttribute('aria-pressed', String(key === currentHut));
+      }
+      // Reuse the guide's credited figures rather than keeping a second photo catalog.
+      const source = `img[src="photos/${hut.photo || hut.key}.webp"]`;
+      const image = document.querySelector(`.day ${source}`) ||
+        document.getElementById('extra-hut-photos').content.querySelector(source);
+      const note = document.createElement('p');
+      const lead = document.createElement('strong');
+      lead.textContent = `${hut === choices[0] ? 'Original' : 'Alternative'}: ${hut.appeal}. `;
+      note.append(lead, hut.stay);
+      hutDetail.replaceChildren(image.closest('figure').cloneNode(true), note);
+      hutLink.href = hut.url;
+      hutLink.textContent = `${controls.get(hut.key).name} booking`;
+      if (userAction) remember();
+    }
+
+    for (const [i, hut] of choices.entries()) {
+      const stop = trailStops[hut.key];
+      const name = stop.name.replace(/^Rifugio /, '');
+      const symbol = document.createElement('span');
+      symbol.className = i ? 'map-pin alternative' : 'map-pin';
+      if (i) symbol.append(compare.querySelector('.hut-icon').cloneNode(true));
+      else symbol.textContent = night;
+      const label = document.createElement('span');
+      label.className = 'hut-label';
+      label.textContent = name;
+      const above = stop.point[0] === bounds.getNorth();
+      const marker = L.marker(stop.point, {
+        icon: L.divIcon({
+          className: above ? 'map-hut-pin label-above' : 'map-hut-pin',
+          html: symbol,
+          iconSize: [44, 56],
+          iconAnchor: [22, above ? 41 : 15]
+        })
+      }).addTo(markings);
+      const icon = marker.getElement();
+      icon.append(label);
+      icon.style.setProperty('--stage', color);
+      icon.setAttribute('aria-label', `${name}, ${i ? 'alternative' : 'original'} for Night ${night}`);
+      marker.on('click', () => select(hut));
+      icon.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ' || event.code === 'Space') {
+          event.preventDefault();
+          select(hut);
+        }
+      });
+
+      const index = symbol.cloneNode(true);
+      index.classList.replace('map-pin', 'map-stop-index');
+      index.setAttribute('aria-hidden', 'true');
+      const note = `${i ? 'Alternative' : 'Original'} \u00b7 ${hut.appeal}`;
+      const button = addStopRow(index, name, note, color, () => {
+        select(hut);
+        map.panInside(stop.point, { padding: [60, 55], animate: false });
+      });
+      controls.set(hut.key, { icon, button, name });
+    }
+    select(choices.find(hut => hut.key === selected), false);
+  }
+
+  function nightFor(key) {
+    return hutNights.findIndex(group => group.some(hut => hut.key === key)) + 1;
+  }
+
+  function showDay(day, selectedStop = null) {
+    currentDay = day;
+    currentStop = selectedStop;
+    currentHut = null;
+    const stage = trailStages[day - 1];
+    const visible = stage ? [stage] : trailStages;
+    const keys = stage ? stage.stops : overview;
+    drawRoute(visible);
+    bounds = L.latLngBounds(visible.flatMap(leg => leg.line));
+    for (const key of keys) bounds.extend(trailStops[key].point);
+    fitMap();
+    let selectedMarker;
 
     for (const [i, key] of keys.entries()) {
       const stop = trailStops[key];
@@ -215,35 +420,42 @@ function initTrailMap(L) {
       const note = document.createElement('small');
       note.textContent = stop.note;
       popup.append(name, note);
+      const night = nightFor(key);
+      if (night) {
+        const link = document.createElement('a');
+        link.className = 'map-compare-link';
+        link.href = mapUrl({ hut: key });
+        link.textContent = `Compare Night ${night} huts`;
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          showHuts(night, key);
+          remember();
+          picker.scrollIntoView({ block: 'nearest' });
+          nights[night - 1].focus({ preventScroll: true });
+        });
+        popup.append(link);
+      }
       marker.bindPopup(popup, { maxWidth: 210 });
-      if (key === selectedStop) marker.openPopup();
+      if (key === selectedStop) selectedMarker = marker;
       if (!stage) {
+        const left = key === 'staulanza';
         marker.bindTooltip(stop.name.replace(/^Rifugio /, ''), {
           permanent: true,
-          direction: 'right',
-          offset: [5, 0]
+          direction: left ? 'left' : 'right',
+          offset: [left ? -23 : 5, 0]
         });
       }
 
-      const row = document.createElement('li');
-      const focus = document.createElement('button');
       const index = document.createElement('span');
-      const text = document.createElement('span');
-      focus.className = 'map-stop';
-      focus.type = 'button';
       index.className = 'map-stop-index';
-      index.style.setProperty('--stage', color);
       index.textContent = badge;
-      text.append(name.cloneNode(true), note.cloneNode(true));
-      focus.append(index, text);
-      focus.addEventListener('click', () => {
+      addStopRow(index, stop.name, stop.note, color, () => {
         marker.openPopup();
         if (stacked.matches) {
           map.getContainer().scrollIntoView({ block: 'nearest' });
         }
       });
-      row.append(focus);
-      list.append(row);
     }
 
     const article = stage ? document.getElementById(`day-${day}`) : null;
@@ -251,21 +463,28 @@ function initTrailMap(L) {
     summary.textContent = article ? article.querySelector('.metrics').textContent : 'Four mountain huts, walking north to south.';
     details.href = article ? `#day-${day}` : '#days';
     details.textContent = article ? `Read the Day ${day} plan` : 'Read the day-by-day plan';
+    if (selectedMarker) selectedMarker.openPopup();
   }
 
   function renderFromUrl() {
     const params = new URL(location.href).searchParams;
+    const hut = params.get('hut');
+    const night = nightFor(hut);
+    if (night) {
+      if (hut !== currentHut) showHuts(night, hut);
+      return;
+    }
     const key = params.get('day');
     const day = /^[1-5]$/.test(key ?? '') ? Number(key) : 0;
     const stop = day ? params.get('stop') : null;
-    if (day !== currentDay || stop !== currentStop) render(day, stop);
+    if (!bounds || currentHut || day !== currentDay || stop !== currentStop) showDay(day, stop);
   }
 
   layout.hidden = false;
   picker.hidden = false;
   fallback.hidden = true;
-  map.invalidateSize({ pan: false });
   renderFromUrl();
+  new ResizeObserver(fitMap).observe(map.getContainer());
   window.addEventListener('popstate', renderFromUrl);
 }
 

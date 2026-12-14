@@ -7,7 +7,7 @@
   <title>Five days in the Dolomites | Alta Via 1</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script defer src="route-map.js?v=2"></script>
+  <script defer src="route-map.js?v=3"></script>
   <style>
     :root {
       color-scheme: light;
@@ -128,7 +128,7 @@
     }
     .route-stops small { display: block; margin-block-end: .3rem; color: var(--muted); font-size: .88rem; font-weight: 500; }
     .map-picker { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 0 .8rem; }
-    .map-picker[hidden], .map-layout[hidden], .route-stops[hidden] { display: none; }
+    .map-picker[hidden], .map-layout[hidden], .route-stops[hidden], .map-stage-link[hidden] { display: none; }
     .map-picker button {
       display: inline-flex;
       align-items: center;
@@ -144,9 +144,14 @@
     }
     .map-picker button:hover, .map-picker button[aria-pressed="true"] { background: var(--lichen); border-color: var(--forest); }
     .map-picker button:focus-visible, .map-stop:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+    .map-picker:not(.comparing) [data-night], .map-picker.comparing [data-stage],
+    .map-picker:not(.comparing) .return-icon, .map-picker.comparing .hut-icon { display: none; }
+    #map-compare { margin-inline-start: auto; border-color: var(--forest); color: var(--forest); }
+    #map-compare:hover { background: var(--forest); color: var(--paper); }
+    .hut-icon, .return-icon { width: 1.2rem; height: 1.2rem; flex: none; }
     .map-swatch { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--stage); flex: 0 0 .6rem; }
     .map-layout { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(17rem, 1fr); border: 1px solid var(--line); }
-    #trail-map { min-width: 0; height: clamp(460px, 64vh, 610px); background: var(--lichen); font: inherit; z-index: 0; }
+    #trail-map { min-width: 0; min-height: clamp(460px, 64vh, 610px); background: var(--lichen); font: inherit; z-index: 0; }
     #trail-map .leaflet-tile-pane { filter: saturate(.67); }
     #trail-map .leaflet-control-zoom a { color: var(--ink); }
     #trail-map .leaflet-control-attribution { font-size: 11px; background: var(--paper); }
@@ -170,7 +175,23 @@
       box-shadow: 0 2px 5px #232f2940;
       font: 700 12px/1 var(--sans);
     }
-    #trail-map .map-pin:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+    #trail-map .map-pin:focus-visible, .map-hut-pin:focus-visible .hut-label { outline: 2px solid var(--rust); outline-offset: 2px; }
+    .map-hut-pin { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .map-hut-pin.label-above { flex-direction: column-reverse; }
+    .map-hut-pin > .map-pin { width: 30px; height: 30px; flex: none; }
+    .hut-label {
+      padding: 0 7px;
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px #232f2940;
+      font: 700 13px/24px var(--sans);
+    }
+    .map-hut-pin[aria-pressed="true"] .hut-label { background: var(--stage); color: white; }
+    .map-hut-pin:hover .hut-label { text-decoration: underline; text-underline-offset: .16em; }
+    .map-compare-link { display: inline-block; font-size: .9rem; font-weight: 600; padding-block: .35rem; }
+    #trail-map .map-compare-link { color: var(--forest); padding-top: .6rem; }
     .map-details { min-width: 0; padding: 1rem 1.15rem; border-inline-start: 1px solid var(--line); background: var(--stone); }
     .map-details h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
     .map-stage-summary { margin-block: .45rem .6rem; color: var(--muted); font-size: .9rem; }
@@ -205,8 +226,27 @@
     }
     .map-stop strong { display: block; font-size: .95rem; line-height: 1.4; }
     .map-stop small { display: block; color: var(--muted); font-size: .83rem; line-height: 1.4; }
-    .map-stage-link { display: inline-block; padding-block: .55rem; }
-    .map-caption { margin-block: .75rem 0; color: var(--muted); font-size: .89rem; }
+    .map-hut-pin .alternative, .map-stop-index.alternative { background: var(--paper); color: var(--stage); }
+    .map-stop-index.alternative { border: 1px solid var(--stage); }
+    .map-stop-index .hut-icon { width: .95rem; height: .95rem; }
+    .comparing .map-stop { align-items: center; padding-inline: .55rem; }
+    .comparing .map-stop[aria-pressed="true"] { background: var(--paper); }
+    .comparing .map-stop[aria-pressed="true"] strong { color: var(--stage); }
+    #map-hut-detail figure { margin: 0; }
+    #map-hut-detail strong { display: none; }
+    #map-hut-detail img {
+      display: block;
+      width: 100%;
+      height: clamp(8rem, 18vh, 11rem);
+      object-fit: cover;
+      background: var(--lichen);
+    }
+    #map-hut-detail .biella-photo { object-position: 50% 80%; }
+    #map-hut-detail figcaption { margin-top: .3rem; font-size: .78rem; line-height: 1.4; }
+    #map-hut-detail p { margin: .65rem 0 .15rem; font-size: .93rem; line-height: 1.46; }
+    .map-hut-link { margin-inline-end: 1rem; font-weight: 650; }
+    .map-stage-link { display: inline-block; min-height: 44px; padding-block: .55rem; }
+    .route .map-caption:last-child { margin-block: .65rem 0; max-width: none; color: var(--muted); font-size: .89rem; }
     .trail-video { padding-block: 1.75rem; border-block-end: 1px solid var(--line); }
     .trail-video h2 { margin-block-end: .7rem; font-size: clamp(1.85rem, 3.8vw, 2.8rem); }
     .reel-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1.5rem; margin: 1.05rem 0 0; padding: 0; list-style: none; }
@@ -324,8 +364,10 @@
       .day-photo { max-width: 38rem; }
       .route-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: .75rem; }
       .map-layout { grid-template-columns: minmax(0, 1fr); }
-      #trail-map { height: clamp(350px, 57vh, 500px); }
+      #trail-map { min-height: 0; height: clamp(350px, 57vh, 500px); }
+      .comparing #trail-map { height: clamp(295px, 39vh, 410px); }
       .map-details { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+      #map-hut-detail img { height: clamp(9rem, 45vw, 16rem); }
     }
     @media (max-width: 40rem) {
       .wrap { width: calc(100% - 2rem); }
@@ -333,6 +375,23 @@
       .hero { padding-block: 1.9rem 1.5rem; }
       .hero h1 { max-width: 12ch; }
       .hero-photo img { aspect-ratio: 16 / 10; }
+      .map-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
+      .map-picker button { justify-content: center; gap: .26rem; padding-inline: .1rem; font-size: .86rem; }
+      #map-compare { grid-column: span 2; margin: 0; }
+      .map-picker.comparing #map-compare { grid-column: 1 / -1; }
+      .map-picker [data-night] .map-swatch { display: none; }
+      .comparing .map-details { padding: .9rem .7rem .6rem; }
+      .comparing .map-stops { display: flex; margin: .6rem 0; border: 1px solid var(--line); }
+      .comparing .map-stops li { flex: 1 0 auto; border: 0; }
+      .comparing .map-stops li + li { border-inline-start: 1px solid var(--line); }
+      .comparing .map-stop { display: block; height: 100%; text-align: center; padding: .35rem .2rem; }
+      .comparing .map-stop-index, .comparing .map-stop small { display: none; }
+      .comparing .map-stop strong { font-size: .86rem; }
+      .comparing .map-stop[aria-pressed="true"] { background: var(--stage); }
+      .comparing .map-stop[aria-pressed="true"] strong { color: white; }
+      #map-hut-detail:not([hidden]) { display: flex; flex-direction: column-reverse; }
+      #map-hut-detail strong { display: inline; }
+      #map-hut-detail p { margin: .2rem 0 .7rem; }
       .context { gap: .8rem; }
       .day { gap: .6rem; }
       .day-links a { padding-block: .6rem; }
@@ -420,6 +479,19 @@
         <button type="button" data-stage="3" aria-pressed="false">Day 3</button>
         <button type="button" data-stage="4" aria-pressed="false">Day 4</button>
         <button type="button" data-stage="5" aria-pressed="false">Day 5</button>
+        <button type="button" data-night="1" aria-pressed="false">Night 1</button>
+        <button type="button" data-night="2" aria-pressed="false">Night 2</button>
+        <button type="button" data-night="3" aria-pressed="false">Night 3</button>
+        <button type="button" data-night="4" aria-pressed="false">Night 4</button>
+        <button type="button" id="map-compare" aria-controls="map-layout">
+          <svg class="hut-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12 12 3l10 9M5 10v11h14V10M10 21v-7h4v7M17 7V4h2v5"/>
+          </svg>
+          <svg class="return-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12H4m7-7-7 7 7 7"/>
+          </svg>
+          <span>Compare huts</span>
+        </button>
       </div>
       <div id="map-layout" class="map-layout" hidden>
         <div id="trail-map" role="region" aria-label="Interactive map of the northern Alta Via 1" aria-describedby="map-caption"></div>
@@ -427,8 +499,20 @@
           <h3 id="map-stage-title" aria-live="polite">Lago di Braies to Passo Staulanza</h3>
           <p class="map-stage-summary" id="map-stage-summary">Four mountain huts, walking north to south.</p>
           <ol class="map-stops" id="map-stops" aria-label="Map stops in walking order"></ol>
+          <div id="map-hut-detail" aria-live="polite" hidden></div>
+          <a class="map-stage-link map-hut-link" id="map-hut-link" hidden></a>
           <a class="map-stage-link" id="map-stage-link" href="#days">Read the day-by-day plan</a>
         </aside>
+        <template id="extra-hut-photos">
+          <figure>
+            <img src="photos/lavarella.webp" width="720" height="540" alt="The path to Lavarella through the alpine meadows.">
+            <figcaption>Rifugio Lavarella &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Lavarella_04.JPG">Bbruno</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+          </figure>
+          <figure>
+            <img src="photos/croda.webp" width="720" height="468" alt="Autumn larches and mountains reflected in Lake Federa beside Croda da Lago.">
+            <figcaption>Lake Federa &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_federa.jpg">Julius Silver</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+        </template>
       </div>
       <ol id="route-fallback" class="route-stops" aria-label="Stops in walking order">
         <li><a href="#day-1"><small>Trailhead</small>Lago di Braies</a></li>
@@ -438,7 +522,7 @@
         <li><a href="#day-4"><small>Night 4</small>Averau</a></li>
         <li><a href="#day-5"><small>Day 5 finish</small>Passo Staulanza</a></li>
       </ol>
-      <p class="map-caption" id="map-caption">Select a day to see its walking route and stops. The lines are simplified for planning, not for navigation. <a href="https://dolomites-guide.com/hiking-map/?hike=alta-via-1">Full Alta Via 1 map</a> (may show different variants).</p>
+      <p class="map-caption" id="map-caption">The colored lines show the original walk, not routes to alternative huts. Use this map for planning, not navigation. <a href="https://dolomites-guide.com/hiking-map/?hike=alta-via-1">Full Alta Via 1 map</a></p>
     </section>
 
     <section id="reels" class="trail-video" aria-labelledby="reels-title">
@@ -769,7 +853,7 @@
               <summary>Carry lunch or take the short detour to Rifugio Dibona.</summary>
               <div class="activity-body">
                 <figure><img src="photos/dibona.webp" width="720" height="540" alt="The mountain hut at Rifugio Angelo Dibona." loading="lazy" decoding="async">
-                  <figcaption>Optional lunch hut &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Dibona.jpg">Lorenzo Colombo (Olonia)</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+                  <figcaption>Rifugio Dibona &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Dibona.jpg">Lorenzo Colombo (Olonia)</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
                 </figure>
                 <div>
                   <p>Take 403 toward Dibona. If you skip the hut, continue via 412 and the signed connection to the SR48 crossing at Ra Nona.</p>
@@ -915,6 +999,7 @@
             <p><strong>2 + 1:</strong> Sennes lists rooms and dorms, but no dedicated single. Ask whether one guest can have a room to themselves.</p>
             <a href="https://www.sennes.com/en/contact/">Request Sennes beds</a>
             <a href="https://www.sennes.com/en/tour/the-rooms/">Season and rates</a>
+            <a href="?hut=fodara#route">Compare Fodara Vedla and Biella on the map</a>
           </div>
         </li>
         <li id="night-2">
@@ -928,6 +1013,7 @@
             <a href="https://www.rifugiofanes.com/en/booking">Fanes calendar</a>
             <a href="https://www.rifugiofanes.com/en/rates-request/request-reservation/">Enquire with Fanes</a>
             <a href="https://lavarella.it/en/book-online">Check Lavarella beds</a>
+            <a href="?hut=lavarella#route">Compare with Lavarella on the map</a>
           </div>
         </li>
         <li id="night-3">
@@ -938,9 +1024,11 @@
             <strong>Email for availability</strong>
             <p>The calendar didn't show a bookable night on September 23. Email to confirm the hut is open and has room for three.</p>
             <p><strong>2 + 1:</strong> No single is listed. Ask if one person can book a twin or double for sole use. The summer 2026 rate was about $270&ndash;$281 per room (&euro;250&ndash;260), including breakfast but not dinner.</p>
+            <p><strong>Alternative:</strong> <a href="?hut=dibona#route">Compare Dibona on the map</a>. The last search showed shared beds for three. Going via Lagazuoi moves about 4 mi of the Day 4 traverse onto Day 3. Check the longer stage before booking.</p>
             <a href="https://rifugiolagazuoi.com/EN/disponibilita.php#TabDisp">Lagazuoi availability</a>
             <a href="https://rifugiolagazuoi.com/EN/p2-Overnight-stay-in-the-Rifugio">Published rates</a>
             <a href="mailto:info@rifugiolagazuoi.com">Email Lagazuoi</a>
+            <a href="https://www.rifugiodibona.app/en">Check Dibona beds</a>
           </div>
         </li>
         <li id="night-4">
@@ -949,11 +1037,13 @@
           <div class="night-status">
             <p class="night-price"><strong>About $97</strong> (&euro;90) for a dorm bed, dinner and breakfast. <a href="https://altavia1dolomites.com/alta-via-1-cost/#list-of-2026-prices-for-alta-via-1-huts">2026 planning rate</a>.</p>
             <strong>Availability unconfirmed</strong>
-            <p>The calendar didn't confirm availability for September 24. Email Averau directly. If it can't take you, try Scoiattoli near Cinque Torri and adjust the start of Day 5.</p>
+            <p>The calendar didn't confirm availability for September 24. Averau posts cancellations online and has no waitlist.</p>
             <p><strong>2 + 1:</strong> Averau lists a <a href="https://www.rifugioaverau.it/en/sleep/">private two-bed bunk room</a>. Ask if one person can reserve it, and what the whole room would cost.</p>
+            <p><strong>Alternatives:</strong> <a href="?hut=croda#route">Compare Croda da Lago and Scoiattoli on the map</a>. Croda showed three dorm beds for &euro;240 total with dinner and breakfast. This changes the walk on Days 4 and 5. Scoiattoli offered a waitlist for three. Recheck both before relying on them.</p>
             <a href="https://rifugioaverau.bukly.com/booking">Averau calendar</a>
             <a href="mailto:rifugioaverau@gmail.com">Email Averau</a>
             <a href="https://www.rifugioscoiattoli.it/booking/eng/">Check Scoiattoli</a>
+            <a href="https://www.crodadalago.it/en/booking/">Check Croda da Lago</a>
           </div>
         </li>
       </ol>

@@ -297,6 +297,7 @@
     .schedule th { padding: .55rem .75rem; }
     .schedule tbody th { width: 6.25rem; padding-block-start: .73rem; color: var(--forest); }
     .schedule td { padding: 0; }
+    .travel-schedule td { padding: .55rem .75rem; }
     .schedule .day-meals :is(th, td) { padding: .45rem .75rem; background: var(--lichen); }
     .meal-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem); align-items: start; gap: .6rem 1rem; }
     .meal-entry p { margin: 0; }
@@ -398,7 +399,7 @@
       .context { gap: .8rem; }
       .day { gap: .6rem; }
       .day-links a { padding-block: .6rem; }
-      .schedule th { padding-inline: .48rem; }
+      .schedule th, .travel-schedule td { padding-inline: .48rem; }
       .schedule tbody th { width: 4.85rem; }
       .schedule .day-meals :is(th, td) { padding-inline: .48rem; }
       .meal-entry { grid-template-columns: minmax(0, 1fr); }
@@ -579,14 +580,29 @@
 
     <section id="days" class="days" aria-labelledby="days-title">
       <h2 id="days-title">Day by day</h2>
-      <p>Breakfast, lunch and dinner are listed before each day's activities. The food photos show examples, not confirmed menus. Lunch is separate from the hut stay: carry food or ask for a packed lunch the night before. Don't rely on a lunch stop being open.</p>
+      <p>Breakfast, lunch and dinner are listed before each hiking day's activities. The food photos show examples, not confirmed menus. Lunch is separate from the hut stay: carry food or ask for a packed lunch the night before. Don't rely on a lunch stop being open.</p>
       <p>Tap an activity for extra notes, photos and map pins. Distances and elevation gains are planning estimates; walking times exclude breaks and the bus ride. No via ferrata is required on the mapped trails in dry, snow-free conditions, but expect steep rock, loose scree and some exposure.</p>
+
+      <article id="day-0" class="day" aria-labelledby="day-0-title">
+        <div>
+          <h3 id="day-0-title">Venice to Dobbiaco <span>Day 0 &middot; <time datetime="2027-09-23">Thu, Sep 23</time> &middot; Arrival day</span></h3>
+          <p class="metrics">Sleep in Dobbiaco (Toblach)</p>
+        </div>
+        <table class="schedule travel-schedule" aria-labelledby="day-0-title">
+          <thead><tr><th scope="col">When</th><th scope="col">Travel plan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Arrival</th><td>Fly out of Boston on <time datetime="2027-09-22">Wed, Sep 22</time>. The Delta nonstop lands at Venice Marco Polo (VCE) at 9:30 a.m. Thursday. No hiking today.</td></tr>
+            <tr><th scope="row">Transfer</th><td>Head to Dobbiaco. <a href="#arrival-transfer">Check the coach and bus 445 connection</a>, or arrange a private ride if arriving late.</td></tr>
+            <tr><th scope="row">Evening</th><td>Have dinner and stay near Dobbiaco's bus station. Pick up breakfast and trail lunch for <a href="#trailhead-bus">Friday's 8:01 a.m. bus 442</a>.</td></tr>
+          </tbody>
+        </table>
+      </article>
 
       <article id="day-1" class="day" aria-labelledby="day-1-title">
         <div>
           <h3 id="day-1-title">Braies to Fodara Vedla <span>Day 1 &middot; <time datetime="2027-09-24">Fri, Sep 24</time> &middot; Sleep at Fodara Vedla</span></h3>
           <p class="metrics">7&ndash;9 mi &middot; +2,900&ndash;3,300 ft &middot; 5&ndash;6&frac12; h</p>
-          <p class="day-arrival"><strong>One night before the hike:</strong> Land in Venice on <time datetime="2027-09-23">Thu, Sep 23</time> and sleep in Dobbiaco. On Friday, take <a href="#trailhead-bus">bus 442 at 8:01 a.m.</a> from Dobbiaco bus station to Lago di Braies. The hike starts at the lake after you get off.</p>
+          <p class="day-arrival">After <a href="#day-0">Thursday night in Dobbiaco</a>, take <a href="#trailhead-bus">bus 442 at 8:01 a.m.</a> from the town bus station. Start hiking when you get off at Lago di Braies at 8:29 a.m.</p>
           <figure class="day-photo">
             <img src="photos/braies.webp" width="1200" height="717" alt="Forested slopes and a rocky mountain reflected in Lago di Braies." loading="lazy" decoding="async">
             <figcaption>Lago di Braies &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
@@ -939,7 +955,7 @@
               </figure>
             </div></td></tr>
             <tr><th scope="row">Dinner</th><td><div class="meal-entry">
-              <p>After the Staulanza pickup, eat near Venice Marco Polo if taking the Wednesday morning flight.</p>
+              <p>Eat near Venice Marco Polo after the Staulanza pickup and <a href="#airport-night">sleep near the airport</a>.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-casunziei.webp" width="600" height="450" alt="Half-moon filled pasta arranged on a plate with grated cheese and garnish." loading="lazy" decoding="async">
                 <figcaption><strong>Example: casunziei, beet-filled pasta</strong><a href="https://commons.wikimedia.org/wiki/File:Casunziei_alle_rape_rosse_al_rifugio_Venezia_-_panoramio.jpg">ildirettore</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
@@ -979,10 +995,26 @@
                 </figure>
                 <div>
                   <p>Allow up to 90 minutes from Citt&agrave; di Fiume on trail 472. Verify the current trail or signed diversion with the hut. Meet the driver at Rifugio Passo Staulanza, not at the lower trailhead car park.</p>
-                  <div class="activity-links"><a href="?day=5&amp;stop=staulanza#route">Show on day map</a><a href="https://www.staulanza.it/">Pickup location</a></div>
+                  <div class="activity-links"><a href="?day=5&amp;stop=staulanza#route">Show on day map</a><a href="https://www.staulanza.it/">Pickup location</a><a href="#airport-night">Transfer and overnight stay</a></div>
                 </div>
               </div>
             </details></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article id="airport-night" class="day" aria-labelledby="airport-night-title">
+        <div>
+          <h3 id="airport-night-title">Staulanza to Venice <span>After Day 5 &middot; <time datetime="2027-09-28">Tue, Sep 28</time> &middot; Night before the flight</span></h3>
+          <p class="metrics">Sleep near Venice Marco Polo (VCE)</p>
+        </div>
+        <table class="schedule travel-schedule" aria-labelledby="airport-night-title">
+          <thead><tr><th scope="col">When</th><th scope="col">Travel plan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">After the hike</th><td>Take a prearranged ride from Rifugio Passo Staulanza to the Venice airport area. Allow for a late finish when setting the pickup time.</td></tr>
+            <tr><th scope="row">Tue night</th><td>Check in to an airport-area hotel for Sep 28&ndash;29. This puts the mountain transfer behind you before the morning flight. It's separate from the four hut nights.</td></tr>
+            <tr><th scope="row"><time datetime="2027-09-29">Wed, Sep 29</time></th><td><strong>Standard return:</strong> Fly out of VCE at 9:50 a.m. and arrive in Boston at 3:05 p.m. via Paris. That's one night near the airport, not two.</td></tr>
+            <tr><th scope="row"><time datetime="2027-09-30">Thu, Sep 30</time></th><td><strong>Optional nonstop:</strong> Stay a second night in the Venice area on Wednesday, then take Delta at 11:40 a.m. straight to Boston. Only add this night if you want time in Venice or prefer to skip the Paris connection.</td></tr>
           </tbody>
         </table>
       </article>
@@ -990,7 +1022,7 @@
 
     <section id="logistics" class="booking" aria-labelledby="booking-title">
       <h2 id="booking-title">What to book</h2>
-      <p><strong>September 24&ndash;28, 2027.</strong> Four one-night stays for three adults. Nothing is reserved; recheck the rooms, prices and cancellation terms before paying. Book the <a href="#transport">Sep 23 night in Dobbiaco</a> separately.</p>
+      <p><strong>September 24&ndash;28, 2027.</strong> Four one-night hut stays for three adults. Book <a href="#day-0">Sep 23 in Dobbiaco</a> and <a href="#airport-night">Sep 28 near Venice airport</a> separately. Sep 29 lodging is only for the optional Sep 30 flight. Nothing is reserved; recheck rooms, prices and cancellation terms before paying.</p>
       <p class="booking-budget"><strong>Four mountain nights: about &euro;1,632 for three, or $588.61 each.</strong> Dinner and breakfast on the first three nights; breakfast only at Malga Federa. Add the Monday dinner, lunches, local taxes, transport and rooms before and after the hike.</p>
       <p class="booking-checked">Amounts in euros are for the group. USD shares split the total equally, using <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html">&euro;1 &asymp; $1.082</a> for planning, not a guaranteed rate.</p>
       <p id="room-split"><strong>Room split:</strong> Two private rooms (2 + 1) at Fodara, Fanes and Malga Federa. Dibona is the exception: three bunks together in a shared room, not a private triple.</p>
@@ -1048,17 +1080,16 @@
     <section id="transport" class="practical" aria-label="Flights and ground transport">
       <div>
         <h2>Travel &amp; buses</h2>
-        <p><strong>Thu, Sep 23 &middot; Venice to Dobbiaco:</strong> Land at Marco Polo (VCE) and transfer to Dobbiaco (Toblach). Check <a href="https://www.cortinaexpress.it/en/timetable/">Cortina Express</a> for a through coach. Otherwise, take the airport coach to Cortina, then <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/445_20261213.pdf">bus 445 from Cortina Scuole to Dobbiaco Autostazione</a>. The published 445 timetable shows a last departure at 7:05 p.m.; verify the September airport coach and where it drops you off. Prebook a car to Dobbiaco if arriving too late for the buses.</p>
-        <p>Sleep in Dobbiaco that night, ideally near the bus station. Pick up breakfast and lunch for Friday. There is no hiking on arrival day.</p>
+        <p id="arrival-transfer"><strong>Thu, Sep 23 &middot; Venice to Dobbiaco:</strong> Check <a href="https://www.cortinaexpress.it/en/timetable/">Cortina Express</a> for a through coach. Otherwise, take the airport coach to Cortina, then <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/445_20261213.pdf">bus 445 from Cortina Scuole to Dobbiaco Autostazione</a>. The published 445 timetable shows a last departure at 7:05 p.m.; verify the September airport coach and where it drops you off. Prebook a car to Dobbiaco if arriving too late for the buses.</p>
         <p id="trailhead-bus"><strong>Fri, Sep 24 &middot; bus 442 to the trailhead:</strong> Board at <strong>Dobbiaco Autostazione (Toblach Busbahnhof)</strong>, not the train station. Get there 10&ndash;15 minutes early for the <strong>8:01 a.m. bus to Lago di Braies (Pragser Wildsee), arriving 8:29 a.m.</strong> Backup: 8:31 &rarr; 8:59 a.m. If you're staying in Villabassa instead, the same buses stop at Piazza Von Kurz at 8:09 and 8:39 a.m.</p>
         <p>The <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/442_20261213.pdf">published 2027 timetable (PDF)</a> lists advance reservations from July 1 through September 15. Plan on a regular bus ticket for Sep 24, but recheck times and <a href="https://www.prags.bz/en">Braies access and ticket rules</a> before you go.</p>
-        <p><strong>Tue, Sep 28 &middot; Staulanza to Venice:</strong> Prebook a pickup at <a href="https://www.staulanza.it/">Rifugio Passo Staulanza</a>, not the lower trailhead. Allow for a late finish and sleep near VCE before flying home on <time datetime="2027-09-29">Wed, Sep 29</time>. A direct transfer is simplest; use a Cortina connection only if the coach timetable fits.</p>
+        <p><strong>Tue, Sep 28 &middot; Staulanza to Venice:</strong> Prebook a pickup at <a href="https://www.staulanza.it/">Rifugio Passo Staulanza</a>, not the lower trailhead. A direct transfer is simplest; use a Cortina connection only if the coach timetable fits. <a href="#airport-night">See the overnight plan before the return flight.</a></p>
       </div>
       <div>
         <h2 id="flights">Capital One Travel flights</h2>
         <p><strong>Three economy travelers, Boston (BOS) &harr; Venice (VCE).</strong> Times are local. Fares were seen at trip review on Dec 14, 2026, not booked or held.</p>
-        <p><strong>Best fit for <a href="https://travel.capitalone.com/flights/shop/?origin=BOS&amp;destination=VCE&amp;departureDate=2027-09-22&amp;returnDate=2027-09-29&amp;tripCategory=round_trip&amp;stopsOption=ANY_NUMBER&amp;adultsCount=3&amp;childrenCount=0&amp;infantsInSeatCount=0&amp;infantsOnLapCount=0">Sep 22&ndash;29</a>: Delta out, Air France home &middot; about $1,058 each ($3,174 for three).</strong> BOS 7:40 p.m. &rarr; VCE 9:30 a.m. Sep 23, nonstop (7 hr 50 min). Sep 29: VCE 9:50 a.m. &rarr; BOS 3:05 p.m. (11 hr 15 min, with 1 hr 25 min at Paris-CDG). Basic/Light fares include a carry-on; checked bags cost extra.</p>
-        <p><strong>Nonstop both ways, <a href="https://travel.capitalone.com/flights/shop/?origin=BOS&amp;destination=VCE&amp;departureDate=2027-09-22&amp;returnDate=2027-09-30&amp;tripCategory=round_trip&amp;stopsOption=ANY_NUMBER&amp;adultsCount=3&amp;childrenCount=0&amp;infantsInSeatCount=0&amp;infantsOnLapCount=0">Sep 22&ndash;30</a>: Delta &middot; about $1,060 each ($3,180 for three).</strong> Same outbound. Sep 30: VCE 11:40 a.m. &rarr; BOS 2:40 p.m. (9 hr nonstop). Adds a night in Italy after the hike; hiking dates stay the same.</p>
+        <p><strong>Standard plan, <a href="https://travel.capitalone.com/flights/shop/?origin=BOS&amp;destination=VCE&amp;departureDate=2027-09-22&amp;returnDate=2027-09-29&amp;tripCategory=round_trip&amp;stopsOption=ANY_NUMBER&amp;adultsCount=3&amp;childrenCount=0&amp;infantsInSeatCount=0&amp;infantsOnLapCount=0">Sep 22&ndash;29</a>: Delta out, Air France home &middot; about $1,058 each ($3,174 for three).</strong> BOS 7:40 p.m. &rarr; VCE 9:30 a.m. Sep 23, nonstop (7 hr 50 min). Sep 29: VCE 9:50 a.m. &rarr; BOS 3:05 p.m. (11 hr 15 min, with 1 hr 25 min at Paris-CDG). Basic/Light fares include a carry-on; checked bags cost extra.</p>
+        <p><strong>Optional nonstop, <a href="https://travel.capitalone.com/flights/shop/?origin=BOS&amp;destination=VCE&amp;departureDate=2027-09-22&amp;returnDate=2027-09-30&amp;tripCategory=round_trip&amp;stopsOption=ANY_NUMBER&amp;adultsCount=3&amp;childrenCount=0&amp;infantsInSeatCount=0&amp;infantsOnLapCount=0">Sep 22&ndash;30</a>: Delta &middot; about $1,060 each ($3,180 for three).</strong> Same outbound. Sep 30: VCE 11:40 a.m. &rarr; BOS 2:40 p.m. (9 hr nonstop). It's $2 more per person in airfare at the checked fares, plus a second hotel night and meals. The hiking dates don't change.</p>
         <p><strong>Budget, Sep 22&ndash;29: Turkish Airlines EcoFly &middot; about $833 each ($2,499 for three).</strong> BOS 9:50 p.m. &rarr; VCE 7:00 p.m. Sep 23 (15 hr 10 min, with 3 hr 15 min at Istanbul-IST). Sep 29: VCE 9:40 a.m. &rarr; BOS 7:55 p.m. (16 hr 15 min, with 3 hr 25 min at IST). Price out a private transfer before choosing it: the arrival is too late for the coach-to-445 plan.</p>
         <h2>Before you leave</h2>
         <p>Pack a hut liner, grippy footwear, waterproofs, warm layers, a headlamp, cash and offline trail maps. Late September can bring early snow or ice on the passes. Check trail conditions with the huts, especially before crossing Forcella del Lago on Day 3.</p>

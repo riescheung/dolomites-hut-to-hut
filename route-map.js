@@ -25,7 +25,7 @@ const trailStops = {
   averau: { name: 'Rifugio Averau', english: 'Averau Mountain Hut', point: [46.49958, 12.04044] },
   ambrizzola: { name: 'Forcella Ambrizzola', english: 'Ambrizzola Pass', note: 'Turn south toward Monte Pelmo (Mount Pelmo)', point: [46.46881, 12.10769] },
   fiume: { name: 'Rifugio Citt\u00e0 di Fiume', english: 'Citt\u00e0 di Fiume Mountain Hut', note: 'Optional fifth hut night on the six-day plan', point: [46.43696, 12.12248] },
-  staulanza: { name: 'Passo Staulanza', english: 'Staulanza Pass', note: 'Finish and prearranged pickup at the rifugio', point: [46.42106, 12.10433] }
+  staulanza: { name: 'Passo Staulanza', english: 'Staulanza Pass', note: 'Day 5 finish at the rifugio', point: [46.42106, 12.10433] }
 };
 
 // First hut in each group is the planned overnight stop. Alternatives are

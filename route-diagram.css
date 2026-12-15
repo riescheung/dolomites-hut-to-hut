@@ -11,6 +11,9 @@
   --diagram-shadow: #17231d;
   --diagram-cream: #fff8e8;
   --diagram-gold: #ffe1a1;
+  --diagram-ours: #78ddff;
+  --diagram-his: #ffb86a;
+  --diagram-shared: #fff2d7;
   padding-block: 1.65rem 1.75rem;
 }
 
@@ -33,6 +36,7 @@
 .diagram-picker button:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 .diagram-layout { display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); gap: 1rem clamp(1.2rem, 4vw, 3.25rem); align-items: start; }
 .diagram-figure svg { display: block; width: 100%; height: auto; background: var(--diagram-deep); }
+.is-overlay .diagram-relief { opacity: .8; }
 .diagram-figure figcaption, .diagram-source { margin-block: .55rem 0; color: var(--muted); font-size: .83rem; line-height: 1.45; }
 
 .diagram-place, .diagram-compass {
@@ -54,6 +58,11 @@
 .diagram-hop { font: 700 18px/1 var(--sans); font-variant-numeric: tabular-nums; }
 .diagram-compass { font-size: 18px; }
 .diagram-map-stroke { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.diagram-map-tag {
+  fill: var(--diagram-shadow);
+  font: 750 22px/1 var(--sans);
+  letter-spacing: .025em;
+}
 
 .diagram-legend {
   display: flex;
@@ -69,15 +78,20 @@
 .diagram-legend li { display: inline-flex; align-items: center; gap: .4rem; }
 .diagram-line { position: relative; display: inline-block; width: 1.8rem; height: 6px; }
 .diagram-line-ours, .diagram-line-his { background: linear-gradient(90deg, #47845d 33%, #317993 33% 67%, #9c602a 67%); }
-.is-overlay .diagram-line-ours { background: var(--forest); }
-.is-overlay .diagram-line-his { background: repeating-linear-gradient(90deg, #86532a 0 6px, transparent 6px 10px); }
-.diagram-line-both { background: #a54c67; }
+.diagram-key-detail { display: none; }
+.is-overlay .diagram-legend li { line-height: 1.25; }
+.is-overlay .diagram-key-detail { display: block; color: var(--muted); font-size: .77rem; font-weight: 600; }
+.is-overlay .diagram-line { flex: none; width: 2.4rem; height: 14px; border-radius: 3px; background: var(--diagram-shadow); }
+.is-overlay .diagram-line::before,
 .diagram-line-both::after {
   content: "";
   position: absolute;
-  inset: 2px 0;
-  background: repeating-linear-gradient(90deg, var(--diagram-gold) 0 6px, transparent 6px 10px);
+  inset: 5px 4px;
 }
+.is-overlay .diagram-line-ours::before, .is-overlay .diagram-line-both::before { border-radius: 2px; background: var(--diagram-ours); }
+.is-overlay .diagram-line-his::before { background: repeating-linear-gradient(90deg, var(--diagram-his) 0 7px, transparent 7px 12px); }
+.is-overlay .diagram-line-both::before { inset-block: 3px; }
+.diagram-line-both::after { inset: 6px 4px; background: repeating-linear-gradient(90deg, var(--diagram-his) 0 7px, transparent 7px 12px); }
 .diagram-plan + .diagram-plan { margin-block-start: 1.1rem; }
 .diagram-plan h3 { font-size: clamp(1.45rem, 2.4vw, 2.1rem); }
 .diagram-plan p { margin-block: .25rem .55rem; color: var(--muted); font-size: .91rem; }
@@ -94,6 +108,8 @@
   color: var(--diagram-shadow);
   font: 750 .82rem/1 var(--sans);
 }
+.is-overlay #diagram-ours .diagram-step-badge { background: var(--diagram-ours); }
+.is-overlay #diagram-his .diagram-step-badge { background: var(--diagram-his); }
 .diagram-step strong, .diagram-step small { display: block; line-height: 1.35; }
 .diagram-step small { color: var(--muted); font-variant-numeric: tabular-nums; }
 .diagram-step > :last-child { display: flex; flex-direction: column; justify-content: center; min-height: 44px; }
@@ -111,6 +127,8 @@
   .diagram-toolbar { display: grid; margin-block-end: .7rem; }
   .diagram-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .diagram-picker button { padding-inline: .25rem; font-size: .86rem; }
+  .is-overlay .diagram-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .is-overlay .diagram-legend li { display: grid; justify-items: start; gap: .25rem; }
   .diagram-place { font-size: 22px; }
   .diagram-subtitle { font-size: 17px; }
   .diagram-compass, .diagram-lake, .diagram-peak { font-size: 19px; }

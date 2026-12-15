@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script defer src="route-map.js?v=6"></script>
-  <link rel="stylesheet" href="route-diagram.css">
-  <script defer src="route-diagram.js"></script>
+  <link rel="stylesheet" href="route-diagram.css?v=2">
+  <script defer src="route-diagram.js?v=2"></script>
   <style>
     :root {
       color-scheme: light;
@@ -582,9 +582,9 @@
             <button type="button" data-diagram="both" aria-pressed="false" aria-controls="terrain-map diagram-itineraries">Overlay both</button>
           </div>
           <ul class="diagram-legend" aria-label="Line key">
-            <li data-line="ours"><span class="diagram-line diagram-line-ours" aria-hidden="true"></span><span id="diagram-our-key">Our route</span></li>
-            <li data-line="his" hidden><span class="diagram-line diagram-line-his" aria-hidden="true"></span><span id="diagram-his-key">His route</span></li>
-            <li data-line="both" hidden><span class="diagram-line diagram-line-both" aria-hidden="true"></span>Shared trail</li>
+            <li data-line="ours"><span class="diagram-line diagram-line-ours" aria-hidden="true"></span><span><span id="diagram-our-key">Our stages</span><small class="diagram-key-detail">Solid blue</small></span></li>
+            <li data-line="his" hidden><span class="diagram-line diagram-line-his" aria-hidden="true"></span><span><span id="diagram-his-key">His stages</span><small class="diagram-key-detail">Dashed orange</small></span></li>
+            <li data-line="both" hidden><span class="diagram-line diagram-line-both" aria-hidden="true"></span><span>Shared trail<small class="diagram-key-detail">Blue + orange</small></span></li>
           </ul>
         </div>
         <div class="diagram-layout">
@@ -598,7 +598,7 @@
           </figure>
           <div id="diagram-itineraries" class="diagram-itineraries">
             <p id="diagram-change" class="diagram-visually-hidden" role="status"></p>
-            <p id="diagram-overlap" class="diagram-note" hidden><strong>Same trail, different day.</strong> From Rifugio Croda da Lago by Lago Federa (Lake Federa) to Passo Staulanza, our Day 5 follows his Day 2. We start that day lower down at Malga Federa.</p>
+            <p id="diagram-overlap" class="diagram-note" hidden><strong>Same trail, different day.</strong> From Lago Federa (Lake Federa) to Passo Staulanza, our Day 5 follows his Day 2. Staulanza is our finish and his second overnight stop.</p>
             <div id="diagram-ours" class="diagram-plan">
               <h3>Lago di Braies to Staulanza</h3>
               <p>Sep 24&ndash;28, 2027 &middot; about 38 mi &middot; 4 hut nights</p>

@@ -4,10 +4,15 @@
   const root = document.getElementById('route-diagram');
   const map = document.getElementById('terrain-map');
   const ns = 'http://www.w3.org/2000/svg';
-  const gold = '#ffe1a1';
   const shadow = '#17231d';
   const cream = '#fff8e8';
   const sharedTrail = trailStages[4].line.slice(federaSpur.length - 1);
+  const overlay = {
+    ours: 'var(--diagram-ours)',
+    his: 'var(--diagram-his)',
+    shared: 'var(--diagram-shared)',
+    dash: '16 16'
+  };
   const at = key => trailStops[key].point;
   const ambrizzolaIndex = sharedTrail.findIndex(([lat, lon]) => lat === at('ambrizzola')[0] && lon === at('ambrizzola')[1]);
 
@@ -92,7 +97,7 @@
   const views = {
     ours: { frame: [76, 0, 572, 662], name: 'Our five-day Dolomites hike', description: 'Lago di Braies to Passo Staulanza via Fodara Vedla, Fanes, Dibona and Malga Federa.' },
     his: { frame: [76, 348, 572, 580], name: 'His six-day Dolomites hike', description: 'Passo Falzarego to Agordo via Croda da Lago, Staulanza, Coldai, Vazzoler and Carestiato.' },
-    both: { frame: [76, 0, 572, 930], name: 'Both Dolomites routes overlaid', description: 'Our five-day route is solid, his six-day route is dashed. They follow the same trail from Lago Federa to Passo Staulanza, our finish and his second night.' }
+    both: { frame: [76, 0, 572, 930], name: 'Both Dolomites routes overlaid', description: 'Our five-day route is solid blue from Lago di Braies to Passo Staulanza. His six-day route is dashed orange from Passo Falzarego to Agordo. The blue-and-orange line from Lago Federa to Passo Staulanza is our Day 5 and his Day 2.' }
   };
 
   const oursPins = [
@@ -153,16 +158,26 @@
     return node;
   }
 
-  function pin(group, point, name, sub, dx, dy, kind = 'hut') {
+  function pin(group, point, name, sub, dx, dy, kind = 'hut', color = cream) {
     const [x, y] = project(point);
     if (kind === 'peak') {
       group.append(svg('path', { d: `M${x - 7} ${y + 5}l7 -12 7 12z`, fill: '#e6ddc8', stroke: shadow, 'stroke-width': 1.5 }));
     } else if (kind !== 'lake') {
-      const attrs = { cx: x, cy: y, r: kind === 'end' ? 8.5 : 6.5, fill: cream, stroke: shadow, 'stroke-width': 2.8 };
-      if (kind === 'shared') group.append(svg('circle', { cx: x, cy: y, r: 11, fill: shadow, stroke: gold, 'stroke-width': 2 }));
+      const attrs = { cx: x, cy: y, r: kind === 'end' ? 8.5 : 6.5, fill: color, stroke: shadow, 'stroke-width': 2.8 };
+      if (kind === 'shared') group.append(svg('circle', { cx: x, cy: y, r: 10, fill: shadow, stroke: overlay.his, 'stroke-width': 2 }));
       group.append(svg('circle', attrs));
     }
     group.append(label(x, y, name, sub, dx, dy, kind === 'peak' ? 'diagram-peak' : kind === 'lake' ? 'diagram-lake' : ''));
+  }
+
+  function routeTag(group, point, text, color, width, dx, dy) {
+    const [x, y] = project(point);
+    const tip = x + dx, left = dx < 0 ? tip - width : tip, top = y + dy;
+    group.append(
+      svg('path', { d: `M${x} ${y}L${tip} ${top + 17}`, stroke: color, 'stroke-width': 2 }),
+      svg('rect', { x: left, y: top, width, height: 34, rx: 3, fill: color, stroke: shadow, 'stroke-width': 2 }),
+      svg('text', { x: left + width / 2, y: top + 23, 'text-anchor': 'middle', class: 'diagram-map-tag' }, text)
+    );
   }
 
   function badge(group, [point, dx, dy], index, { color, metrics }) {
@@ -196,40 +211,50 @@
 
     const tracks = svg('g');
     const all = [...(ours ? stages : []), ...(his ? other : [])];
-    for (const stage of all) tracks.append(stroke(stage.line, shadow, 12));
-    if (ours) {
-      for (const stage of stages) tracks.append(stroke(stage.line, both ? stages[0].color : stage.color, 7.5));
-      if (!both) tracks.append(stroke(federaSpur, stages[3].color, 3.5, '3 8'));
-    }
-    if (his) {
-      if (both) {
-        for (const line of [falzaregoApproach, ...otherLines.slice(2)]) tracks.append(stroke(line, gold, 4.5, '7 9'));
-      } else {
-        for (const stage of other) tracks.append(stroke(stage.line, stage.color, 7.5));
-      }
-    }
     if (both) {
-      tracks.append(stroke(sharedTrail, stages[4].color, 7.5), stroke(sharedTrail, gold, 3, '4 10'));
+      const hisOnly = [falzaregoApproach, ...otherLines.slice(2)];
+      for (const { line } of stages) tracks.append(stroke(line, shadow, 17));
+      for (const line of hisOnly) tracks.append(stroke(line, shadow, 16));
+      tracks.append(stroke(sharedTrail, shadow, 20));
+      for (const { line } of stages) tracks.append(stroke(line, overlay.ours, 10));
+      for (const line of hisOnly) tracks.append(stroke(line, overlay.his, 9, overlay.dash));
+      tracks.append(stroke(sharedTrail, overlay.ours, 14), stroke(sharedTrail, shadow, 8), stroke(sharedTrail, overlay.his, 5, overlay.dash));
+    } else {
+      for (const stage of all) tracks.append(stroke(stage.line, shadow, 12));
+      for (const stage of all) tracks.append(stroke(stage.line, stage.color, 7.5));
+      if (ours) tracks.append(stroke(federaSpur, stages[3].color, 3.5, '3 8'));
     }
 
     const labels = svg('g');
     if (!both) (ours ? ourBadges : hisBadges).forEach((item, i) => badge(labels, item, i, all[i]));
     if (ours) {
-      for (const item of oursPins) pin(labels, ...item);
+      for (const [point, name, sub, dx, dy] of oursPins) {
+        pin(labels, point, name, sub, dx, dy, 'hut', both ? overlay.ours : cream);
+      }
       pin(labels, [46.537008,12.051053], 'Tofana di Rozes', '10,581 ft', both ? 13 : -16, both ? -39 : -9, 'peak');
     }
     if (his) {
-      for (const item of otherPins) pin(labels, ...item);
-      pin(labels, at('torri'), 'Cinque Torri', '', -15, 2);
-      pin(labels, [46.48252,12.05367], 'Passo Giau', '', -15, 16);
+      for (const [point, name, sub, dx, dy] of otherPins) {
+        pin(labels, point, name, sub, dx, dy, 'hut', both ? overlay.his : cream);
+      }
+      if (!both) pin(labels, at('torri'), 'Cinque Torri', '', -15, 2);
+      pin(labels, [46.48252,12.05367], 'Passo Giau', '', -15, 16, 'hut', both ? overlay.his : cream);
       pin(labels, [46.40499,12.01557], 'Lago di Alleghe', '', -14, -10, 'lake');
-      pin(labels, [46.38013,12.05335], 'Monte Civetta', '10,564 ft', 13, -10, 'peak');
+      pin(labels, [46.38013,12.05335], 'Monte Civetta', '10,564 ft', 13, both ? 24 : -10, 'peak');
     }
     pin(labels, [46.419977,12.134728], 'Monte Pelmo', '10,394 ft', 12, -36, 'peak');
-    if (both) pin(labels, sharedTrail[0], 'Lago Federa', '', -16, -13, 'shared');
+    if (both) pin(labels, sharedTrail[0], 'Lago Federa', '', -16, -13, 'shared', overlay.ours);
     else if (ours) pin(labels, at('croda'), 'Lago Federa', '', -16, -13, 'lake');
     else pin(labels, sharedTrail[0], 'Croda da Lago', 'Night 1', 16, -3);
-    pin(labels, at('staulanza'), 'Passo Staulanza', both ? 'Our finish / his Night 2' : ours ? 'Our finish \u00b7 Sep 28' : 'Night 2', 19, 15, both ? 'shared' : 'end');
+    pin(labels, at('staulanza'), 'Passo Staulanza', both ? 'Our finish / his Night 2' : ours ? 'Our finish \u00b7 Sep 28' : 'Night 2', 19, 15, both ? 'shared' : 'end', both ? overlay.ours : cream);
+    if (both) {
+      // Label the three line types beside the actual trail, not just in the key.
+      routeTag(labels, at('braies'), 'OUR START', overlay.ours, 154, -24, -28);
+      routeTag(labels, falzaregoApproach[0], 'HIS START', overlay.his, 143, -19, 9);
+      routeTag(labels, [46.44966,12.12702], 'SHARED TRAIL', overlay.shared, 193, -23, -18);
+      routeTag(labels, at('staulanza'), 'OUR FINISH', overlay.ours, 161, 24, 45);
+      routeTag(labels, otherLines.at(-1).at(-1), 'HIS FINISH', overlay.his, 149, -18, -47);
+    }
     direction(labels, view.frame);
     layers.replaceChildren(ground, tracks, labels);
     map.setAttribute('viewBox', view.frame.join(' '));
@@ -266,8 +291,8 @@
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.diagram === mode)));
     legend.forEach(item => { item.hidden = mode !== 'both' && item.dataset.line !== mode; });
     root.classList.toggle('is-overlay', mode === 'both');
-    document.getElementById('diagram-our-key').textContent = mode === 'both' ? 'Ours (solid)' : 'Our stages';
-    document.getElementById('diagram-his-key').textContent = mode === 'both' ? 'His (dashed)' : 'His stages';
+    document.getElementById('diagram-our-key').textContent = mode === 'both' ? 'Our 5 days' : 'Our stages';
+    document.getElementById('diagram-his-key').textContent = mode === 'both' ? 'His 6 days' : 'His stages';
     document.getElementById('diagram-ours').hidden = mode === 'his';
     document.getElementById('diagram-his').hidden = mode === 'ours';
     document.getElementById('diagram-overlap').hidden = mode !== 'both';

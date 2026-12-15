@@ -348,16 +348,30 @@
     .night-status p { margin: .1rem 0 .3rem; color: var(--muted); }
     .night-status > a { display: inline-block; margin-inline-end: .8rem; }
     .day-arrival { margin-block: .75rem 1rem; padding: .65rem .8rem; background: var(--lichen); }
-    .practical {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem 2.3rem;
+    .transport {
       margin-block-end: 2.25rem;
       padding: clamp(1.1rem, 3vw, 2.2rem);
       background: var(--lichen);
     }
-    .practical h2 { margin-block-end: .8rem; font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
-    .practical p:last-child { margin-block-end: 0; }
+    .transport h2 { margin-block-end: .45rem; font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
+    .transport-day {
+      display: grid;
+      grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+      align-items: baseline;
+      gap: .6rem 1.25rem;
+      padding-block: .9rem;
+      border-block-start: 1px solid var(--line);
+    }
+    .transport-day:last-child { padding-block-end: 0; }
+    .transport-day h3 { font-size: 1.3rem; }
+    .transport-day h3 span { display: block; margin-block-start: .25rem; color: var(--muted); font: 500 .86rem/1.4 var(--sans); }
+    .transport-legs { list-style: none; margin: 0; padding: 0; }
+    .transport-legs li + li { margin-block-start: .8rem; }
+    .transport-legs p { max-width: none; margin-block: 0 .2rem; }
+    .transport-legs p:last-child { margin-block-end: 0; }
+    .transport-times { display: flex; flex-wrap: wrap; column-gap: .65rem; align-items: baseline; font-variant-numeric: tabular-nums; }
+    .transport-times a { font-weight: 700; }
+    .transport-note, .transport-status { color: var(--muted); font-size: .9rem; }
     .options { padding-block-end: 1.5rem; }
     .options h2 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); margin-block-end: .8rem; }
     .options p { max-width: 82ch; }
@@ -379,7 +393,8 @@
     }
     @media (max-width: 40rem) {
       .wrap { width: calc(100% - 2rem); }
-      .hero, .context, .day, .practical { grid-template-columns: 1fr; }
+      .hero, .context, .day, .transport-day { grid-template-columns: 1fr; }
+      .transport-day h3 span { display: inline; margin-inline-start: .4rem; }
       .hero { padding-block: 1.9rem 1.5rem; }
       .hero h1 { max-width: 12ch; }
       .hero-photo img { aspect-ratio: 16 / 10; }
@@ -424,7 +439,7 @@
       .map-layout[hidden], .map-layout { display: none; }
       .map-picker[hidden], .map-picker { display: none; }
       .route-stops[hidden] { display: grid; }
-      .hero, .practical, .context { grid-template-columns: 1fr 1fr; }
+      .hero, .context { grid-template-columns: 1fr 1fr; }
       .hero { padding-block: 1rem; gap: 1rem; }
       h1 { font-size: 31pt; }
       h2 { font-size: 20pt; }
@@ -443,7 +458,8 @@
       .activity-body { display: block; margin: 0; padding: 0 .4rem; background: none; }
       .activity-body figure, .activity-links { display: none; }
       .booking-nights li { break-inside: avoid; }
-      .context > div, .practical { background: none; border: 1px solid var(--line); }
+      .context > div, .transport { background: none; border: 1px solid var(--line); }
+      .transport-day { break-inside: avoid; }
       h2, h3 { break-after: avoid; }
     }
   </style>
@@ -596,8 +612,8 @@
           <thead><tr><th scope="col">When</th><th scope="col">Travel plan</th></tr></thead>
           <tbody>
             <tr><th scope="row">Arrival</th><td>Fly out of Boston on <time datetime="2027-09-22">Wed, Sep 22</time>. The Delta nonstop lands at Venice Marco Polo (VCE) at 9:30 a.m. Thursday. No hiking today.</td></tr>
-            <tr><th scope="row">Transfer</th><td>Aim for the <a href="#arrival-transfer">2:20 p.m. Cortina Express through ticket to Dobbiaco</a> if the Sep 23 schedule repeats. The published reference trip arrives at the town bus station at 5:45 p.m.; Sep 2027 tickets aren't available yet.</td></tr>
-            <tr><th scope="row">Evening</th><td>Have dinner and stay near Dobbiaco's bus station. Pick up breakfast and trail lunch for <a href="#trailhead-bus">Friday's 8:01 a.m. bus 442</a>.</td></tr>
+            <tr><th scope="row">Transfer</th><td>Aim for the <a href="https://booking.cortinaexpress.it/en/from/Venezia%20Aeroporto/270923/to/Dobbiaco/?adulti=1">2:20 p.m. Cortina Express to Dobbiaco</a>, arriving at 5:45 p.m. (3 hr 25 min). [Not bookable for Sep 23 yet.] <a href="#arrival-transfer">See the backup connection.</a></td></tr>
+            <tr><th scope="row">Evening</th><td>Have dinner and stay near Dobbiaco's bus station. Pick up breakfast and trail lunch for <a href="https://www.prags.bz/en#tickets">Friday's 8:01 a.m. bus 442</a>. Bring cash for the bus; no advance reservation on Sep 24.</td></tr>
           </tbody>
         </table>
       </article>
@@ -606,7 +622,7 @@
         <div>
           <h3 id="day-1-title">Braies to Fodara Vedla <span>Day 1 &middot; <time datetime="2027-09-24">Fri, Sep 24</time> &middot; Sleep at Fodara Vedla</span></h3>
           <p class="metrics">7&ndash;9 mi &middot; +2,900&ndash;3,300 ft &middot; 5&ndash;6&frac12; h</p>
-          <p class="day-arrival">After <a href="#day-0">Thursday night in Dobbiaco</a>, take <a href="#trailhead-bus">bus 442 at 8:01 a.m.</a> from the town bus station. Start hiking when you get off at Lago di Braies (Lake Braies) at 8:29 a.m.</p>
+          <p class="day-arrival">After <a href="#day-0">Thursday night in Dobbiaco</a>, take <a href="https://www.prags.bz/en#tickets">bus 442 at 8:01 a.m.</a> from the town bus station. Pay on board, then start hiking at Lago di Braies (Lake Braies) at 8:29 a.m.</p>
           <figure class="day-photo">
             <img src="photos/braies.webp" width="1200" height="717" alt="Forested slopes and a rocky mountain reflected in Lago di Braies." loading="lazy" decoding="async">
             <figcaption>Lago di Braies &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
@@ -649,8 +665,8 @@
                   <figcaption>Lago di Braies &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>The published 2027 timetable shows 8:01 a.m. from the town bus station (not the train station), arriving at Lago di Braies (Pragser Wildsee) at 8:29 a.m. Recheck the timetable and the September ticket rules before leaving.</p>
-                  <div class="activity-links"><a href="#trailhead-bus">Bus times and ticket rules</a></div>
+                  <p>Be at the town bus station (not the train station) by 7:50 a.m. The ride to Lago di Braies (Pragser Wildsee) takes 28 min. Bring cash for the fare.</p>
+                  <div class="activity-links"><a href="https://www.prags.bz/en#tickets">Bus 442 ticket page</a><a href="#trailhead-bus">Times and backup bus</a></div>
                 </div>
               </div>
             </details></td></tr>
@@ -1081,22 +1097,45 @@
       <p><strong>Before paying:</strong> Confirm Malga Federa's Monday check-in first, then get the four nights and room assignments in writing. Check meals, arrival cutoffs, bedding, deposits and cancellation terms. An enquiry for a different date doesn't carry over.</p>
     </section>
 
-    <section id="transport" class="practical" aria-label="Flights and ground transport">
-      <div>
-        <h2>Travel &amp; buses</h2>
-        <p id="arrival-transfer"><strong>Thu, Sep 23 &middot; target the 2:20 p.m. Cortina Express through ticket.</strong> After the 9:30 a.m. flight arrival, board at <strong>Venezia Aeroporto (Venice Marco Polo Airport), tourist bus parking</strong>. The <a href="https://www.cortinaexpress.it/en/timetable/timetables-san-candido-dobbiaco-treviso-venezia-19-giugno-2026-al-19-giugno-2027/">published reference trip</a> goes through Cortina Ice Stadium and reaches <strong>Dobbiaco Autostazione (Dobbiaco Bus Station) at 5:45 p.m.</strong> Search Venezia Aeroporto &rarr; Dobbiaco on one ticket. <strong>Not confirmed for Sep 23:</strong> the reference timetable ends in June 2027 and the <a href="https://booking.cortinaexpress.it/en/from/Venezia%20Aeroporto/270923/to/Dobbiaco/?adulti=1">date-specific search</a> does not show a bookable trip yet.</p>
-        <p><strong>Backup:</strong> If the <a href="https://www.cortinaexpress.it/en/timetable/cortina-treviso-venice-hours-june-19-2026-to-june-9-2027/">11:20 a.m. airport coach to Cortina</a> returns in the September schedule, it arrives around 1:30 p.m. Leave time to get to <strong>Cortina d'Ampezzo, Scuole</strong> for <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/445_20261213.pdf">bus 445 at 3:05 p.m.</a>, arriving at Dobbiaco Autostazione at <strong>3:50 p.m.</strong> Bus 445 is published for Sep 23; the last departure is 7:05 p.m. If the airport coach doesn't line up, prearrange a car to Dobbiaco.</p>
-        <p id="trailhead-bus"><strong>Fri, Sep 24 &middot; bus 442 to the trailhead:</strong> Board at <strong>Dobbiaco Autostazione (Toblach Busbahnhof)</strong>, not the train station. Get there 10&ndash;15 minutes early for the <strong>8:01 a.m. bus to Lago di Braies (Lake Braies / Pragser Wildsee), arriving 8:29 a.m.</strong> Backup: 8:31 &rarr; 8:59 a.m. If you're staying in Villabassa instead, the same buses stop at Piazza Von Kurz at 8:09 and 8:39 a.m.</p>
-        <p>The <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/442_20261213.pdf">published 2027 timetable (PDF)</a> lists advance reservations from July 1 through September 15. Plan on a regular bus ticket for Sep 24, but recheck times and <a href="https://www.prags.bz/en">Braies access and ticket rules</a> before you go.</p>
-        <p><strong>Tue, Sep 28 &middot; Staulanza to Venice:</strong> Prebook a pickup at <a href="https://www.staulanza.it/">Rifugio Passo Staulanza</a>, not the lower trailhead. A direct transfer is simplest; use a Cortina connection only if the coach timetable fits. <a href="#airport-night">See the overnight plan before the return flight.</a></p>
+    <section id="transport" class="transport" aria-labelledby="transport-title">
+      <h2 id="transport-title">Travel &amp; buses</h2>
+      <p class="transport-note">Local times. Prices are one-way estimates per adult unless marked per car.</p>
+      <div id="arrival-transfer" class="transport-day">
+        <h3><time datetime="2027-09-23">Thu, Sep 23</time><span>Arrival day</span></h3>
+        <ul class="transport-legs" role="list">
+          <li>
+            <p><strong>Cortina Express: Venice Airport &rarr; Dobbiaco Bus Station</strong></p>
+            <p class="transport-times"><a href="https://booking.cortinaexpress.it/en/from/Venezia%20Aeroporto/270923/to/Dobbiaco/?adulti=1">2:20&ndash;5:45 p.m.</a><span>3 hr 25 min &middot; about &euro;33.50</span><span class="transport-status">[Sep 23 not bookable yet]</span></p>
+            <p class="transport-note">Board at the airport's tourist bus parking. One ticket, with a 30 min change at Cortina Ice Stadium. <a href="https://www.cortinaexpress.it/en/timetable/timetables-san-candido-dobbiaco-treviso-venezia-19-giugno-2026-al-19-giugno-2027/">Reference timetable</a> ends in June 2027; confirm the September schedule before relying on it.</p>
+          </li>
+          <li>
+            <p><strong>Backup via Cortina</strong> &middot; 4 hr 30 min total including the connection</p>
+            <p class="transport-times"><a href="https://booking.cortinaexpress.it/en/from/Venezia%20Aeroporto/270923/to/Cortina%20d%27Ampezzo/?adulti=1">11:20 a.m.&ndash;1:30 p.m.</a><span>Airport coach to Cortina &middot; 2 hr 10 min &middot; about &euro;29</span><span class="transport-status">[Sep 23 not bookable yet]</span></p>
+            <p class="transport-times"><a href="https://www.suedtirolmobil.info/en/tickets/mobile-ticketing/buying-tickets-online/single-ticket-regional">3:05&ndash;3:50 p.m.</a><span>Bus 445: Cortina Scuole &rarr; Dobbiaco &middot; 45 min &middot; about &euro;6.50</span><span class="transport-status">[No seat reservation]</span></p>
+            <p class="transport-note">Allow time to get from the coach stop to Cortina Scuole. <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/445_20261213.pdf">2027 bus 445 timetable</a>: last bus leaves at 7:05 p.m. Arrange a car to Dobbiaco if the coaches don't line up.</p>
+          </li>
+        </ul>
       </div>
-      <div>
-        <h2 id="flights">Recommended flights</h2>
-        <p><strong>Sep 22&ndash;29, 2027 &middot; one economy passenger.</strong> <strong>Out:</strong> Delta DL344, Boston (BOS) 7:40 p.m. &rarr; Venice (VCE) 9:30 a.m. Sep 23, nonstop. <strong>Back:</strong> Air France AF1127 + AF60, Venice 9:50 a.m. Sep 29 &rarr; Boston 3:05 p.m., with 1 hr 25 min at Paris-CDG. All times are local.</p>
-        <p><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA5LTIyIh8KA0JPUxIKMjAyNy0wOS0yMhoDVkNFKgJETDIDMzQ0agcIARIDQk9TcgcIARIDVkNFGmASCjIwMjctMDktMjkiIAoDVkNFEgoyMDI3LTA5LTI5GgNDREcqAkFGMgQxMTI3Ih4KA0NERxIKMjAyNy0wOS0yORoDQk9TKgJBRjICNjBqBwgBEgNWQ0VyBwgBEgNCT1NAAUgBcAGCAQsI____________AZgBAQ&amp;hl=en&amp;curr=USD">Google Flights shows $1,030 round trip</a> for one adult (Delta Main Basic listing, not a checkout quote). <a href="https://travel.capitalone.com/flights/shop/?origin=BOS&amp;destination=VCE&amp;departureDate=2027-09-22&amp;returnDate=2027-09-29&amp;tripCategory=round_trip&amp;stopsOption=ANY_NUMBER&amp;adultsCount=1&amp;childrenCount=0&amp;infantsInSeatCount=0&amp;infantsOnLapCount=0">Search the same itinerary on Capital One Travel</a>; its earlier quote was about $1,058 per person, not reverified for one adult. Fares can change.</p>
-        <p><strong>Optional nonstop home:</strong> <a href="https://travel.capitalone.com/flights/shop/?origin=BOS&amp;destination=VCE&amp;departureDate=2027-09-22&amp;returnDate=2027-09-30&amp;tripCategory=round_trip&amp;stopsOption=ANY_NUMBER&amp;adultsCount=1&amp;childrenCount=0&amp;infantsInSeatCount=0&amp;infantsOnLapCount=0">Same outbound, return Sep 30</a> on Delta, VCE 11:40 a.m. &rarr; BOS 2:40 p.m. It adds a second night in Venice; the hiking dates don't change.</p>
-        <h2>Before you leave</h2>
-        <p>Pack a hut liner, grippy footwear, waterproofs, warm layers, a headlamp, cash and offline trail maps. Late September can bring early snow or ice on the passes. Check trail conditions with the huts, especially before crossing Forcella del Lago on Day 3.</p>
+      <div id="trailhead-bus" class="transport-day">
+        <h3><time datetime="2027-09-24">Fri, Sep 24</time><span>Day 1 trailhead</span></h3>
+        <ul class="transport-legs" role="list">
+          <li>
+            <p><strong>Bus 442: Dobbiaco Bus Station &rarr; Lago di Braies (Lake Braies)</strong></p>
+            <p class="transport-times"><a href="https://www.prags.bz/en#tickets">8:01&ndash;8:29 a.m.</a><span>28 min &middot; budget &euro;7</span><span class="transport-status">[Pay on board; no advance reservation]</span></p>
+            <p class="transport-note">Be at Dobbiaco Autostazione (Toblach Busbahnhof), not the train station, by 7:50 a.m. Bring cash. The <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/442_20261213.pdf">2027 timetable</a> requires advance reservations only July 1&ndash;Sep 15.</p>
+            <p class="transport-note"><strong>Backup:</strong> 8:31&ndash;8:59 a.m. Same buses stop at Villabassa, Piazza Von Kurz, at 8:09 and 8:39 a.m.</p>
+          </li>
+        </ul>
+      </div>
+      <div id="staulanza-transfer" class="transport-day">
+        <h3><time datetime="2027-09-28">Tue, Sep 28</time><span>After the hike</span></h3>
+        <ul class="transport-legs" role="list">
+          <li>
+            <p><strong>Private ride: Rifugio Passo Staulanza &rarr; Venice Airport area</strong></p>
+            <p class="transport-times"><a href="https://www.dolomititaxiairport.com/form/">Request a 3:30 p.m. pickup</a><span>About 2 hr &middot; around &euro;360 per car (up to 3)</span><span class="transport-status">[Confirm price and availability]</span></p>
+            <p class="transport-note">Meet at <a href="https://www.staulanza.it/">the rifugio</a>, not the lower trailhead. Ask for a flexible pickup and aim to reach the airport area around 5:30 p.m. <a href="https://www.dolomititaxiairport.com/price-table/">Operator's Val Zoldana rate</a> &middot; <a href="#airport-night">Overnight plan</a></p>
+          </li>
+        </ul>
       </div>
     </section>
 

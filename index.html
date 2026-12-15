@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="September 21&ndash;25, 2027: five days on the northern Alta Via 1, from Lago di Braies to Passo Staulanza, with four mountain-hut nights.">
+  <meta name="description" content="September 24&ndash;28, 2027: five days on the northern Alta Via 1, from Lago di Braies to Passo Staulanza via Fodara Vedla, Fanes, Dibona and Malga Federa.">
   <title>Five days in the Dolomites | Alta Via 1</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script defer src="route-map.js?v=3"></script>
+  <script defer src="route-map.js?v=4"></script>
   <style>
     :root {
       color-scheme: light;
@@ -318,6 +318,7 @@
       background: var(--lichen);
     }
     .activity-body img { aspect-ratio: 3 / 2; }
+    .activity-body.activity-text { grid-template-columns: minmax(0, 1fr); }
     .activity-body .biella-photo { object-position: 50% 80%; }
     .activity-body p { margin-block-end: .35rem; }
     .activity-links { display: flex; flex-wrap: wrap; gap: 0 .75rem; font-size: .88rem; }
@@ -329,7 +330,7 @@
     .booking-nights { list-style: none; margin: 1.15rem 0; padding: 0; border-block-end: 1px solid var(--line); }
     .booking-nights li {
       display: grid;
-      grid-template-columns: minmax(6rem, .52fr) minmax(9rem, .8fr) minmax(0, 2.3fr);
+      grid-template-columns: minmax(6rem, .52fr) minmax(8rem, .8fr) minmax(7.5rem, .67fr) minmax(0, 2.3fr);
       gap: .4rem 1rem;
       padding-block: .85rem;
       border-block-start: 1px solid var(--line);
@@ -337,9 +338,11 @@
     .booking-nights li:target { background: var(--lichen); }
     .night-date { color: var(--forest); font-weight: 700; font-variant-numeric: tabular-nums; }
     .night-hut { font-weight: 700; }
-    .night-status .night-price { margin: 0 0 .45rem; color: var(--forest); font-variant-numeric: tabular-nums; }
+    .night-price { margin: 0; color: var(--forest); font-variant-numeric: tabular-nums; }
+    .night-price small { display: block; color: var(--muted); }
     .night-status p { margin: .1rem 0 .3rem; color: var(--muted); }
     .night-status > a { display: inline-block; margin-inline-end: .8rem; }
+    .day-arrival { margin-block: .75rem 1rem; padding: .65rem .8rem; background: var(--lichen); }
     .practical {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -381,12 +384,12 @@
       .map-picker.comparing #map-compare { grid-column: 1 / -1; }
       .map-picker [data-night] .map-swatch { display: none; }
       .comparing .map-details { padding: .9rem .7rem .6rem; }
-      .comparing .map-stops { display: flex; margin: .6rem 0; border: 1px solid var(--line); }
-      .comparing .map-stops li { flex: 1 0 auto; border: 0; }
+      .comparing .map-stops { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: .6rem 0; border: 1px solid var(--line); }
+      .comparing .map-stops li { border: 0; }
       .comparing .map-stops li + li { border-inline-start: 1px solid var(--line); }
       .comparing .map-stop { display: block; height: 100%; text-align: center; padding: .35rem .2rem; }
       .comparing .map-stop-index, .comparing .map-stop small { display: none; }
-      .comparing .map-stop strong { font-size: .86rem; }
+      .comparing .map-stop strong { font-size: .86rem; overflow-wrap: anywhere; }
       .comparing .map-stop[aria-pressed="true"] { background: var(--stage); }
       .comparing .map-stop[aria-pressed="true"] strong { color: white; }
       #map-hut-detail:not([hidden]) { display: flex; flex-direction: column-reverse; }
@@ -404,7 +407,8 @@
       .activity-body { grid-template-columns: 1fr; margin-inline: .32rem; padding: .5rem; }
       .activity-links a, .night-status > a { display: inline-flex; align-items: center; min-height: 44px; }
       .booking-nights li { grid-template-columns: 5.1rem minmax(0, 1fr); }
-      .night-status { grid-column: 2; }
+      .night-date { grid-row: 1 / span 3; }
+      .night-hut, .night-price, .night-status { grid-column: 2; }
       .reel-list { grid-template-columns: 1fr; }
     }
     @media print {
@@ -448,6 +452,7 @@
       <a href="#days">Day plan</a>
       <a href="#reels">Route videos</a>
       <a href="#logistics">What to book</a>
+      <a href="#transport">Travel &amp; buses</a>
     </nav>
   </header>
 
@@ -455,22 +460,22 @@
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title">Five days in the Dolomites.</h1>
-        <p class="lead">Start at Lago di Braies, walk south to Passo Staulanza, and sleep in a different mountain hut each night. No base town, no shuttles between hiking days.</p>
+        <p class="lead">Spend one night in Dobbiaco after landing, then hike from Lago di Braies to Passo Staulanza, sleeping in a different mountain refuge each night. No base town or transfers between hiking stages.</p>
         <div class="hero-actions">
           <a class="button" href="#route">See the route by day</a>
-          <a href="#logistics">September 21&ndash;25, 2027 booking plan</a>
+          <a href="#logistics">September 24&ndash;28, 2027 booking plan</a>
         </div>
       </div>
       <figure class="hero-photo">
         <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Blick_aufs_Tofane-Felsenfenster_in_den_Dolomiten%2C_Tofana_di_Mezzo_und_Tofana_di_Rozes_-_Cinque_Torri_am_Morgen_-_5torri_illuminate_dal_rifugio_Nuvolau_%28cropped%29.jpg/1280px-thumbnail.jpg" width="1280" height="901" alt="Morning light hits the Cinque Torri rock towers below the Tofane cliffs, viewed from Rifugio Nuvolau.">
-        <figcaption>Cinque Torri from Nuvolau, looking over the terrain you cross on Day 4.</figcaption>
+        <figcaption>Cinque Torri from Nuvolau, west of the Dibona&ndash;Federa route.</figcaption>
       </figure>
     </section>
 
     <section id="route" class="route" aria-labelledby="route-title">
       <div class="route-head">
         <h2 id="route-title">The route</h2>
-        <p class="route-summary">~40 mi &middot; 5 walking days &middot; 4 hut nights</p>
+        <p class="route-summary">About 38 mi &middot; 5 walking days &middot; 4 hut nights</p>
       </div>
       <div id="map-picker" class="map-picker" role="group" aria-label="Choose a day to show on the map" hidden>
         <button type="button" data-stage="0" aria-pressed="true">All days</button>
@@ -505,6 +510,10 @@
         </aside>
         <template id="extra-hut-photos">
           <figure>
+            <img src="photos/sennes.webp" width="720" height="480" alt="Rifugio Sennes on the open Sennes plateau.">
+            <figcaption>Rifugio Sennes &middot; <a href="https://commons.wikimedia.org/wiki/File:%C3%9C%C4%87ia_de_S%C3%A9nes_20180820.jpg">Marie-Lan Ta&yuml; Pamart</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+          </figure>
+          <figure>
             <img src="photos/lavarella.webp" width="720" height="540" alt="The path to Lavarella through the alpine meadows.">
             <figcaption>Rifugio Lavarella &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Lavarella_04.JPG">Bbruno</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
           </figure>
@@ -512,27 +521,39 @@
             <img src="photos/croda.webp" width="720" height="468" alt="Autumn larches and mountains reflected in Lake Federa beside Croda da Lago.">
             <figcaption>Lake Federa &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_federa.jpg">Julius Silver</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
           </figure>
+          <figure>
+            <img src="photos/lagazuoi.webp" width="1152" height="768" alt="Rifugio Lagazuoi on a rocky ridge with layers of Dolomite peaks behind it.">
+            <figcaption>Rifugio Lagazuoi &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Lagazuoi_07-2010_-_panoramio.jpg">adirricor</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+          </figure>
+          <figure>
+            <img src="photos/averau.webp" width="720" height="482" alt="Rifugio Averau on the high saddle.">
+            <figcaption>Rifugio Averau &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Averau_2.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <figure>
+            <img src="photos/cinque-torri.webp" width="1200" height="800" alt="The Cinque Torri rock towers above the hillside near Rifugio Scoiattoli.">
+            <figcaption>Cinque Torri &middot; <a href="https://commons.wikimedia.org/wiki/File:Cinque_Torri_01.jpg">Clemens Stockner</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
         </template>
       </div>
       <ol id="route-fallback" class="route-stops" aria-label="Stops in walking order">
         <li><a href="#day-1"><small>Trailhead</small>Lago di Braies</a></li>
-        <li><a href="#day-1"><small>Night 1</small>Sennes</a></li>
+        <li><a href="#day-1"><small>Night 1</small>Fodara Vedla</a></li>
         <li><a href="#day-2"><small>Night 2</small>Fanes</a></li>
-        <li><a href="#day-3"><small>Night 3</small>Lagazuoi</a></li>
-        <li><a href="#day-4"><small>Night 4</small>Averau</a></li>
+        <li><a href="#day-3"><small>Night 3</small>Dibona</a></li>
+        <li><a href="#day-4"><small>Night 4</small>Malga Federa</a></li>
         <li><a href="#day-5"><small>Day 5 finish</small>Passo Staulanza</a></li>
       </ol>
-      <p class="map-caption" id="map-caption">The colored lines show the original walk, not routes to alternative huts. Use this map for planning, not navigation. <a href="https://dolomites-guide.com/hiking-map/?hike=alta-via-1">Full Alta Via 1 map</a></p>
+      <p class="map-caption" id="map-caption">The colored lines show the September 24&ndash;28 walk, not the <a href="#trailhead-bus">bus to Braies</a> or routes to alternative huts. The walk down to Malga Federa is retraced the next morning. Use this map for planning, not navigation. <a href="https://openair.tools/itinerary-planners/alta-via-1#trail-guide">Alta Via 1 and Dibona variant</a></p>
     </section>
 
     <section id="reels" class="trail-video" aria-labelledby="reels-title">
       <h2 id="reels-title">Watch the route</h2>
-      <p><strong>Closest match:</strong> <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=34s">Prepared Explorer's Alta Via 1 hike</a> (~6.5K views). Days 1 and 2 match our hut stops, and Day 5 also goes from Averau to Staulanza via Passo Giau and Citt&agrave; di Fiume. They sleep at Scotoni on Night 3 and descend through the Lagazuoi tunnels on Day 4; we sleep at Lagazuoi and take the Tofana traverse instead.</p>
-      <p>Jump to <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=34s">Braies to Sennes</a>, <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=230s">Sennes to Fanes</a>, or <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=917s">Averau to Staulanza</a>. For a look at the Day 3 stretch, see <a href="https://www.youtube.com/watch?v=K3cTn9XfOsE&amp;t=526s">The Hiking Journal's Fanes to Lagazuoi chapter</a>.</p>
+      <p><strong>Shared terrain, different hut stops:</strong> <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=34s">Prepared Explorer's Alta Via 1 hike</a> shows the trail from Braies to Sennes and the climb to Fanes. We walk beyond Sennes to Fodara on Day 1 and take the Dibona&ndash;Federa variant later.</p>
+      <p>Jump to <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=34s">Braies to Sennes</a>, <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=230s">Sennes to Fanes</a>, or <a href="https://www.youtube.com/watch?v=vJxuFo-Rx2A&amp;t=917s">the approach to Staulanza</a>. <a href="https://www.youtube.com/watch?v=K3cTn9XfOsE&amp;t=526s">The Hiking Journal's Fanes to Lagazuoi chapter</a> shows the Day 3 pass; we branch off below the summit hut toward Dibona.</p>
       <ul class="reel-list">
         <li>
           <a href="https://www.youtube.com/watch?v=5QFsLh3zKis&amp;t=188s">Full-trail film &middot; Abbie Barnes</a>
-          <p>~64K views. Starts at Braies and reaches Staulanza at the end of her fourth day. Her hut stops differ; <a href="https://www.youtube.com/watch?v=5QFsLh3zKis&amp;t=3245s">jump to 54:05</a> for the walk from Scoiattoli to our finish.</p>
+          <p>Starts at Braies and reaches Staulanza at the end of her fourth day. The hut stops differ; <a href="https://www.youtube.com/watch?v=5QFsLh3zKis&amp;t=3245s">jump to 54:05</a> for the final area below Monte Pelmo.</p>
         </li>
         <li id="reel-day-2">
           <a href="https://www.instagram.com/reel/DcLS10xsqom/">Day 2 terrain &middot; @ascendjosh</a>
@@ -540,7 +561,7 @@
         </li>
         <li id="reel-day-5">
           <a href="https://www.instagram.com/reel/DOtPgX-DT4e/">Day 5 finish &middot; @straysheepco</a>
-          <p>Same finish at Passo Staulanza, starting at Scoiattoli near Cinque Torri instead of our hut at Averau.</p>
+          <p>Same finish at Passo Staulanza, approaching from Scoiattoli rather than Lake Federa.</p>
         </li>
       </ul>
     </section>
@@ -548,37 +569,38 @@
     <div class="context">
       <div>
         <h3>Why five days</h3>
-        <p>Five gets you Braies, the Fanes plateau, a night at Lagazuoi, Cinque Torri and the Mondeval meadows without combining two big stages. The planned dates are <a href="#logistics">September 21&ndash;25, 2027</a>, subject to beds and trail conditions. This is a summer high route, not a May hike.</p>
+        <p>Five days gets you Braies, the Fanes plateau, the Tofana cliffs and Lake Federa without combining two big stages. The <a href="#logistics">September 24&ndash;28, 2027</a> plan uses the Dibona&ndash;Federa variant instead of Cinque Torri and Passo Giau. Hut availability and trail conditions still need confirming.</p>
       </div>
       <div class="camping">
         <h3>Hut beds, not tent pitches</h3>
-        <p><a href="https://nature-parks.province.bz.it/en/code-of-conduct-for-the-nature-parks">South Tyrol's nature-park rules</a> prohibit planned camping on the opening stages; the exceptional alpine bivouac rule is not a booking workaround. If you want a tent every night, use the <a href="https://www.thehiking.club/av1-dolomites-itineraries">six-day established-campground variant</a> instead. It stays point-to-point but makes valley detours.</p>
+        <p>All four nights are indoors at staffed mountain huts or lodges. <a href="https://nature-parks.province.bz.it/en/code-of-conduct-for-the-nature-parks">South Tyrol's nature-park rules</a> prohibit planned camping on the opening stages. For a tent every night, see the <a href="https://www.thehiking.club/av1-dolomites-itineraries">six-day established-campground variant</a>, which stays point-to-point but makes valley detours.</p>
       </div>
     </div>
 
     <section id="days" class="days" aria-labelledby="days-title">
       <h2 id="days-title">Day by day</h2>
       <p>Breakfast, lunch and dinner are listed before each day's activities. The food photos show examples, not confirmed menus. Lunch is separate from the hut stay: carry food or ask for a packed lunch the night before. Don't rely on a lunch stop being open.</p>
-      <p>Tap an activity to see a photo of the stop, extra trail notes and its map pin. Walking times exclude breaks. No via ferrata is required on these lines in normal summer conditions; expect steep rock, loose scree and some exposure.</p>
+      <p>Tap an activity for extra notes, photos and map pins. Distances and elevation gains are planning estimates; walking times exclude breaks and the bus ride. No via ferrata is required on the mapped trails in dry, snow-free conditions, but expect steep rock, loose scree and some exposure.</p>
 
       <article id="day-1" class="day" aria-labelledby="day-1-title">
         <div>
-          <h3 id="day-1-title">Braies to Sennes <span>Day 1 &middot; <time datetime="2027-09-21">Sep 21</time> &middot; Sleep at Rifugio Sennes</span></h3>
-          <p class="metrics">5.6&ndash;6.2 mi &middot; +2,950&ndash;3,280 ft &middot; 4&frac12;&ndash;5&frac12; h</p>
+          <h3 id="day-1-title">Braies to Fodara Vedla <span>Day 1 &middot; <time datetime="2027-09-24">Fri, Sep 24</time> &middot; Sleep at Fodara Vedla</span></h3>
+          <p class="metrics">7&ndash;9 mi &middot; +2,900&ndash;3,300 ft &middot; 5&ndash;6&frac12; h</p>
+          <p class="day-arrival"><strong>One night before the hike:</strong> Land in Venice on <time datetime="2027-09-23">Thu, Sep 23</time> and sleep in Dobbiaco. On Friday, take <a href="#trailhead-bus">bus 442 at 8:01 a.m.</a> from Dobbiaco bus station to Lago di Braies. The hike starts at the lake after you get off.</p>
           <figure class="day-photo">
             <img src="photos/braies.webp" width="1200" height="717" alt="Forested slopes and a rocky mountain reflected in Lago di Braies." loading="lazy" decoding="async">
             <figcaption>Lago di Braies &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
           </figure>
           <div class="day-links">
-            <a href="https://dolomites-guide.com/hiking-dolomites/alta-via-1/#day-1">Route notes</a>
-            <a href="#night-1">Sennes booking status</a>
+            <a href="https://www.alltrails.com/trail/italy/south-tyrol/lago-di-braies-rifugio-fodara-vedla-via-rifugio-biella">Trail notes (stop at Fodara before Peder&uuml;)</a>
+            <a href="#night-1">Fodara booking status</a>
           </div>
         </div>
         <table class="schedule" aria-labelledby="day-1-title">
           <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
           <tbody class="day-meals">
             <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
-              <p>Eat in Dobbiaco or Villabassa before bus 442. Get food the night before if you're catching an early bus.</p>
+              <p>Eat in Dobbiaco before bus 442. Buy breakfast and a packed lunch when you arrive Thursday if your lodging won't serve early.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-cornetto.webp" width="600" height="450" alt="A flaky Italian pastry next to a small cup of cappuccino." loading="lazy" decoding="async">
                 <figcaption><strong>Example: cornetto and cappuccino</strong><a href="https://commons.wikimedia.org/wiki/File:Cornetto_e_cappuccino.jpg">Ensahequ</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
@@ -592,7 +614,7 @@
               </figure>
             </div></td></tr>
             <tr><th scope="row">Dinner</th><td><div class="meal-entry">
-              <p><a href="https://www.sennes.com/en/tour/the-kitchen/">Order dinner at Sennes</a>; it's separate from the bed-and-breakfast rate.</p>
+              <p>At Fodara Vedla. Dinner and Saturday breakfast are included in the half-board room rates.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-mushroom-dumplings.webp" width="600" height="450" alt="A plate of bread dumplings in a creamy forest mushroom sauce." loading="lazy" decoding="async">
                 <figcaption><strong>Example: dumplings with mushrooms</strong><a href="https://commons.wikimedia.org/wiki/File:Semmelkn%C3%B6del_and_forest_mushrooms,_Oestrich.jpg">Gerda Arendt</a> &middot; <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption>
@@ -600,6 +622,18 @@
             </div></td></tr>
           </tbody>
           <tbody>
+            <tr><th scope="row">Bus</th><td><details class="activity">
+              <summary>Board bus 442 at Dobbiaco Autostazione (Toblach Busbahnhof).</summary>
+              <div class="activity-body">
+                <figure><img src="photos/braies.webp" width="1200" height="717" alt="The trailhead at Lago di Braies." loading="lazy" decoding="async">
+                  <figcaption>Lago di Braies &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div>
+                  <p>The published 2027 timetable shows 8:01 a.m. from the town bus station (not the train station), arriving at Lago di Braies (Pragser Wildsee) at 8:29 a.m. Recheck the timetable and the September ticket rules before leaving.</p>
+                  <div class="activity-links"><a href="#trailhead-bus">Bus times and ticket rules</a></div>
+                </div>
+              </div>
+            </details></td></tr>
             <tr><th scope="row">Morning</th><td><details class="activity">
               <summary>Start at Lago di Braies and climb to Forcella Sora Forno.</summary>
               <div class="activity-body">
@@ -607,7 +641,7 @@
                   <figcaption>The trailhead lake &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>Take bus 442 from Dobbiaco or Villabassa. Walk the west shore, then follow trail 1 to the saddle. Start early: most of the day's ascent is before the pass.</p>
+                  <p>From the lake bus stop, walk the west shore, then follow trail 1 to the saddle. Most of the day's climbing is before the pass.</p>
                   <div class="activity-links"><a href="?day=1&amp;stop=braies#route">Show on day map</a><a href="https://www.prags.bz/en">Braies access</a></div>
                 </div>
               </div>
@@ -619,20 +653,20 @@
                   <figcaption>Biella below Croda del Becco &middot; <a href="https://commons.wikimedia.org/wiki/File:Croda_del_Becco_and_Rifugio_Biella_202008.jpg">Marie-Lan Ta&yuml; Pamart</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>Carry lunch in case the hut isn't serving. From Biella, cross the plateau to Sennes rather than adding the Croda del Becco summit.</p>
+                  <p>Carry lunch in case the hut isn't serving. Cross the plateau via Sennes, then continue about 1.4 mi to Fodara. Skip the Croda del Becco summit on this first day.</p>
                   <div class="activity-links"><a href="?day=1&amp;stop=biella#route">Show on day map</a></div>
                 </div>
               </div>
             </details></td></tr>
             <tr><th scope="row">Evening</th><td><details class="activity">
-              <summary>Dinner and the first hut night at Sennes.</summary>
+              <summary>Dinner and the first hut night at Fodara Vedla.</summary>
               <div class="activity-body">
-                <figure><img src="photos/sennes.webp" width="720" height="480" alt="Rifugio Sennes on the open Sennes plateau." loading="lazy" decoding="async">
-                  <figcaption>Rifugio Sennes &middot; <a href="https://commons.wikimedia.org/wiki/File:%C3%9C%C4%87ia_de_S%C3%A9nes_20180820.jpg">Marie-Lan Ta&yuml; Pamart</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+                <figure><img src="photos/fodara.webp" width="720" height="480" alt="The Fodara Vedla refuge in the alpine hamlet." loading="lazy" decoding="async">
+                  <figcaption>Fodara Vedla &middot; <a href="https://commons.wikimedia.org/wiki/File:Fodara-03.jpg">Fischer.H</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>Book a bed with breakfast; dinner is ordered separately. Ask about bedding and bring a sleeping-bag liner for dorms.</p>
-                  <div class="activity-links"><a href="?day=1&amp;stop=sennes#route">Show on day map</a><a href="#night-1">Sennes booking status</a></div>
+                  <p>Check in before dinner. The plan is one room for two and a separate room for one, both with private bathrooms.</p>
+                  <div class="activity-links"><a href="?day=1&amp;stop=fodara#route">Show on day map</a><a href="#night-1">Fodara booking status</a></div>
                 </div>
               </div>
             </details></td></tr>
@@ -642,14 +676,14 @@
 
       <article id="day-2" class="day" aria-labelledby="day-2-title">
         <div>
-          <h3 id="day-2-title">Sennes to Fanes <span>Day 2 &middot; <time datetime="2027-09-22">Sep 22</time> &middot; Sleep at Rifugio Fanes</span></h3>
-          <p class="metrics">6.2&ndash;7.5 mi &middot; +1,640&ndash;1,970 ft &middot; 4&ndash;4&frac12; h</p>
+          <h3 id="day-2-title">Fodara Vedla to Fanes <span>Day 2 &middot; <time datetime="2027-09-25">Sat, Sep 25</time> &middot; Sleep at Rifugio Fanes</span></h3>
+          <p class="metrics">5&ndash;6 mi &middot; +1,800&ndash;2,000 ft &middot; 3&frac12;&ndash;4&frac12; h</p>
           <figure class="day-photo">
             <img src="photos/fanes.webp" width="1200" height="900" alt="Timber balconies and a terrace at Rifugio Fanes beside the treeline." loading="lazy" decoding="async">
             <figcaption>Rifugio Fanes &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Fanes_01.JPG">Bbruno</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
           </figure>
           <div class="day-links">
-            <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-2-en/">Stage map and notes</a>
+            <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-2-en/">Stage notes (start at Fodara, not Biella)</a>
             <a href="#night-2">Fanes booking status</a>
           </div>
         </div>
@@ -657,7 +691,7 @@
           <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
           <tbody class="day-meals">
             <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
-              <p>At Sennes, included with the bed-and-breakfast stay.</p>
+              <p>At Fodara Vedla, included with the half-board stay.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-bread-and-jam.webp" width="600" height="400" alt="Slices of bread with red and apricot jam, butter and a cup of coffee." loading="lazy" decoding="async">
                 <figcaption><strong>Example: bread, jam and coffee</strong><a href="https://commons.wikimedia.org/wiki/File:Petit_d%C3%A9jeuner_fran%C3%A7ais.jpg">Nat</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
@@ -680,13 +714,13 @@
           </tbody>
           <tbody>
             <tr><th scope="row">Morning</th><td><details class="activity">
-              <summary>Cross the Sennes pastures to Fodara Vedla.</summary>
+              <summary>Descend from Fodara Vedla to the valley floor.</summary>
               <div class="activity-body">
                 <figure><img src="photos/fodara.webp" width="720" height="480" alt="The Fodara Vedla refuge in the alpine hamlet." loading="lazy" decoding="async">
                   <figcaption>Fodara Vedla &middot; <a href="https://commons.wikimedia.org/wiki/File:Fodara-03.jpg">Fischer.H</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>Walk through Fodara Vedla, then descend the steep switchbacks to Peder&uuml;. The published stage linked under the day photo starts one hut earlier, at Biella.</p>
+                  <p>Leave Fodara on the steep switchbacks down to Peder&uuml;. The shorter stage gives your legs some time before the long climb-and-descent day to Dibona.</p>
                   <div class="activity-links"><a href="?day=2&amp;stop=fodara#route">Show on day map</a></div>
                 </div>
               </div>
@@ -721,15 +755,15 @@
 
       <article id="day-3" class="day" aria-labelledby="day-3-title">
         <div>
-          <h3 id="day-3-title">Fanes to Lagazuoi <span>Day 3 &middot; <time datetime="2027-09-23">Sep 23</time> &middot; Sleep at Rifugio Lagazuoi</span></h3>
-          <p class="metrics">6.8&ndash;8.1 mi &middot; +3,610&ndash;3,940 ft &middot; 5&ndash;6 h</p>
+          <h3 id="day-3-title">Fanes to Dibona <span>Day 3 &middot; <time datetime="2027-09-26">Sun, Sep 26</time> &middot; Sleep at Rifugio Dibona</span></h3>
+          <p class="metrics">10&ndash;11 mi &middot; +3,000&ndash;3,600 ft &middot; 6&ndash;8 h</p>
           <figure class="day-photo">
-            <img src="photos/lagazuoi.webp" width="1152" height="768" alt="Rifugio Lagazuoi on a rocky ridge with layers of Dolomite peaks behind it." loading="lazy" decoding="async">
-            <figcaption>Rifugio Lagazuoi &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Lagazuoi_07-2010_-_panoramio.jpg">adirricor</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+            <img src="photos/dibona.webp" width="720" height="540" alt="Rifugio Angelo Dibona below the rocky Tofana slopes." loading="lazy" decoding="async">
+            <figcaption>Rifugio Dibona &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Dibona.jpg">Lorenzo Colombo (Olonia)</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
           </figure>
           <div class="day-links">
-            <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-3-en/">Stage map and notes</a>
-            <a href="#night-3">Lagazuoi booking status</a>
+            <a href="https://www.montblanctreks.com/blog/dolomites-alta-via-1">Fanes to Dibona route notes</a>
+            <a href="#night-3">Dibona booking status</a>
           </div>
         </div>
         <table class="schedule" aria-labelledby="day-3-title">
@@ -750,7 +784,7 @@
               </figure>
             </div></td></tr>
             <tr><th scope="row">Dinner</th><td><div class="meal-entry">
-              <p>At Lagazuoi. Add dinner when you reserve the bed; it's not included in the bed-and-breakfast rate.</p>
+              <p>At Dibona. Select half board for dinner and Monday breakfast, and check the dinner cutoff before leaving Fanes.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-polenta.webp" width="600" height="400" alt="Soft yellow polenta topped with mushrooms and herbs." loading="lazy" decoding="async">
                 <figcaption><strong>Example: polenta with mushrooms</strong><a href="https://commons.wikimedia.org/wiki/File:Polenta_con_i_funghi_(49653224713).jpg">&#12420;&#12414;&#12375;&#12371;</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption>
@@ -782,15 +816,15 @@
                 </div>
               </div>
             </details></td></tr>
-            <tr><th scope="row">Evening</th><td><details class="activity">
-              <summary>Climb to Lagazuoi for dinner and sunset.</summary>
+            <tr><th scope="row">Afternoon</th><td><details class="activity">
+              <summary>Cross Forcella Lagazuoi and traverse below the Tofana cliffs to Dibona.</summary>
               <div class="activity-body">
-                <figure><img src="photos/lagazuoi-view.webp" width="720" height="480" alt="Layered mountain silhouettes seen from Rifugio Lagazuoi." loading="lazy" decoding="async">
-                  <figcaption>View from Lagazuoi &middot; <a href="https://commons.wikimedia.org/wiki/File:Panorama_dal_rifugio_Lagazuoi.jpg">Stefo2212</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                <figure><img src="photos/col-dei-bos.webp" width="720" height="540" alt="Rocky terrain at Forcella Col dei Bos." loading="lazy" decoding="async">
+                  <figcaption>View from Col dei Bos &middot; <a href="https://commons.wikimedia.org/wiki/File:Dalla_forcella_Col_dei_Bos_(Dolomiti_d%27Ampezzo).jpg">Stefano Carati</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>Allow time for the final climb from the lake on trails 20 and 401. The terrace is at about 9,000 ft; check the hut's arrival and dinner cutoffs before you leave Fanes.</p>
-                  <div class="activity-links"><a href="?day=3&amp;stop=lagazuoi#route">Show on day map</a><a href="#night-3">Lagazuoi booking status</a></div>
+                  <p>From the lake, climb to Forcella Lagazuoi on trail 20. Skip the summit hut and follow signs for Forcella Travenanzes, Col dei Bos and Dibona, using the 404 traverse and 403 descent. Avoid the tunnels and ferrata turnoffs. This is the longest day; start early.</p>
+                  <div class="activity-links"><a href="?day=3&amp;stop=bos#route">Show traverse on day map</a><a href="#night-3">Dibona booking status</a></div>
                 </div>
               </div>
             </details></td></tr>
@@ -800,36 +834,36 @@
 
       <article id="day-4" class="day" aria-labelledby="day-4-title">
         <div>
-          <h3 id="day-4-title">Lagazuoi to Averau <span>Day 4 &middot; <time datetime="2027-09-24">Sep 24</time> &middot; Sleep at Rifugio Averau</span></h3>
-          <p class="metrics">9.3&ndash;9.9 mi &middot; +1,640&ndash;2,130 ft &middot; 5&ndash;6 h</p>
+          <h3 id="day-4-title">Dibona to Malga Federa <span>Day 4 &middot; <time datetime="2027-09-27">Mon, Sep 27</time> &middot; Sleep at Malga Federa</span></h3>
+          <p class="metrics">7&ndash;8 mi &middot; +1,900&ndash;2,300 ft &middot; 4&frac12;&ndash;6 h</p>
           <figure class="day-photo">
-            <img src="photos/cinque-torri.webp" width="1200" height="800" alt="The Cinque Torri rock towers seen from the west." loading="lazy" decoding="async">
-            <figcaption>Cinque Torri &middot; <a href="https://commons.wikimedia.org/wiki/File:Cinque_Torri_01.jpg">Clemens Stockner</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+            <img src="photos/croda.webp" width="720" height="468" alt="Autumn larches and mountains reflected in Lake Federa." loading="lazy" decoding="async">
+            <figcaption>Lake Federa, above the overnight lodge &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_federa.jpg">Julius Silver</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
           </figure>
           <div class="day-links">
-            <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-4-en/">Stage map and notes</a>
-            <a href="#night-4">Averau booking status</a>
+            <a href="https://cortinadelicious.it/EN/e55-tema-2-Discovering-Lake-Federa">Lake Federa trail notes</a>
+            <a href="#night-4">Malga Federa booking status</a>
           </div>
         </div>
         <table class="schedule" aria-labelledby="day-4-title">
           <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
           <tbody class="day-meals">
             <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
-              <p>At Lagazuoi. The hut lists 7&ndash;8 a.m. for September; confirm when booking.</p>
+              <p>At Dibona before the descent to Vervei. Confirm breakfast time with the hut.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-jam-roll.webp" width="600" height="450" alt="A buttered bread roll spread with rose hip jam." loading="lazy" decoding="async">
                 <figcaption><strong>Example: bread roll with jam</strong><a href="https://commons.wikimedia.org/wiki/File:Rose_hip_jam_on_a_bread_roll.jpg">SKopp</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
               </figure>
             </div></td></tr>
             <tr><th scope="row">Lunch</th><td><div class="meal-entry">
-              <p>Order a packed lunch from Lagazuoi the evening before, or detour to Rifugio Dibona if it's serving.</p>
+              <p>Carry a packed lunch from Dibona. Eat near Lake Federa or earlier if the climb takes longer.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-sandwich.webp" width="600" height="399" alt="A sliced sandwich roll filled with cold cuts and greens." loading="lazy" decoding="async">
                 <figcaption><strong>Example: sandwich for the trail</strong><a href="https://commons.wikimedia.org/wiki/File:Cold_cut_sandwich.jpg">jeffreyw</a> &middot; <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
               </figure>
             </div></td></tr>
             <tr><th scope="row">Dinner</th><td><div class="meal-entry">
-              <p>At <a href="https://www.rifugioaverau.it/en/cuisine/the-restaurant/">Averau</a>. Confirm dinner and next-morning breakfast with the hut.</p>
+              <p><strong>Not included or confirmed.</strong> Ask <a href="https://www.malgafedera.it/en/contacts/">Malga Federa</a> about Monday dinner for three before paying. If they'll host you but won't serve dinner, organize a packed meal before leaving Dibona.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-tagliatelle.webp" width="600" height="800" alt="A plate of flat ribbons of pasta with porcini mushrooms." loading="lazy" decoding="async">
                 <figcaption><strong>Example: tagliatelle with porcini</strong><a href="https://commons.wikimedia.org/wiki/File:Tagliatelle_ai_funghi_da_Luciana,_San_Piero_Patti,_Italia.jpg">Gius.arena</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
@@ -838,50 +872,35 @@
           </tbody>
           <tbody>
             <tr><th scope="row">Morning</th><td><details class="activity">
-              <summary>Traverse below Tofana di Rozes via Col dei Bos.</summary>
-              <div class="activity-body">
-                <figure><img src="photos/col-dei-bos.webp" width="720" height="540" alt="Rocky Dolomites terrain viewed from Forcella Col dei Bos." loading="lazy" decoding="async">
-                  <figcaption>View from Col dei Bos &middot; <a href="https://commons.wikimedia.org/wiki/File:Dalla_forcella_Col_dei_Bos_(Dolomiti_d%27Ampezzo).jpg">Stefano Carati</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
-                </figure>
-                <div>
-                  <p>Walk via Forcella Travenanzes to Col dei Bos, then take trail 404 below the Tofana. Stay on the hiking trail, not the ferrata or cave detours. Falzarego is the early road exit from Travenanzes.</p>
-                  <div class="activity-links"><a href="?day=4&amp;stop=bos#route">Show on day map</a></div>
-                </div>
-              </div>
-            </details></td></tr>
-            <tr><th scope="row">Midday</th><td><details class="activity">
-              <summary>Carry lunch or take the short detour to Rifugio Dibona.</summary>
+              <summary>Descend from Dibona through the forest to Vervei.</summary>
               <div class="activity-body">
                 <figure><img src="photos/dibona.webp" width="720" height="540" alt="The mountain hut at Rifugio Angelo Dibona." loading="lazy" decoding="async">
                   <figcaption>Rifugio Dibona &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Dibona.jpg">Lorenzo Colombo (Olonia)</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>Take 403 toward Dibona. If you skip the hut, continue via 412 and the signed connection to the SR48 crossing at Ra Nona.</p>
-                  <div class="activity-links"><a href="?day=4&amp;stop=dibona#route">Show on day map</a></div>
+                  <p>Follow the Dibona&ndash;Vervei walking variant. Cross the SR48 carefully and use the marked paths toward the Pezi&egrave; de Par&ugrave; bridge. Ask Dibona about the crossing and any trail changes before setting off.</p>
+                  <div class="activity-links"><a href="?day=4&amp;stop=vervei#route">Show Vervei on day map</a><a href="https://www.alltrails.com/trail/italy/veneto/alta-via-1-dolomiti-rifugio-dibona-vervei-rifugio-croda-da-lago-variante">Dibona to Lake Federa variant</a></div>
                 </div>
               </div>
             </details></td></tr>
             <tr><th scope="row">Afternoon</th><td><details class="activity">
-              <summary>Climb to Scoiattoli and see Cinque Torri.</summary>
+              <summary>Climb to Lake Federa via trail 434.</summary>
               <div class="activity-body">
-                <figure><img src="photos/cinque-torri.webp" width="1200" height="800" alt="Rock towers of Cinque Torri above the hillside." loading="lazy" decoding="async">
-                  <figcaption>Cinque Torri &middot; <a href="https://commons.wikimedia.org/wiki/File:Cinque_Torri_01.jpg">Clemens Stockner</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                <figure><img src="photos/croda.webp" width="720" height="468" alt="Lake Federa reflecting alpine larches beneath Croda da Lago." loading="lazy" decoding="async">
+                  <figcaption>Lake Federa &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_federa.jpg">Julius Silver</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>From Ra Nona, take 440 toward Rifugio Scoiattoli. Add the short loop below the towers only if weather and time allow.</p>
-                  <div class="activity-links"><a href="?day=4&amp;stop=torri#route">Show on day map</a></div>
+                  <p>From the Pezi&egrave; bridge, take 434 past Cason de Formin to the lake and Rifugio Croda da Lago. This is the main climb; no detour to Cinque Torri or Passo Giau is included.</p>
+                  <div class="activity-links"><a href="?day=4&amp;stop=croda#route">Show lake on day map</a></div>
                 </div>
               </div>
             </details></td></tr>
             <tr><th scope="row">Evening</th><td><details class="activity">
-              <summary>Finish at Averau for the fourth hut night.</summary>
-              <div class="activity-body">
-                <figure><img src="photos/averau.webp" width="720" height="482" alt="Rifugio Averau standing on the high saddle." loading="lazy" decoding="async">
-                  <figcaption>Rifugio Averau &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Averau_2.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
-                </figure>
+              <summary>Walk downhill to Malga Federa for the fourth night.</summary>
+              <div class="activity-body activity-text">
                 <div>
-                  <p>The official stage continues to Nuvolau; our plan stops at Averau. Ask the hut about the signed walking bypass to Passo Giau for the morning.</p>
-                  <div class="activity-links"><a href="?day=4&amp;stop=averau#route">Show on day map</a><a href="#night-4">Averau booking status</a></div>
+                  <p>Follow trail 432 about 1 mi from Lake Federa to the lodge. Malga Federa is below the lake, not the lakeside Croda da Lago hut. Confirm Monday check-in before committing.</p>
+                  <div class="activity-links"><a href="?day=4&amp;stop=malga#route">Show lodge on day map</a><a href="https://www.malgafedera.it/en/malga-federa-hut/">Lodge photos</a><a href="#night-4">Malga Federa booking status</a></div>
                 </div>
               </div>
             </details></td></tr>
@@ -891,14 +910,14 @@
 
       <article id="day-5" class="day" aria-labelledby="day-5-title">
         <div>
-          <h3 id="day-5-title">Averau to Staulanza <span>Day 5 &middot; <time datetime="2027-09-25">Sep 25</time> &middot; Finish at Passo Staulanza</span></h3>
-          <p class="metrics">9.9&ndash;10.6 mi &middot; +1,480&ndash;1,970 ft &middot; 6&ndash;7 h</p>
+          <h3 id="day-5-title">Malga Federa to Staulanza <span>Day 5 &middot; <time datetime="2027-09-28">Tue, Sep 28</time> &middot; Finish at Passo Staulanza</span></h3>
+          <p class="metrics">7&ndash;8 mi &middot; +1,700&ndash;2,200 ft &middot; 4&frac12;&ndash;6 h</p>
           <figure class="day-photo">
-            <img src="photos/mondeval.webp" width="1200" height="875" alt="Monte Pelmo beyond the little lake on the Mondeval plateau." loading="lazy" decoding="async">
-            <figcaption>Lago delle Baste, Mondeval &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_delle_baste_-_mondeval.jpg">El-turbio</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+            <img src="photos/fiume.webp" width="720" height="540" alt="Rifugio Citt&agrave; di Fiume on the walkout below Monte Pelmo." loading="lazy" decoding="async">
+            <figcaption>Rifugio Citt&agrave; di Fiume &middot; <a href="https://commons.wikimedia.org/wiki/File:Rifugio_Citt%C3%A0_di_Fiume_2.jpg">Triedros</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
           </figure>
           <div class="day-links">
-            <a href="https://altavia1dolomites.com/alta-via-1-stages/">Giau walking variant</a>
+            <a href="https://openair.tools/itinerary-planners/alta-via-1#trail-guide">Croda da Lago to Staulanza variant</a>
             <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-6-en/">Staulanza exit (Option 1)</a>
           </div>
         </div>
@@ -906,21 +925,21 @@
           <thead><tr><th scope="col">When</th><th scope="col">Meals &amp; activities</th></tr></thead>
           <tbody class="day-meals">
             <tr><th scope="row">Breakfast</th><td><div class="meal-entry">
-              <p>At Averau before the walk to Passo Giau. Confirm the earliest serving time.</p>
+              <p>At Malga Federa, included in the rate. Confirm the earliest serving time before the climb back to the lake.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-rolls-and-coffee.webp" width="600" height="440" alt="A breakfast table with bread rolls, cups and a coffee pot beside a window." loading="lazy" decoding="async">
                 <figcaption><strong>Example: rolls and coffee</strong><a href="https://commons.wikimedia.org/wiki/File:Fr%C3%BChst%C3%BCck_in_Osterwieck.jpg">Oxfordian Kissuth</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
               </figure>
             </div></td></tr>
             <tr><th scope="row">Lunch</th><td><div class="meal-entry">
-              <p>Carry a picnic for Mondeval. Ask Averau the night before if they can pack lunch.</p>
+              <p>Carry lunch for the walk below Monte Pelmo. Don't rely on Rifugio Citt&agrave; di Fiume serving food.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-speck.webp" width="600" height="400" alt="An open sandwich with thin slices of South Tyrolean speck and a pickle." loading="lazy" decoding="async">
                 <figcaption><strong>Example: South Tyrolean speck sandwich</strong><a href="https://commons.wikimedia.org/wiki/File:Speck_sandwich_at_the_Rifugio_Sint_Crusc.jpg">Kritzolina</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
               </figure>
             </div></td></tr>
             <tr><th scope="row">Dinner</th><td><div class="meal-entry">
-              <p>After the Staulanza pickup, eat in Cortina if you're stopping there, or at your onward destination.</p>
+              <p>After the Staulanza pickup, eat near Venice Marco Polo if taking the Wednesday morning flight.</p>
               <figure class="meal-photo">
                 <img src="photos/meal-casunziei.webp" width="600" height="450" alt="Half-moon filled pasta arranged on a plate with grated cheese and garnish." loading="lazy" decoding="async">
                 <figcaption><strong>Example: casunziei, beet-filled pasta</strong><a href="https://commons.wikimedia.org/wiki/File:Casunziei_alle_rape_rosse_al_rifugio_Venezia_-_panoramio.jpg">ildirettore</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
@@ -929,26 +948,14 @@
           </tbody>
           <tbody>
             <tr><th scope="row">Morning</th><td><details class="activity">
-              <summary>Take the walking bypass around Nuvolau to Passo Giau.</summary>
+              <summary>Climb back to Lake Federa and cross Forcella Ambrizzola.</summary>
               <div class="activity-body">
-                <figure><img src="photos/giau.webp" width="720" height="480" alt="The road at Passo Giau crossing an alpine saddle." loading="lazy" decoding="async">
-                  <figcaption>Passo Giau &middot; <a href="https://commons.wikimedia.org/wiki/File:Passo_Giau_SP638.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                <figure><img src="photos/croda.webp" width="720" height="468" alt="Lake Federa on the way back to the Alta Via 1." loading="lazy" decoding="async">
+                  <figcaption>Lake Federa &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_federa.jpg">Julius Silver</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>Take trails 464 and 452, not the ladder-and-cable descent from Rifugio Nuvolau. From the Giau road pass, take 436 up to Forcella Giau.</p>
-                  <div class="activity-links"><a href="?day=5&amp;stop=giau#route">Show on day map</a></div>
-                </div>
-              </div>
-            </details></td></tr>
-            <tr><th scope="row">Midday</th><td><details class="activity">
-              <summary>Picnic on the Mondeval plateau and cross Forcella Ambrizzola.</summary>
-              <div class="activity-body">
-                <figure><img src="photos/mondeval.webp" width="1200" height="875" alt="A small lake and open terrain on the Mondeval plateau." loading="lazy" decoding="async">
-                  <figcaption>Mondeval plateau &middot; <a href="https://commons.wikimedia.org/wiki/File:Lago_delle_baste_-_mondeval.jpg">El-turbio</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
-                </figure>
-                <div>
-                  <p>Bring lunch. Continue through the meadows to Forcella Ambrizzola, then take 458 and 467 toward Citt&agrave; di Fiume below Monte Pelmo.</p>
-                  <div class="activity-links"><a href="?day=5&amp;stop=mondeval#route">Show on day map</a></div>
+                  <p>Retrace trail 432 uphill to Croda da Lago (about 40 minutes), then take 434 to Forcella Ambrizzola. Rejoin the Alta Via 1 toward Monte Pelmo on trails 458 and 467, not west toward Passo Giau.</p>
+                  <div class="activity-links"><a href="?day=5&amp;stop=ambrizzola#route">Show pass on day map</a></div>
                 </div>
               </div>
             </details></td></tr>
@@ -971,7 +978,7 @@
                   <figcaption>View from Staulanza &middot; <a href="https://commons.wikimedia.org/wiki/File:Monte_Civetta_from_Passo_Staulanza.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
                 </figure>
                 <div>
-                  <p>Allow around 90 minutes from Citt&agrave; di Fiume on trail 472. Meet at Rifugio Passo Staulanza, not at the lower Citt&agrave; di Fiume trailhead car park.</p>
+                  <p>Allow up to 90 minutes from Citt&agrave; di Fiume on trail 472. Verify the current trail or signed diversion with the hut. Meet the driver at Rifugio Passo Staulanza, not at the lower trailhead car park.</p>
                   <div class="activity-links"><a href="?day=5&amp;stop=staulanza#route">Show on day map</a><a href="https://www.staulanza.it/">Pickup location</a></div>
                 </div>
               </div>
@@ -983,82 +990,76 @@
 
     <section id="logistics" class="booking" aria-labelledby="booking-title">
       <h2 id="booking-title">What to book</h2>
-      <p><strong>September 21&ndash;25, 2027 (tentative).</strong> Book four one-night stays for three adults. The dates below show check-in and check-out. No hut night is needed at Staulanza.</p>
-      <p class="booking-checked">The four-night chain is not confirmed. No online offer or a disabled date is not proof that a hut is sold out.</p>
-      <p class="booking-budget"><strong>Four-night dorm budget: about $393 per person, or $1,179 for three.</strong> Includes breakfast after each hut night and dinner at Fanes, Lagazuoi and Averau. Add dinner at Sennes, lunches, drinks, local taxes and transport.</p>
-      <p class="booking-checked">Dorm rates are per adult, per night; the Fanes room offer is a group total. USD estimates use the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html">ECB rate on December 4, 2026</a> (&euro;1 = $1.0801) before rounding. Sennes has a published summer 2027 dorm rate; the other dorm prices are 2026 estimates.</p>
-      <p id="room-split"><strong>Room split for three (2 + 1):</strong> In one enquiry per hut, ask for two beds together and a private room for one person. A bed in a different dorm still comes with roommates. This split isn't confirmed for these dates, and the dorm budget doesn't include a private room. Ask for the total price and confirm the room split before paying.</p>
+      <p><strong>September 24&ndash;28, 2027.</strong> Four one-night stays for three adults. Nothing is reserved; recheck the rooms, prices and cancellation terms before paying. Book the <a href="#transport">Sep 23 night in Dobbiaco</a> separately.</p>
+      <p class="booking-budget"><strong>Four mountain nights: about &euro;1,632 for three, or $588.61 each.</strong> Dinner and breakfast on the first three nights; breakfast only at Malga Federa. Add the Monday dinner, lunches, local taxes, transport and rooms before and after the hike.</p>
+      <p class="booking-checked">Amounts in euros are for the group. USD shares split the total equally, using <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html">&euro;1 &asymp; $1.082</a> for planning, not a guaranteed rate.</p>
+      <p id="room-split"><strong>Room split:</strong> Two private rooms (2 + 1) at Fodara, Fanes and Malga Federa. Dibona is the exception: three bunks together in a shared room, not a private triple.</p>
       <ol class="booking-nights" aria-label="Hut nights in order">
         <li id="night-1">
-          <div class="night-date"><time datetime="2027-09-21">Sep 21</time>&ndash;<time datetime="2027-09-22">22</time><br>Night 1</div>
-          <div class="night-hut">Rifugio Sennes</div>
+          <div class="night-date"><time datetime="2027-09-24">Sep 24</time>&ndash;<time datetime="2027-09-25">25</time><br>Night 1</div>
+          <div class="night-hut">Fodara Vedla</div>
+          <p class="night-price"><strong>&euro;580 for three</strong><small>$209.19 per person</small></p>
           <div class="night-status">
-            <p class="night-price"><strong>About $64</strong> (&euro;59) for a dorm bed and breakfast. Dinner is separate. Published summer 2027 rate.</p>
-            <strong>Request only</strong>
-            <p>This night falls within the published June 6&ndash;October 2 season. The hut takes enquiries and does not show live beds.</p>
-            <p><strong>2 + 1:</strong> Sennes lists rooms and dorms, but no dedicated single. Ask whether one guest can have a room to themselves.</p>
-            <a href="https://www.sennes.com/en/contact/">Request Sennes beds</a>
-            <a href="https://www.sennes.com/en/tour/the-rooms/">Season and rates</a>
-            <a href="?hut=fodara#route">Compare Fodara Vedla and Biella on the map</a>
+            <strong>Two private rooms shown online</strong>
+            <p>Choose an ensuite room for two and another for one. Both are listed as double rooms (&euro;290 each, with dinner and breakfast).</p>
+            <a href="https://www.fodara.it/en#q9ShPDKO">Check Fodara rooms</a>
+            <a href="?hut=fodara#route">Compare Night 1 huts on the map</a>
           </div>
         </li>
         <li id="night-2">
-          <div class="night-date"><time datetime="2027-09-22">Sep 22</time>&ndash;<time datetime="2027-09-23">23</time><br>Night 2</div>
+          <div class="night-date"><time datetime="2027-09-25">Sep 25</time>&ndash;<time datetime="2027-09-26">26</time><br>Night 2</div>
           <div class="night-hut">Rifugio Fanes</div>
+          <p class="night-price"><strong>&euro;530 for three</strong><small>$191.15 per person</small></p>
           <div class="night-status">
-            <p class="night-price"><strong>About $103</strong> (&euro;95) for a dorm bed, dinner and breakfast. <a href="https://altavia1dolomites.com/alta-via-1-cost/#list-of-2026-prices-for-alta-via-1-huts">2026 planning rate</a>.</p>
-            <strong>Online offer seen, not reserved</strong>
-            <p>At the last check, Fanes showed the Piz Stiga room for all three adults for <strong>&euro;519 total (about $561)</strong>, including dinner and breakfast. That's one room, not the 2 + 1 split. Recheck the offer before relying on it. Nearby Lavarella is a backup for the same night.</p>
-            <p><strong>2 + 1:</strong> Fanes lists a <a href="https://www.rifugiofanes.com/en/rates-request/prices-conditions">single room with a shared bathroom</a>. Ask directly for the single plus two beds together.</p>
-            <a href="https://www.rifugiofanes.com/en/booking">Fanes calendar</a>
-            <a href="https://www.rifugiofanes.com/en/rates-request/request-reservation/">Enquire with Fanes</a>
-            <a href="https://lavarella.it/en/book-online">Check Lavarella beds</a>
-            <a href="?hut=lavarella#route">Compare with Lavarella on the map</a>
+            <strong>Two private rooms shown online</strong>
+            <p>Choose the ensuite two-bed bunk room (&euro;270) and Col Bechei for one (&euro;260, also ensuite). Both include dinner and breakfast. The lower-priced Soraya room has a shared bathroom.</p>
+            <a href="https://www.rifugiofanes.com/en/booking">Check Fanes rooms</a>
+            <a href="?hut=lavarella#route">Compare Lavarella on the map</a>
           </div>
         </li>
         <li id="night-3">
-          <div class="night-date"><time datetime="2027-09-23">Sep 23</time>&ndash;<time datetime="2027-09-24">24</time><br>Night 3</div>
-          <div class="night-hut">Rifugio Lagazuoi</div>
+          <div class="night-date"><time datetime="2027-09-26">Sep 26</time>&ndash;<time datetime="2027-09-27">27</time><br>Night 3</div>
+          <div class="night-hut">Rifugio Dibona</div>
+          <p class="night-price"><strong>About &euro;225 for three</strong><small>$81.15 per person</small></p>
           <div class="night-status">
-            <p class="night-price"><strong>About $130</strong> (&euro;120) for a dorm bed with breakfast and dinner: about $92 for bed and breakfast plus $38 for dinner. Published summer 2026 tariff.</p>
-            <strong>Email for availability</strong>
-            <p>The calendar didn't show a bookable night on September 23. Email to confirm the hut is open and has room for three.</p>
-            <p><strong>2 + 1:</strong> No single is listed. Ask if one person can book a twin or double for sole use. The summer 2026 rate was about $270&ndash;$281 per room (&euro;250&ndash;260), including breakfast but not dinner.</p>
-            <p><strong>Alternative:</strong> <a href="?hut=dibona#route">Compare Dibona on the map</a>. The last search showed shared beds for three. Going via Lagazuoi moves about 4 mi of the Day 4 traverse onto Day 3. Check the longer stage before booking.</p>
-            <a href="https://rifugiolagazuoi.com/EN/disponibilita.php#TabDisp">Lagazuoi availability</a>
-            <a href="https://rifugiolagazuoi.com/EN/p2-Overnight-stay-in-the-Rifugio">Published rates</a>
-            <a href="mailto:info@rifugiolagazuoi.com">Email Lagazuoi</a>
+            <strong>Three shared bunks shown online</strong>
+            <p>Choose three bunks in the six-bed Scoiattolo room. The booking site didn't offer a way to block the unused bunks for this night. Check the half-board total before paying.</p>
             <a href="https://www.rifugiodibona.app/en">Check Dibona beds</a>
+            <a href="https://ed9aa15e1acb4989fc5d62c92b0a15e2.cdn.bubble.io/f1710361436174x261882469089663520/9.jpg">See the Scoiattolo room</a>
+            <a href="?hut=dibona#route">Compare Night 3 huts on the map</a>
           </div>
         </li>
         <li id="night-4">
-          <div class="night-date"><time datetime="2027-09-24">Sep 24</time>&ndash;<time datetime="2027-09-25">25</time><br>Night 4</div>
-          <div class="night-hut">Rifugio Averau</div>
+          <div class="night-date"><time datetime="2027-09-27">Sep 27</time>&ndash;<time datetime="2027-09-28">28</time><br>Night 4</div>
+          <div class="night-hut">Malga Federa</div>
+          <p class="night-price"><strong>About &euro;297 for three</strong><small>$107.12 per person</small></p>
           <div class="night-status">
-            <p class="night-price"><strong>About $97</strong> (&euro;90) for a dorm bed, dinner and breakfast. <a href="https://altavia1dolomites.com/alta-via-1-cost/#list-of-2026-prices-for-alta-via-1-huts">2026 planning rate</a>.</p>
-            <strong>Availability unconfirmed</strong>
-            <p>The calendar didn't confirm availability for September 24. Averau posts cancellations online and has no waitlist.</p>
-            <p><strong>2 + 1:</strong> Averau lists a <a href="https://www.rifugioaverau.it/en/sleep/">private two-bed bunk room</a>. Ask if one person can reserve it, and what the whole room would cost.</p>
-            <p><strong>Alternatives:</strong> <a href="?hut=croda#route">Compare Croda da Lago and Scoiattoli on the map</a>. Croda showed three dorm beds for &euro;240 total with dinner and breakfast. This changes the walk on Days 4 and 5. Scoiattoli offered a waitlist for three. Recheck both before relying on them.</p>
-            <a href="https://rifugioaverau.bukly.com/booking">Averau calendar</a>
-            <a href="mailto:rifugioaverau@gmail.com">Email Averau</a>
-            <a href="https://www.rifugioscoiattoli.it/booking/eng/">Check Scoiattoli</a>
-            <a href="https://www.crodadalago.it/en/booking/">Check Croda da Lago</a>
+            <strong>Two rooms shown online; confirm Monday check-in</strong>
+            <p>Choose a twin for two and a separate double for one (&euro;180 + &euro;90; budget &euro;27 for the listed single-use supplement). Breakfast is included. Lunch is closed on Mondays, and dinner is listed by reservation for groups of 10 or more. Confirm lodging and ask about dinner for three before paying. Lakeside Croda da Lago is the shared-room backup.</p>
+            <a href="https://www.malgafedera.it/en/booking-now/">Check Malga Federa rooms</a>
+            <a href="https://www.malgafedera.it/en/contacts/">Confirm Monday service</a>
+            <a href="?hut=croda#route">Compare with Croda da Lago on the map</a>
           </div>
         </li>
       </ol>
-      <p><strong>Booking order:</strong> Ask Lagazuoi and Averau first. Get all four nights and the room arrangements confirmed in writing before paying any nonrefundable deposits or transport. Check dinner and breakfast, arrival cutoff, bedding, deposit and cancellation terms with each hut.</p>
+      <p><strong>Before paying:</strong> Confirm Malga Federa's Monday check-in first, then get the four nights and room assignments in writing. Check meals, arrival cutoffs, bedding, deposits and cancellation terms. An enquiry for a different date doesn't carry over.</p>
     </section>
 
-    <section class="practical" aria-label="Transport and trail preparation">
+    <section id="transport" class="practical" aria-label="Flights and ground transport">
       <div>
-        <h2>Transport to arrange</h2>
-        <p><strong>Outbound:</strong> Target a U.S. departure on <time datetime="2027-09-19">Sunday, September 19</time>. Arrive in Italy on <time datetime="2027-09-20">Monday, September 20</time> and stay that night in Dobbiaco or Villabassa.</p>
-        <p><strong>Trailhead:</strong> Take bus 442 to Lago di Braies on <time datetime="2027-09-21">Tuesday, September 21</time>. Check the <a href="https://www.prags.bz/en">official Braies access page</a> for the 2027 timetable and whether you need an advance ticket.</p>
-        <p><strong>Finish:</strong> Prebook a pickup on <time datetime="2027-09-25">Saturday, September 25</time> at <a href="https://www.staulanza.it/">Rifugio Passo Staulanza</a>, not the lower trailhead. Leave a buffer for the hike and arrange onward transport toward your departure airport. Cortina has a <a href="https://www.cortinaexpress.it/en/">coach toward Venice</a>; check connections before relying on it.</p>
-        <p><strong>Return:</strong> Aim to land in the U.S. on <time datetime="2027-09-26">Sunday, September 26</time>. Check the U.S. arrival date when booking, not just the departure date from Italy.</p>
+        <h2>Travel &amp; buses</h2>
+        <p><strong>Thu, Sep 23 &middot; Venice to Dobbiaco:</strong> Land at Marco Polo (VCE) and transfer to Dobbiaco (Toblach). Check <a href="https://www.cortinaexpress.it/en/timetable/">Cortina Express</a> for a through coach. Otherwise, take the airport coach to Cortina, then <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/445_20261213.pdf">bus 445 from Cortina Scuole to Dobbiaco Autostazione</a>. The published 445 timetable shows a last departure at 7:05 p.m.; verify the September airport coach and where it drops you off. Prebook a car to Dobbiaco if arriving too late for the buses.</p>
+        <p>Sleep in Dobbiaco that night, ideally near the bus station. Pick up breakfast and lunch for Friday. There is no hiking on arrival day.</p>
+        <p id="trailhead-bus"><strong>Fri, Sep 24 &middot; bus 442 to the trailhead:</strong> Board at <strong>Dobbiaco Autostazione (Toblach Busbahnhof)</strong>, not the train station. Get there 10&ndash;15 minutes early for the <strong>8:01 a.m. bus to Lago di Braies (Pragser Wildsee), arriving 8:29 a.m.</strong> Backup: 8:31 &rarr; 8:59 a.m. If you're staying in Villabassa instead, the same buses stop at Piazza Von Kurz at 8:09 and 8:39 a.m.</p>
+        <p>The <a href="https://www.suedtirolmobil.info/fileadmin/pdf/2027/442_20261213.pdf">published 2027 timetable (PDF)</a> lists advance reservations from July 1 through September 15. Plan on a regular bus ticket for Sep 24, but recheck times and <a href="https://www.prags.bz/en">Braies access and ticket rules</a> before you go.</p>
+        <p><strong>Tue, Sep 28 &middot; Staulanza to Venice:</strong> Prebook a pickup at <a href="https://www.staulanza.it/">Rifugio Passo Staulanza</a>, not the lower trailhead. Allow for a late finish and sleep near VCE before flying home on <time datetime="2027-09-29">Wed, Sep 29</time>. A direct transfer is simplest; use a Cortina connection only if the coach timetable fits.</p>
       </div>
       <div>
+        <h2 id="flights">Capital One Travel flights</h2>
+        <p><strong>Three economy travelers, Boston (BOS) &harr; Venice (VCE).</strong> Times are local. Fares were seen at trip review on Dec 14, 2026, not booked or held.</p>
+        <p><strong>Best fit for <a href="https://travel.capitalone.com/flights/shop/?origin=BOS&amp;destination=VCE&amp;departureDate=2027-09-22&amp;returnDate=2027-09-29&amp;tripCategory=round_trip&amp;stopsOption=ANY_NUMBER&amp;adultsCount=3&amp;childrenCount=0&amp;infantsInSeatCount=0&amp;infantsOnLapCount=0">Sep 22&ndash;29</a>: Delta out, Air France home &middot; about $1,058 each ($3,174 for three).</strong> BOS 7:40 p.m. &rarr; VCE 9:30 a.m. Sep 23, nonstop (7 hr 50 min). Sep 29: VCE 9:50 a.m. &rarr; BOS 3:05 p.m. (11 hr 15 min, with 1 hr 25 min at Paris-CDG). Basic/Light fares include a carry-on; checked bags cost extra.</p>
+        <p><strong>Nonstop both ways, <a href="https://travel.capitalone.com/flights/shop/?origin=BOS&amp;destination=VCE&amp;departureDate=2027-09-22&amp;returnDate=2027-09-30&amp;tripCategory=round_trip&amp;stopsOption=ANY_NUMBER&amp;adultsCount=3&amp;childrenCount=0&amp;infantsInSeatCount=0&amp;infantsOnLapCount=0">Sep 22&ndash;30</a>: Delta &middot; about $1,060 each ($3,180 for three).</strong> Same outbound. Sep 30: VCE 11:40 a.m. &rarr; BOS 2:40 p.m. (9 hr nonstop). Adds a night in Italy after the hike; hiking dates stay the same.</p>
+        <p><strong>Budget, Sep 22&ndash;29: Turkish Airlines EcoFly &middot; about $833 each ($2,499 for three).</strong> BOS 9:50 p.m. &rarr; VCE 7:00 p.m. Sep 23 (15 hr 10 min, with 3 hr 15 min at Istanbul-IST). Sep 29: VCE 9:40 a.m. &rarr; BOS 7:55 p.m. (16 hr 15 min, with 3 hr 25 min at IST). Price out a private transfer before choosing it: the arrival is too late for the coach-to-445 plan.</p>
         <h2>Before you leave</h2>
         <p>Pack a hut liner, grippy footwear, waterproofs, warm layers, a headlamp, cash and offline trail maps. Late September can bring early snow or ice on the passes. Check trail conditions with the huts, especially before crossing Forcella del Lago on Day 3.</p>
       </div>
@@ -1066,13 +1067,13 @@
 
     <section id="variants" class="options" aria-labelledby="options-title">
       <h2 id="options-title">If you have four or six days</h2>
-      <p><strong>Four days:</strong> Exit on Day 4 (<time datetime="2027-09-24">September 24</time>) at Passo Falzarego after the Lagazuoi night. Use the signed 402 walking descent from Forcella Travenanzes in suitable conditions, or the cable car if operating. You'll miss Cinque Torri and Mondeval.</p>
-      <p><strong>Six days:</strong> Stop at <a href="https://rifugiocittadifiume.it/prenota/">Rifugio Citt&agrave; di Fiume</a> on Day 5 (<time datetime="2027-09-25">September 25</time>) for a fifth hut night, then walk trail 472 to the Staulanza pickup point on <time datetime="2027-09-26">September 26</time>. This moves the finish to the planned flight-home day, so adjust the return flight if you choose this option.</p>
+      <p><strong>Four days:</strong> After Dibona, end the hike at the SR48 road in Vervei on <time datetime="2027-09-27">Sep 27</time> with a prearranged pickup. Skip Malga Federa, Lake Federa and the Staulanza finish.</p>
+      <p><strong>Six days:</strong> Stay at <a href="https://rifugiocittadifiume.it/prenota/">Rifugio Citt&agrave; di Fiume</a> on <time datetime="2027-09-28">Sep 28</time>, then walk out to Staulanza on <time datetime="2027-09-29">Sep 29</time>. Move the airport night and return flight at least a day later.</p>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>Route references: <a href="https://www.prenotarifugi.cai.it/itinerario/alta-via-n-1-dolomiti/">Club Alpino Italiano</a>, <a href="https://cortina.dolomiti.org/en/escursioni/alta-via-n-1-stage-4-en/">Dolomiti Cortina</a> and <a href="https://altavia1dolomites.com/alta-via-1-stages/">Alta Via 1 Dolomites stage notes</a>. Check current conditions, dates and maps before departure.</p>
+    <p>Route references: <a href="https://www.prenotarifugi.cai.it/itinerario/alta-via-n-1-dolomiti/">Club Alpino Italiano</a>, <a href="https://openair.tools/itinerary-planners/alta-via-1#trail-guide">Dibona variant</a>, <a href="https://cortinadelicious.it/EN/e55-tema-2-Discovering-Lake-Federa">Lake Federa trail guide</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Check current conditions, dates and maps before departure.</p>
     <p class="photo-credit">Cover: <a href="https://commons.wikimedia.org/wiki/File:Blick_aufs_Tofane-Felsenfenster_in_den_Dolomiten,_Tofana_di_Mezzo_und_Tofana_di_Rozes_-_Cinque_Torri_am_Morgen_-_5torri_illuminate_dal_rifugio_Nuvolau_(cropped).jpg">Madame74, Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &middot; displayed cropped.</p>
     <p class="photo-credit">Day, activity and meal photos are from Wikimedia Commons, resized and displayed cropped. Each caption links to the original and its license.</p>
   </footer>

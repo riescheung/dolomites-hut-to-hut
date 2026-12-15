@@ -4,42 +4,43 @@ const trailStops = {
   braies: { name: 'Lago di Braies', note: 'Trailhead at the north shore', point: [46.69972, 12.08523] },
   forno: { name: 'Forcella Sora Forno', note: 'First high pass', point: [46.66760, 12.08320] },
   biella: { name: 'Rifugio Biella', note: 'Lunch stop below Croda del Becco', point: [46.66570, 12.08454] },
-  sennes: { name: 'Rifugio Sennes', note: 'Night 1 on the Sennes plateau', point: [46.65353, 12.05950] },
-  fodara: { name: 'Fodara Vedla', note: 'Mountain hamlet above the descent', point: [46.63564, 12.06096] },
+  sennes: { name: 'Rifugio Sennes', note: 'Plateau stop on the way to Fodara', point: [46.65353, 12.05950] },
+  fodara: { name: 'Fodara Vedla', note: 'Night 1 in the alpine hamlet', point: [46.63564, 12.06096] },
   pederu: { name: 'Peder\u00fc', note: 'Lunch or water stop on the valley floor', point: [46.63891, 12.04169] },
   fanes: { name: 'Rifugio Fanes', note: 'Night 2', point: [46.61227, 12.01403] },
   lavarella: { name: 'Rifugio Lavarella', point: [46.61123, 12.00699] },
   limo: { name: 'Passo di Limo', note: 'Pass above Rifugio Fanes', point: [46.60936, 12.01531] },
   forcella: { name: 'Forcella del Lago', note: 'Steep descent on trail 20B', point: [46.55660, 12.00627] },
   lagolagazuoi: { name: 'Lago di Lagazuoi', note: 'Lake below the pass', point: [46.55166, 12.00491] },
-  lagazuoi: { name: 'Rifugio Lagazuoi', note: 'Night 3 at about 9,000 ft', point: [46.52785, 12.00796] },
+  lagazuoi: { name: 'Rifugio Lagazuoi', point: [46.52785, 12.00796] },
+  passlagazuoi: { name: 'Forcella Lagazuoi', note: 'Turn east below the summit hut', point: [46.53050, 12.01310] },
   travenanzes: { name: 'Forcella Travenanzes', note: 'Falzarego exit branches off here', point: [46.53091, 12.01997] },
   bos: { name: 'Col dei Bos', note: 'Traverse below Tofana di Rozes', point: [46.53356, 12.03547] },
-  dibona: { name: 'Rifugio Dibona', note: 'Optional lunch detour', point: [46.53240, 12.06991] },
-  ranona: { name: 'Ra Nona', note: 'Cross SR48 and pick up trail 440', point: [46.51914, 12.02752] },
-  torri: { name: 'Rifugio Scoiattoli', note: 'Optional loop below Cinque Torri', point: [46.50809, 12.04661] },
-  averau: { name: 'Rifugio Averau', note: 'Night 4', point: [46.49958, 12.04044] },
-  croda: { name: 'Rifugio Croda da Lago', point: [46.48652, 12.10574] },
-  giau: { name: 'Passo Giau', note: 'Road pass reached on the 452 walking bypass', point: [46.48252, 12.05367] },
-  mondeval: { name: 'Mondeval', note: 'Meadows after Forcella Giau', point: [46.46992, 12.08854] },
+  dibona: { name: 'Rifugio Dibona', note: 'Night 3 below the Tofana cliffs', point: [46.53240, 12.06991] },
+  vervei: { name: 'Vervei', note: 'Cross the SR48 road with care', point: [46.52027, 12.09346] },
+  pezie: { name: 'Pezi\u00e8 de Par\u00f9 bridge', note: 'Trail 434 starts the climb to Lake Federa', point: [46.51634, 12.09713] },
+  croda: { name: 'Rifugio Croda da Lago', note: 'Lunch stop by Lake Federa, above the lodge', point: [46.48652, 12.10574] },
+  malga: { name: 'Malga Federa', note: 'Night 4 about 1 mi below Lake Federa', point: [46.48814, 12.11577] },
+  torri: { name: 'Rifugio Scoiattoli', point: [46.50809, 12.04661] },
+  averau: { name: 'Rifugio Averau', point: [46.49958, 12.04044] },
   ambrizzola: { name: 'Forcella Ambrizzola', note: 'Turn south toward Monte Pelmo', point: [46.46881, 12.10769] },
   fiume: { name: 'Citt\u00e0 di Fiume', note: 'Optional fifth hut night on the six-day plan', point: [46.43696, 12.12248] },
   staulanza: { name: 'Passo Staulanza', note: 'Finish and prearranged pickup at the rifugio', point: [46.42106, 12.10433] }
 };
 
-// First hut in each group is the original overnight stop. Alternatives are
+// First hut in each group is the planned overnight stop. Alternatives are
 // locations, not waypoints to splice into the walking lines.
 const hutNights = [
   [
     {
-      key: 'sennes', appeal: 'Open plateau',
-      stay: 'Views across the Sennes plateau and a shorter first day than Fodara. Ask for a room with its own shower. Breakfast is included, dinner is separate.',
-      url: 'https://www.sennes.com/en/contact/'
+      key: 'fodara', appeal: 'South Tyrolean cooking',
+      stay: 'Two private rooms with their own bathrooms, dinner and breakfast. Finish Day 1 here instead of stopping about 1.4 mi earlier at Sennes.',
+      url: 'https://www.fodara.it/en#q9ShPDKO'
     },
     {
-      key: 'fodara', appeal: 'South Tyrolean cooking',
-      stay: 'Walk about 1.3 mi farther on Day 1 and save that distance on Day 2. The family serves a seasonal dinner. Private rooms have their own bathrooms; bunk rooms share.',
-      url: 'https://www.fodara.it/en'
+      key: 'sennes', appeal: 'Open plateau',
+      stay: 'Views across the Sennes plateau and a shorter first day than Fodara. Ask for availability on the revised dates. Breakfast is included, dinner is separate.',
+      url: 'https://www.sennes.com/en/contact/'
     },
     {
       key: 'biella', appeal: 'Shortest first day',
@@ -50,7 +51,7 @@ const hutNights = [
   [
     {
       key: 'fanes', appeal: 'Private bath option',
-      stay: 'A Ladin dinner and a breakfast buffet. The Piz Stiga offer was one room for three with a private bathroom. Check the third bed before paying.',
+      stay: 'A Ladin dinner and a breakfast buffet. The planned split is a private bunk room for two and Col Bechei for one, both with private bathrooms.',
       url: 'https://www.rifugiofanes.com/en/booking'
     },
     {
@@ -61,41 +62,53 @@ const hutNights = [
   ],
   [
     {
-      key: 'lagazuoi', appeal: 'Sunset at 9,000 ft',
-      stay: 'On a clear evening you can watch the sun set over layers of peaks from the terrace. Even private rooms share bathrooms, and hot showers cost extra.',
-      url: 'https://rifugiolagazuoi.com/EN/disponibilita.php#TabDisp'
+      key: 'dibona', appeal: 'Below the Tofana cliffs',
+      stay: 'Three bunks in the shared six-bed Scoiattolo room, with no option shown to block the other beds. The walk skips the Lagazuoi summit hut and traverses via Col dei Bos.',
+      url: 'https://www.rifugiodibona.app/en'
     },
     {
-      key: 'dibona', appeal: 'Below the Tofana cliffs',
-      stay: 'Going via Lagazuoi adds roughly 4 mi to Day 3, including the rocky traverse. Check daylight and dinner time. If a room is empty, ask about blocking the spare bunks for privacy.',
-      url: 'https://www.rifugiodibona.app/en'
+      key: 'lagazuoi', appeal: 'Sunset at 9,000 ft',
+      stay: 'A high terrace above layers of peaks. Switching to Lagazuoi moves the Tofana traverse to Day 4; recheck beds and the longer stage.',
+      url: 'https://rifugiolagazuoi.com/EN/disponibilita.php#TabDisp'
     }
   ],
   [
     {
-      key: 'averau', appeal: 'Dinner on the saddle',
-      stay: 'The pick for local pasta, a long wine list and breakfast facing the peaks. Some rooms have private bathrooms. The original walk continues to Passo Giau.',
-      url: 'https://www.rifugioaverau.it/en/sleep/'
+      key: 'malga', photo: 'croda', appeal: 'Private rooms below Lake Federa',
+      stay: 'A twin for two and a double for single use, about 1 mi below the lake pictured here. Confirm Monday check-in and dinner before paying.',
+      url: 'https://www.malgafedera.it/en/booking-now/'
     },
     {
       key: 'croda', appeal: 'Lakeside sunrise and sauna',
-      stay: 'Dorms sleep 6, 9 or 15. The route from Cinque Torri via Lake Federa skips Passo Giau and Mondeval, rejoining at Forcella Ambrizzola. Replan Days 4 and 5 before booking.',
+      stay: 'Dorms sleep 6, 9 or 15. Staying at the lake saves the walk down to Malga Federa and the climb back the following morning.',
       url: 'https://www.crodadalago.it/en/booking/'
     },
     {
+      key: 'averau', appeal: 'Dinner on the saddle',
+      stay: 'Local pasta and breakfast facing the peaks. This is on the route via Cinque Torri and Passo Giau instead of Lake Federa.',
+      url: 'https://www.rifugioaverau.it/en/sleep/'
+    },
+    {
       key: 'torri', appeal: 'Front row at Cinque Torri', photo: 'cinque-torri',
-      stay: 'Stop at the rock towers before the climb to Averau. That climb moves to Day 5 if you follow the original walk. The hut offered a waitlist, not three beds.',
+      stay: 'Stop at the rock towers before the climb to Averau. This switches the last two days to the Cinque Torri and Passo Giau route.',
       url: 'https://www.rifugioscoiattoli.it/booking/eng/'
     }
   ]
 ];
 
-// Simplified from OSM's Alta Via 1 and signed trail relations, including the
-// Day 4 Tofana traverse and the Day 5 hiking bypass (464/452) and exit (472).
+// Trail 432 is walked downhill on Day 4 and retraced uphill on Day 5.
+const federaSpur = [
+  [46.48635,12.10568], [46.48543,12.10660], [46.48598,12.10739], [46.48528,12.10805],
+  [46.48497,12.10911], [46.48427,12.11011], [46.48311,12.11087], [46.48324,12.11150],
+  [46.48296,12.11203], [46.48304,12.11265], [46.48456,12.11330], [46.48454,12.11475],
+  [46.48481,12.11557], [46.48672,12.11536], [46.48817,12.11600]
+];
+
+// Simplified from OSM's Alta Via 1 and signed trail relations.
 const trailStages = [
   {
     color: '#255842',
-    stops: ['braies', 'forno', 'biella', 'sennes'],
+    stops: ['braies', 'forno', 'biella', 'sennes', 'fodara'],
     line: [
       [46.69972,12.08523], [46.69697,12.08321], [46.69449,12.08340], [46.69114,12.08048],
       [46.68918,12.08160], [46.68914,12.08521], [46.68791,12.08520], [46.68523,12.08693],
@@ -107,15 +120,18 @@ const trailStages = [
       [46.66760,12.08320], [46.66575,12.08456], [46.66633,12.08122], [46.66620,12.07636],
       [46.66408,12.07184], [46.66285,12.07130], [46.66201,12.06758], [46.65997,12.06385],
       [46.65920,12.06068], [46.65774,12.05806], [46.65550,12.05825], [46.65405,12.05995],
-      [46.65355,12.05959]
+      [46.65355,12.05959], [46.65251,12.05957], [46.65178,12.06068], [46.65024,12.06205],
+      [46.64760,12.05979], [46.64671,12.06026], [46.64397,12.06045], [46.64241,12.06132],
+      [46.64196,12.06085], [46.64041,12.06072], [46.63954,12.05932], [46.63876,12.05992],
+      [46.63828,12.05973], [46.63784,12.05999], [46.63741,12.05967], [46.63622,12.06010],
+      [46.63588,12.06078]
     ]
   },
   {
     color: '#245e86',
-    stops: ['sennes', 'fodara', 'pederu', 'fanes'],
+    stops: ['fodara', 'pederu', 'fanes'],
     line: [
-      [46.65355,12.05959], [46.65251,12.05957], [46.65024,12.06205], [46.64760,12.05979],
-      [46.64241,12.06132], [46.64041,12.06072], [46.63954,12.05932], [46.63622,12.06010],
+      [46.63588,12.06078], [46.63622,12.06010],
       [46.63575,12.05874], [46.63625,12.05815], [46.63599,12.05550], [46.63870,12.05138],
       [46.63813,12.04784], [46.63888,12.04410], [46.63734,12.04471], [46.63765,12.04388],
       [46.63720,12.04364], [46.63767,12.04343], [46.63730,12.04316], [46.63782,12.04305],
@@ -129,7 +145,7 @@ const trailStages = [
   },
   {
     color: '#974813',
-    stops: ['fanes', 'limo', 'forcella', 'lagolagazuoi', 'lagazuoi'],
+    stops: ['fanes', 'limo', 'forcella', 'lagolagazuoi', 'passlagazuoi', 'travenanzes', 'bos', 'dibona'],
     line: [
       [46.61204,12.01421], [46.61117,12.01681], [46.61003,12.01506], [46.60936,12.01531],
       [46.60720,12.01724], [46.60720,12.01816], [46.60596,12.01980], [46.60362,12.02026],
@@ -140,44 +156,56 @@ const trailStages = [
       [46.55851,12.00652], [46.55660,12.00627], [46.55331,12.00420], [46.55196,12.00425],
       [46.54892,12.00680], [46.54790,12.00604], [46.54310,12.00840], [46.54119,12.00834],
       [46.53944,12.01093], [46.53589,12.01303], [46.53515,12.01140], [46.53363,12.01019],
-      [46.53139,12.01060], [46.53050,12.01310], [46.53008,12.01198], [46.52883,12.01147],
-      [46.52853,12.01040], [46.52778,12.01054], [46.52783,12.00859], [46.52785,12.00796]
+      [46.53139,12.01060], [46.53050,12.01310], [46.53136,12.01815], [46.53090,12.01996],
+      [46.53436,12.02840], [46.53445,12.03160], [46.53386,12.03505], [46.53327,12.03613],
+      [46.53271,12.03625], [46.53240,12.03691], [46.53145,12.03732], [46.53166,12.03773],
+      [46.53137,12.03900], [46.53107,12.03923], [46.53069,12.04192], [46.53086,12.04318],
+      [46.53065,12.04338], [46.53144,12.04585], [46.53120,12.04738], [46.53198,12.04897],
+      [46.53237,12.05197], [46.53274,12.05243], [46.53360,12.05552], [46.53435,12.05652],
+      [46.53457,12.05736], [46.53583,12.05872], [46.53666,12.06060], [46.53725,12.06092],
+      [46.53784,12.06221], [46.53931,12.06367], [46.53811,12.06587], [46.53806,12.06519],
+      [46.53705,12.06683], [46.53703,12.06610], [46.53579,12.06805], [46.53568,12.06722],
+      [46.53521,12.06785], [46.53499,12.06607], [46.53404,12.06714], [46.53386,12.06589],
+      [46.53277,12.06770], [46.53329,12.06828], [46.53286,12.06889], [46.53321,12.06915],
+      [46.53353,12.07030], [46.53291,12.07071], [46.53258,12.07020]
     ]
   },
   {
     color: '#645075',
-    stops: ['lagazuoi', 'travenanzes', 'bos', 'dibona', 'ranona', 'torri', 'averau'],
+    stops: ['dibona', 'vervei', 'pezie', 'croda', 'malga'],
     line: [
-      [46.52785,12.00796], [46.52778,12.01054], [46.52853,12.01040], [46.52883,12.01147],
-      [46.53008,12.01198], [46.53050,12.01310], [46.53136,12.01815], [46.53090,12.01996],
-      [46.53436,12.02840], [46.53445,12.03160], [46.53356,12.03547], [46.53145,12.03732],
-      [46.53065,12.04338], [46.53144,12.04585], [46.53120,12.04738], [46.53360,12.05552],
-      [46.53666,12.06060], [46.53931,12.06367], [46.53811,12.06587], [46.53806,12.06519],
-      [46.53579,12.06805], [46.53568,12.06722], [46.53521,12.06785], [46.53493,12.06601],
-      [46.53400,12.06712], [46.53404,12.06522], [46.53418,12.06414], [46.53323,12.06245],
-      [46.53102,12.06038], [46.53122,12.05791], [46.52822,12.05311], [46.52805,12.05156],
-      [46.52834,12.04921], [46.52900,12.04824], [46.52880,12.04588], [46.52922,12.04467],
-      [46.52817,12.04273], [46.52857,12.03916], [46.52725,12.04059], [46.52788,12.03944],
-      [46.52762,12.03850], [46.52439,12.03698], [46.52185,12.03046], [46.51914,12.02752],
-      [46.51758,12.02889], [46.51610,12.02888], [46.51583,12.03188], [46.51391,12.03676],
-      [46.51164,12.03657], [46.51016,12.03756], [46.50779,12.03762], [46.50655,12.03932],
-      [46.50574,12.04206], [46.50605,12.04504], [46.50712,12.04643], [46.50807,12.04659],
-      [46.50712,12.04643], [46.50605,12.04504], [46.50581,12.04248], [46.50462,12.04315],
-      [46.50313,12.04291], [46.49970,12.04113], [46.49960,12.04033]
+      [46.53258,12.07020], [46.53187,12.06974], [46.53072,12.06970], [46.53169,12.07126],
+      [46.53176,12.07287], [46.53157,12.07343], [46.53115,12.07306], [46.53094,12.07338],
+      [46.53097,12.07424], [46.53142,12.07433], [46.53113,12.07633], [46.53132,12.07810],
+      [46.53075,12.07981], [46.52816,12.08146], [46.52849,12.08345], [46.52811,12.08331],
+      [46.52754,12.08446], [46.52787,12.08508], [46.52778,12.08567], [46.52692,12.08702],
+      [46.52602,12.08746], [46.52491,12.08857], [46.52400,12.09078], [46.52345,12.09115],
+      [46.52336,12.09064], [46.52301,12.09135], [46.52296,12.09297], [46.52341,12.09353],
+      [46.52366,12.09544], [46.52143,12.09400], [46.52054,12.09538], [46.52047,12.09374],
+      [46.52027,12.09346], [46.51988,12.09400], [46.52020,12.09542], [46.52048,12.09572],
+      [46.52125,12.09543], [46.52101,12.09653], [46.52136,12.09663], [46.52079,12.09719],
+      [46.52007,12.09655], [46.52009,12.09719], [46.51971,12.09650], [46.51966,12.09843],
+      [46.51909,12.09798], [46.51882,12.09602], [46.51844,12.09671], [46.51831,12.09589],
+      [46.51792,12.09681], [46.51800,12.09744], [46.51760,12.09691], [46.51748,12.09626],
+      [46.51780,12.09500], [46.51738,12.09367], [46.51736,12.09437], [46.51657,12.09561],
+      [46.51634,12.09713], [46.51556,12.09644], [46.51537,12.09570], [46.51488,12.09524],
+      [46.51418,12.09561], [46.51353,12.09502], [46.51143,12.09480], [46.51061,12.09565],
+      [46.50916,12.09525], [46.50878,12.09635], [46.50695,12.09575], [46.50559,12.09623],
+      [46.50457,12.09563], [46.50389,12.09562], [46.50236,12.09428], [46.50020,12.09562],
+      [46.49928,12.09522], [46.49861,12.09585], [46.49853,12.09657], [46.49952,12.09804],
+      [46.49961,12.09947], [46.50044,12.09961], [46.49861,12.10143], [46.49470,12.10309],
+      [46.49324,12.10441], [46.49003,12.10429], [46.48838,12.10550],
+      ...federaSpur
     ]
   },
   {
     color: '#9b3c4d',
-    stops: ['averau', 'giau', 'mondeval', 'ambrizzola', 'fiume', 'staulanza'],
+    stops: ['malga', 'croda', 'ambrizzola', 'fiume', 'staulanza'],
     line: [
-      [46.49960,12.04033], [46.49895,12.03948], [46.49909,12.04032], [46.49855,12.04069],
-      [46.49788,12.03819], [46.49814,12.03606], [46.49713,12.03625], [46.49612,12.04158],
-      [46.49432,12.04325], [46.49190,12.04417], [46.49104,12.04673], [46.48933,12.04745],
-      [46.48919,12.05003], [46.48508,12.05337], [46.48252,12.05377], [46.48039,12.05714],
-      [46.47992,12.05946], [46.47715,12.06146], [46.47461,12.06448], [46.47414,12.06583],
-      [46.47435,12.06759], [46.47623,12.07148], [46.47546,12.07225], [46.47523,12.07366],
-      [46.47302,12.07468], [46.47033,12.08313], [46.46992,12.08854], [46.46892,12.09291],
-      [46.46957,12.10139], [46.46881,12.10769], [46.46762,12.10977], [46.46445,12.11128],
+      ...federaSpur.slice().reverse(),
+      [46.48639,12.10504], [46.48290,12.10495], [46.48199,12.10421], [46.48050,12.10524],
+      [46.47868,12.10450], [46.47741,12.10512], [46.47597,12.10503], [46.47505,12.10431],
+      [46.47194,12.10530], [46.46881,12.10769], [46.46762,12.10977], [46.46445,12.11128],
       [46.46324,12.11103], [46.46149,12.11243], [46.45980,12.11768], [46.45630,12.12038],
       [46.45517,12.12258], [46.45329,12.12280], [46.45290,12.12363], [46.45213,12.12331],
       [46.45116,12.12614], [46.44966,12.12702], [46.44808,12.12675], [46.44672,12.12770],
@@ -316,9 +344,11 @@ function initTrailMap(L) {
     const controls = new Map();
     function select(hut, userAction = true) {
       currentHut = hut.key;
-      for (const [key, { icon, button }] of controls) {
-        icon.setAttribute('aria-pressed', String(key === currentHut));
-        button.setAttribute('aria-pressed', String(key === currentHut));
+      for (const [key, { marker, icon, button }] of controls) {
+        const active = key === currentHut;
+        marker.setZIndexOffset(active ? 250 : 0);
+        icon.setAttribute('aria-pressed', String(active));
+        button.setAttribute('aria-pressed', String(active));
       }
       // Reuse the guide's credited figures rather than keeping a second photo catalog.
       const source = `img[src="photos/${hut.photo || hut.key}.webp"]`;
@@ -326,7 +356,7 @@ function initTrailMap(L) {
         document.getElementById('extra-hut-photos').content.querySelector(source);
       const note = document.createElement('p');
       const lead = document.createElement('strong');
-      lead.textContent = `${hut === choices[0] ? 'Original' : 'Alternative'}: ${hut.appeal}. `;
+      lead.textContent = `${hut === choices[0] ? 'Planned stop' : 'Alternative'}: ${hut.appeal}. `;
       note.append(lead, hut.stay);
       hutDetail.replaceChildren(image.closest('figure').cloneNode(true), note);
       hutLink.href = hut.url;
@@ -344,7 +374,7 @@ function initTrailMap(L) {
       const label = document.createElement('span');
       label.className = 'hut-label';
       label.textContent = name;
-      const above = stop.point[0] === bounds.getNorth();
+      const above = i === 0 || stop.point[0] === bounds.getNorth();
       const marker = L.marker(stop.point, {
         icon: L.divIcon({
           className: above ? 'map-hut-pin label-above' : 'map-hut-pin',
@@ -356,7 +386,7 @@ function initTrailMap(L) {
       const icon = marker.getElement();
       icon.append(label);
       icon.style.setProperty('--stage', color);
-      icon.setAttribute('aria-label', `${name}, ${i ? 'alternative' : 'original'} for Night ${night}`);
+      icon.setAttribute('aria-label', `${name}, ${i ? 'alternative' : 'planned stop'} for Night ${night}`);
       marker.on('click', () => select(hut));
       icon.addEventListener('keydown', event => {
         if (event.key === 'Enter' || event.key === ' ' || event.code === 'Space') {
@@ -368,12 +398,12 @@ function initTrailMap(L) {
       const index = symbol.cloneNode(true);
       index.classList.replace('map-pin', 'map-stop-index');
       index.setAttribute('aria-hidden', 'true');
-      const note = `${i ? 'Alternative' : 'Original'} \u00b7 ${hut.appeal}`;
+      const note = `${i ? 'Alternative' : 'Planned stop'} \u00b7 ${hut.appeal}`;
       const button = addStopRow(index, name, note, color, () => {
         select(hut);
         map.panInside(stop.point, { padding: [60, 55], animate: false });
       });
-      controls.set(hut.key, { icon, button, name });
+      controls.set(hut.key, { marker, icon, button, name });
     }
     select(choices.find(hut => hut.key === selected), false);
   }

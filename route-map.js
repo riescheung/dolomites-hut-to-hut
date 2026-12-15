@@ -1,31 +1,31 @@
 'use strict';
 
 const trailStops = {
-  braies: { name: 'Lago di Braies', note: 'Trailhead at the north shore', point: [46.69972, 12.08523] },
-  forno: { name: 'Forcella Sora Forno', note: 'First high pass', point: [46.66760, 12.08320] },
-  biella: { name: 'Rifugio Biella', note: 'Lunch stop below Croda del Becco', point: [46.66570, 12.08454] },
-  sennes: { name: 'Rifugio Sennes', note: 'Plateau stop on the way to Fodara', point: [46.65353, 12.05950] },
-  fodara: { name: 'Fodara Vedla', note: 'Night 1 in the alpine hamlet', point: [46.63564, 12.06096] },
-  pederu: { name: 'Peder\u00fc', note: 'Lunch or water stop on the valley floor', point: [46.63891, 12.04169] },
-  fanes: { name: 'Rifugio Fanes', note: 'Night 2', point: [46.61227, 12.01403] },
-  lavarella: { name: 'Rifugio Lavarella', point: [46.61123, 12.00699] },
-  limo: { name: 'Passo di Limo', note: 'Pass above Rifugio Fanes', point: [46.60936, 12.01531] },
-  forcella: { name: 'Forcella del Lago', note: 'Steep descent on trail 20B', point: [46.55660, 12.00627] },
-  lagolagazuoi: { name: 'Lago di Lagazuoi', note: 'Lake below the pass', point: [46.55166, 12.00491] },
-  lagazuoi: { name: 'Rifugio Lagazuoi', point: [46.52785, 12.00796] },
-  passlagazuoi: { name: 'Forcella Lagazuoi', note: 'Turn east below the summit hut', point: [46.53050, 12.01310] },
-  travenanzes: { name: 'Forcella Travenanzes', note: 'Falzarego exit branches off here', point: [46.53091, 12.01997] },
-  bos: { name: 'Col dei Bos', note: 'Traverse below Tofana di Rozes', point: [46.53356, 12.03547] },
-  dibona: { name: 'Rifugio Dibona', note: 'Night 3 below the Tofana cliffs', point: [46.53240, 12.06991] },
-  vervei: { name: 'Vervei', note: 'Cross the SR48 road with care', point: [46.52027, 12.09346] },
-  pezie: { name: 'Pezi\u00e8 de Par\u00f9 bridge', note: 'Trail 434 starts the climb to Lake Federa', point: [46.51634, 12.09713] },
-  croda: { name: 'Rifugio Croda da Lago', note: 'Lunch stop by Lake Federa, above the lodge', point: [46.48652, 12.10574] },
-  malga: { name: 'Malga Federa', note: 'Night 4 about 1 mi below Lake Federa', point: [46.48814, 12.11577] },
-  torri: { name: 'Rifugio Scoiattoli', point: [46.50809, 12.04661] },
-  averau: { name: 'Rifugio Averau', point: [46.49958, 12.04044] },
-  ambrizzola: { name: 'Forcella Ambrizzola', note: 'Turn south toward Monte Pelmo', point: [46.46881, 12.10769] },
-  fiume: { name: 'Citt\u00e0 di Fiume', note: 'Optional fifth hut night on the six-day plan', point: [46.43696, 12.12248] },
-  staulanza: { name: 'Passo Staulanza', note: 'Finish and prearranged pickup at the rifugio', point: [46.42106, 12.10433] }
+  braies: { name: 'Lago di Braies', english: 'Lake Braies', note: 'Trailhead at the north shore. Also signed Pragser Wildsee.', point: [46.69972, 12.08523] },
+  forno: { name: 'Forcella Sora Forno', english: 'Sora Forno Pass', note: 'First high pass', point: [46.66760, 12.08320] },
+  biella: { name: 'Rifugio Biella', english: 'Biella Mountain Hut', note: 'Lunch stop below Croda del Becco (Seekofel)', point: [46.66570, 12.08454] },
+  sennes: { name: 'Rifugio Sennes', english: 'Sennes Mountain Hut', note: 'Plateau stop on the way to Fodara', point: [46.65353, 12.05950] },
+  fodara: { name: 'Rifugio Fodara Vedla', english: 'Fodara Vedla Mountain Hut', note: 'Night 1 in the alpine hamlet', point: [46.63564, 12.06096] },
+  pederu: { name: 'Rifugio Peder\u00fc', english: 'Peder\u00fc Mountain Hut', note: 'Lunch or water stop on the valley floor', point: [46.63891, 12.04169] },
+  fanes: { name: 'Rifugio Fanes', english: 'Fanes Hut', note: 'Night 2', point: [46.61227, 12.01403] },
+  lavarella: { name: 'Rifugio Lavarella', english: 'Lavarella Mountain Hut', point: [46.61123, 12.00699] },
+  limo: { name: 'Passo di Limo', english: 'Limo Pass', note: 'Just before Lago di Limo (Lake Limo)', point: [46.60936, 12.01531] },
+  forcella: { name: 'Forcella del Lago', english: 'Lake Pass', note: 'Steep descent on trail 20B', point: [46.55660, 12.00627] },
+  lagolagazuoi: { name: 'Lago di Lagazuoi', english: 'Lake Lagazuoi', note: 'Lake below the pass', point: [46.55166, 12.00491] },
+  lagazuoi: { name: 'Rifugio Lagazuoi', english: 'Lagazuoi Mountain Hut', point: [46.52785, 12.00796] },
+  passlagazuoi: { name: 'Forcella Lagazuoi', english: 'Lagazuoi Saddle', note: 'Turn east below the summit hut', point: [46.53050, 12.01310] },
+  travenanzes: { name: 'Forcella Travenanzes', english: 'Travenanzes Saddle', note: 'Exit toward Passo Falzarego (Falzarego Pass)', point: [46.53091, 12.01997] },
+  bos: { name: 'Col dei Bos', english: 'Col dei Bos Saddle', note: 'Traverse below Tofana di Rozes', point: [46.53356, 12.03547] },
+  dibona: { name: 'Rifugio Dibona', english: 'Angelo Dibona Mountain Hut', note: 'Night 3 below the Tofana cliffs', point: [46.53240, 12.06991] },
+  vervei: { name: 'Vervei', english: 'SR48 road crossing', note: 'Cross the road with care', point: [46.52027, 12.09346] },
+  pezie: { name: 'Pezi\u00e8 de Par\u00f9', english: 'Footbridge over Rio Costeana', note: 'Trail 434 starts the climb to Lago Federa (Lake Federa)', point: [46.51634, 12.09713] },
+  croda: { name: 'Rifugio Croda da Lago', english: 'Croda da Lago Mountain Hut', note: 'Lunch stop by Lago Federa (Lake Federa), above the lodge', point: [46.48652, 12.10574] },
+  malga: { name: 'Malga Federa', english: 'Federa Mountain Lodge', note: 'Night 4 about 1 mi below Lago Federa (Lake Federa)', point: [46.48814, 12.11577] },
+  torri: { name: 'Rifugio Scoiattoli', english: 'Scoiattoli Mountain Hut', point: [46.50809, 12.04661] },
+  averau: { name: 'Rifugio Averau', english: 'Averau Mountain Hut', point: [46.49958, 12.04044] },
+  ambrizzola: { name: 'Forcella Ambrizzola', english: 'Ambrizzola Pass', note: 'Turn south toward Monte Pelmo (Mount Pelmo)', point: [46.46881, 12.10769] },
+  fiume: { name: 'Rifugio Citt\u00e0 di Fiume', english: 'Citt\u00e0 di Fiume Mountain Hut', note: 'Optional fifth hut night on the six-day plan', point: [46.43696, 12.12248] },
+  staulanza: { name: 'Passo Staulanza', english: 'Staulanza Pass', note: 'Finish and prearranged pickup at the rifugio', point: [46.42106, 12.10433] }
 };
 
 // First hut in each group is the planned overnight stop. Alternatives are
@@ -249,6 +249,9 @@ function initTrailMap(L) {
   function fitMap() {
     map.invalidateSize({ pan: false });
     map.fitBounds(bounds, { padding: currentHut ? [66, 72] : [35, 30], maxZoom: 14, animate: false });
+    map.eachLayer(layer => {
+      if (layer instanceof L.Popup) layer.update();
+    });
   }
 
   function mapUrl(selection) {
@@ -310,18 +313,30 @@ function initTrailMap(L) {
     }
   }
 
-  function addStopRow(index, name, note, color, onClick) {
+  function stopLabel({ name, english }) {
+    return `${name} (${english})`;
+  }
+
+  function appendStopName(container, { name, english }) {
+    const heading = document.createElement('strong');
+    const alias = document.createElement('small');
+    heading.textContent = name;
+    alias.className = 'place-alias';
+    alias.textContent = english;
+    container.append(heading, alias);
+  }
+
+  function addStopRow(index, stop, note, color, onClick) {
     const row = document.createElement('li');
     const button = document.createElement('button');
     const text = document.createElement('span');
-    const heading = document.createElement('strong');
     const description = document.createElement('small');
     button.type = 'button';
     button.className = 'map-stop';
     button.style.setProperty('--stage', color);
-    heading.textContent = name;
     description.textContent = note;
-    text.append(heading, description);
+    appendStopName(text, stop);
+    text.append(description);
     button.append(index, text);
     button.addEventListener('click', onClick);
     row.append(button);
@@ -354,11 +369,16 @@ function initTrailMap(L) {
       const source = `img[src="photos/${hut.photo || hut.key}.webp"]`;
       const image = document.querySelector(`.day ${source}`) ||
         document.getElementById('extra-hut-photos').content.querySelector(source);
+      const copy = document.createElement('div');
+      const name = document.createElement('p');
+      name.className = 'map-hut-name';
+      name.textContent = stopLabel(trailStops[hut.key]);
       const note = document.createElement('p');
       const lead = document.createElement('strong');
       lead.textContent = `${hut === choices[0] ? 'Planned stop' : 'Alternative'}: ${hut.appeal}. `;
       note.append(lead, hut.stay);
-      hutDetail.replaceChildren(image.closest('figure').cloneNode(true), note);
+      copy.append(name, note);
+      hutDetail.replaceChildren(image.closest('figure').cloneNode(true), copy);
       hutLink.href = hut.url;
       hutLink.textContent = `${controls.get(hut.key).name} booking`;
       if (userAction) remember();
@@ -386,7 +406,7 @@ function initTrailMap(L) {
       const icon = marker.getElement();
       icon.append(label);
       icon.style.setProperty('--stage', color);
-      icon.setAttribute('aria-label', `${name}, ${i ? 'alternative' : 'planned stop'} for Night ${night}`);
+      icon.setAttribute('aria-label', `${stopLabel(stop)}, ${i ? 'alternative' : 'planned stop'} for Night ${night}`);
       marker.on('click', () => select(hut));
       icon.addEventListener('keydown', event => {
         if (event.key === 'Enter' || event.key === ' ' || event.code === 'Space') {
@@ -399,7 +419,7 @@ function initTrailMap(L) {
       index.classList.replace('map-pin', 'map-stop-index');
       index.setAttribute('aria-hidden', 'true');
       const note = `${i ? 'Alternative' : 'Planned stop'} \u00b7 ${hut.appeal}`;
-      const button = addStopRow(index, name, note, color, () => {
+      const button = addStopRow(index, stop, note, color, () => {
         select(hut);
         map.panInside(stop.point, { padding: [60, 55], animate: false });
       });
@@ -430,7 +450,7 @@ function initTrailMap(L) {
       const color = stage?.color ?? trailStages[Math.max(0, i - 1)].color;
       const badge = stage ? String(i + 1) : String(i || 'S');
       const marker = L.marker(stop.point, {
-        title: stop.name,
+        title: stopLabel(stop),
         icon: L.divIcon({
           className: 'map-pin',
           html: badge,
@@ -442,14 +462,13 @@ function initTrailMap(L) {
       }).addTo(markings);
       const icon = marker.getElement();
       icon.style.setProperty('--stage', color);
-      icon.setAttribute('aria-label', stop.name);
+      icon.setAttribute('aria-label', stopLabel(stop));
 
       const popup = document.createElement('div');
-      const name = document.createElement('strong');
-      name.textContent = stop.name;
       const note = document.createElement('small');
       note.textContent = stop.note;
-      popup.append(name, note);
+      appendStopName(popup, stop);
+      popup.append(note);
       const night = nightFor(key);
       if (night) {
         const link = document.createElement('a');
@@ -480,7 +499,7 @@ function initTrailMap(L) {
       const index = document.createElement('span');
       index.className = 'map-stop-index';
       index.textContent = badge;
-      addStopRow(index, stop.name, stop.note, color, () => {
+      addStopRow(index, stop, stop.note, color, () => {
         marker.openPopup();
         if (stacked.matches) {
           map.getContainer().scrollIntoView({ block: 'nearest' });

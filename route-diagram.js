@@ -95,9 +95,9 @@
   }));
 
   const views = {
-    ours: { frame: [76, 0, 572, 662], name: 'Our five-day Dolomites hike', description: 'Lago di Braies to Passo Staulanza via Fodara Vedla, Fanes, Dibona and Malga Federa.' },
+    ours: { frame: [76, 0, 572, 662], name: 'Our five-day Dolomites hike', description: 'Lago di Braies to Passo Staulanza via Fodara Vedla, Fanes, Dibona and Malga Federa. Our Day 4 reaches Lago Federa, the end of his Day 1. From the lake to Staulanza, our Day 5 follows his Day 2.' },
     his: { frame: [76, 348, 572, 580], name: 'His six-day Dolomites hike', description: 'Passo Falzarego to Agordo via Croda da Lago, Staulanza, Coldai, Vazzoler and Carestiato.' },
-    both: { frame: [76, 0, 572, 930], name: 'Both Dolomites routes overlaid', description: 'Our five-day route is solid blue from Lago di Braies to Passo Staulanza. His six-day route is dashed orange from Passo Falzarego to Agordo. The blue-and-orange line from Lago Federa to Passo Staulanza is our Day 5 and his Day 2.' }
+    both: { frame: [76, 0, 572, 930], name: 'Both Dolomites routes overlaid', description: 'Our five-day route is solid blue from Lago di Braies to Passo Staulanza. His six-day route is dashed orange from Passo Falzarego to Agordo. We reach Lago Federa on Day 4, where he ends Day 1. The blue-and-orange line from the lake to Passo Staulanza is our Day 5 and his Day 2.' }
   };
 
   const oursPins = [
@@ -238,20 +238,18 @@
         pin(labels, point, name, sub, dx, dy, 'hut', both ? overlay.his : cream);
       }
       if (!both) pin(labels, at('torri'), 'Cinque Torri', '', -15, 2);
-      pin(labels, [46.48252,12.05367], 'Passo Giau', '', -15, 16, 'hut', both ? overlay.his : cream);
+      pin(labels, [46.48252,12.05367], 'Passo Giau', '', -15, both ? 28 : 16, 'hut', both ? overlay.his : cream);
       pin(labels, [46.40499,12.01557], 'Lago di Alleghe', '', -14, -10, 'lake');
       pin(labels, [46.38013,12.05335], 'Monte Civetta', '10,564 ft', 13, both ? 24 : -10, 'peak');
     }
     pin(labels, [46.419977,12.134728], 'Monte Pelmo', '10,394 ft', 12, -36, 'peak');
-    if (both) pin(labels, sharedTrail[0], 'Lago Federa', '', -16, -13, 'shared', overlay.ours);
-    else if (ours) pin(labels, at('croda'), 'Lago Federa', '', -16, -13, 'lake');
+    if (ours) pin(labels, sharedTrail[0], 'Lago Federa', 'Our Day 4 / his Day 1', -16, -13, both ? 'shared' : 'lake', overlay.ours);
     else pin(labels, sharedTrail[0], 'Croda da Lago', 'Night 1', 16, -3);
     pin(labels, at('staulanza'), 'Passo Staulanza', both ? 'Our finish / his Night 2' : ours ? 'Our finish \u00b7 Sep 28' : 'Night 2', 19, 15, both ? 'shared' : 'end', both ? overlay.ours : cream);
+    if (ours) routeTag(labels, [46.44966,12.12702], 'OUR DAY 5 / HIS DAY 2', overlay.shared, 302, -23, -18);
     if (both) {
-      // Label the three line types beside the actual trail, not just in the key.
       routeTag(labels, at('braies'), 'OUR START', overlay.ours, 154, -24, -28);
       routeTag(labels, falzaregoApproach[0], 'HIS START', overlay.his, 143, -19, 9);
-      routeTag(labels, [46.44966,12.12702], 'SHARED TRAIL', overlay.shared, 193, -23, -18);
       routeTag(labels, at('staulanza'), 'OUR FINISH', overlay.ours, 161, 24, 45);
       routeTag(labels, otherLines.at(-1).at(-1), 'HIS FINISH', overlay.his, 149, -18, -47);
     }
@@ -295,7 +293,7 @@
     document.getElementById('diagram-his-key').textContent = mode === 'both' ? 'His 6 days' : 'His stages';
     document.getElementById('diagram-ours').hidden = mode === 'his';
     document.getElementById('diagram-his').hidden = mode === 'ours';
-    document.getElementById('diagram-overlap').hidden = mode !== 'both';
+    document.getElementById('diagram-overlap').hidden = mode === 'his';
     document.getElementById('diagram-change').textContent = views[mode].name;
     if (!updateLink || location.protocol === 'file:') return;
     const url = new URL(location.href);

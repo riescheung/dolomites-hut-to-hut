@@ -19,13 +19,13 @@ const trailStops = {
   dibona: { name: 'Rifugio Dibona', english: 'Angelo Dibona Mountain Hut', note: 'Night 3 below the Tofana cliffs', point: [46.53240, 12.06991] },
   vervei: { name: 'Vervei', english: 'SR48 road crossing', note: 'Cross the road with care', point: [46.52027, 12.09346] },
   pezie: { name: 'Pezi\u00e8 de Par\u00f9', english: 'Footbridge over Rio Costeana', note: 'Trail 434 starts the climb to Lago Federa (Lake Federa)', point: [46.51634, 12.09713] },
-  croda: { name: 'Rifugio Croda da Lago', english: 'Croda da Lago Mountain Hut', note: 'Lunch stop by Lago Federa (Lake Federa), above the lodge', point: [46.48652, 12.10574] },
+  croda: { name: 'Rifugio Croda da Lago', english: 'Croda da Lago Mountain Hut', note: 'Lago Federa (Lake Federa): our Day 4 stop and his Day 1 finish', point: [46.48652, 12.10574] },
   malga: { name: 'Malga Federa', english: 'Federa Mountain Lodge', note: 'Night 4 about 1 mi below Lago Federa (Lake Federa)', point: [46.48814, 12.11577] },
   torri: { name: 'Rifugio Scoiattoli', english: 'Scoiattoli Mountain Hut', point: [46.50809, 12.04661] },
   averau: { name: 'Rifugio Averau', english: 'Averau Mountain Hut', point: [46.49958, 12.04044] },
   ambrizzola: { name: 'Forcella Ambrizzola', english: 'Ambrizzola Pass', note: 'Turn south toward Monte Pelmo (Mount Pelmo)', point: [46.46881, 12.10769] },
   fiume: { name: 'Rifugio Citt\u00e0 di Fiume', english: 'Citt\u00e0 di Fiume Mountain Hut', note: 'Optional fifth hut night on the six-day plan', point: [46.43696, 12.12248] },
-  staulanza: { name: 'Passo Staulanza', english: 'Staulanza Pass', note: 'Day 5 finish at the rifugio', point: [46.42106, 12.10433] }
+  staulanza: { name: 'Passo Staulanza', english: 'Staulanza Pass', note: 'Our Day 5 finish and his Day 2 overnight stop', point: [46.42106, 12.10433] }
 };
 
 // First hut in each group is the planned overnight stop. Alternatives are
@@ -447,6 +447,7 @@ function initTrailMap(L) {
 
     for (const [i, key] of keys.entries()) {
       const stop = trailStops[key];
+      const stopNote = key === 'croda' && day === 5 ? 'From Lago Federa (Lake Federa), our Day 5 follows his Day 2 to Staulanza' : stop.note;
       const color = stage?.color ?? trailStages[Math.max(0, i - 1)].color;
       const badge = stage ? String(i + 1) : String(i || 'S');
       const marker = L.marker(stop.point, {
@@ -466,7 +467,7 @@ function initTrailMap(L) {
 
       const popup = document.createElement('div');
       const note = document.createElement('small');
-      note.textContent = stop.note;
+      note.textContent = stopNote;
       appendStopName(popup, stop);
       popup.append(note);
       const night = nightFor(key);
@@ -499,7 +500,7 @@ function initTrailMap(L) {
       const index = document.createElement('span');
       index.className = 'map-stop-index';
       index.textContent = badge;
-      addStopRow(index, stop, stop.note, color, () => {
+      addStopRow(index, stop, stopNote, color, () => {
         marker.openPopup();
         if (stacked.matches) {
           map.getContainer().scrollIntoView({ block: 'nearest' });

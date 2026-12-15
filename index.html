@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script defer src="route-map.js?v=6"></script>
-  <link rel="stylesheet" href="route-diagram.css?v=2">
+  <link rel="stylesheet" href="route-diagram.css?v=3">
   <script defer src="route-diagram.js?v=2"></script>
   <style>
     :root {
@@ -473,6 +473,7 @@
     <nav aria-label="Guide sections">
       <a href="#route">Route map</a>
       <a href="#route-diagram">Terrain diagram</a>
+      <a href="#scenery">Scenery photos</a>
       <a href="#days">Day plan</a>
       <a href="#reels">Route videos</a>
       <a href="#logistics">What to book</a>
@@ -572,7 +573,7 @@
 
     <section id="route-diagram" class="route-diagram" aria-labelledby="diagram-title">
       <h2 id="diagram-title">Terrain diagram</h2>
-      <p class="diagram-intro">Our hike ends at Passo Staulanza (Staulanza Pass); his continues to Agordo. Overlay the routes to see where they share the trail.</p>
+      <p class="diagram-intro">Our hike ends at Passo Staulanza (Staulanza Pass); his continues to Agordo. Overlay the routes to see where they share the trail, or <a href="#scenery">compare the views in photos</a>.</p>
       <p id="diagram-fallback">See <a href="#days">our five-day itinerary</a> or <a href="https://claude.ai/artifact/FNtikXHhqPF1HySz86sT8H">his six-day itinerary</a>. The interactive diagram needs JavaScript.</p>
       <div id="diagram-interactive" hidden>
         <div class="diagram-toolbar">
@@ -611,6 +612,89 @@
             </div>
             <p class="diagram-source">The trail lines are approximate and meant for planning, not navigation. <a href="https://claude.ai/artifact/FNtikXHhqPF1HySz86sT8H">See his original itinerary</a>.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenery" class="scenery" aria-labelledby="scenery-title">
+      <h2 id="scenery-title">Scenery side by side</h2>
+      <p class="scenery-intro">Lake Braies and Fanes are on our route; Cinque Torri and the close-up Civetta views are on his. Tap a photo to see it uncropped.</p>
+      <div class="scenery-grid">
+        <figure>
+          <a class="scenery-image" href="photos/braies.webp"><img src="photos/braies.webp" width="1200" height="717" alt="Turquoise water at Lago di Braies below forested slopes and steep gray peaks." loading="lazy" decoding="async"></a>
+          <figcaption>
+            <span class="scenery-stage" data-route="ours">Our Day 1</span>
+            <strong class="scenery-name">Lago di Braies (Lake Braies)</strong>
+            <p>We start on this lakeshore before climbing to the Sennes plateau. His hike starts farther south.</p>
+            <small class="scenery-credit"><a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_7.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="scenery-image" href="photos/cinque-torri.webp"><img src="photos/cinque-torri.webp" width="1200" height="800" alt="The blocky limestone spires of Cinque Torri rising beside the trail." loading="lazy" decoding="async"></a>
+          <figcaption>
+            <span class="scenery-stage" data-route="his">His Day 1</span>
+            <strong class="scenery-name">Cinque Torri (Five Towers)</strong>
+            <p>He walks right past the rock towers. They're in our guide's cover photo, but not on our hiking route.</p>
+            <small class="scenery-credit"><a href="https://commons.wikimedia.org/wiki/File:Cinque_Torri_01.jpg">Clemens Stockner</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="scenery-image" href="photos/limo.webp"><img src="photos/limo.webp" width="720" height="480" alt="Still water at Lago di Limo surrounded by pale rock and open alpine pasture." loading="lazy" decoding="async"></a>
+          <figcaption>
+            <span class="scenery-stage" data-route="ours">Our Day 3</span>
+            <strong class="scenery-name">Lago di Limo (Lake Limo)</strong>
+            <p>We pass this small lake on the open Fanes plateau after leaving the hut.</p>
+            <small class="scenery-credit"><a href="https://commons.wikimedia.org/wiki/File:Lago_di_Limo,_Parco_Naturale_Fanes_-_Sennes_-_Braies_(BZ).jpg">53cri021</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="scenery-image" href="photos/giau.webp"><img src="photos/giau.webp" width="720" height="480" alt="The road across the grassy Passo Giau saddle with jagged peaks behind it." loading="lazy" decoding="async"></a>
+          <figcaption>
+            <span class="scenery-stage" data-route="his">His Day 1</span>
+            <strong class="scenery-name">Passo Giau (Giau Pass)</strong>
+            <p>He gets this wide-open pass after Cinque Torri and Averau. We approach Lake Federa from the other side.</p>
+            <small class="scenery-credit"><a href="https://commons.wikimedia.org/wiki/File:Passo_Giau_SP638.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="scenery-image scenery-basin" href="photos/lagazuoi-lake.webp"><img src="photos/lagazuoi-lake.webp" width="720" height="540" alt="A small lake far below a rocky ravine, with pale cliffs rising beyond." loading="lazy" decoding="async"></a>
+          <figcaption>
+            <span class="scenery-stage" data-route="ours">Our Day 3</span>
+            <strong class="scenery-name">Forcella del Lago (Lake Pass)</strong>
+            <p>Our steep descent drops toward Lago di Lagazuoi (Lake Lagazuoi). Later we traverse below Tofana di Rozes to Dibona.</p>
+            <small class="scenery-credit"><a href="https://commons.wikimedia.org/wiki/File:Lago_di_lagazuoi_-_panoramio.jpg">Maurizio Ceol</a> &middot; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></small>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="scenery-image scenery-basin scenery-coldai" href="photos/coldai.webp"><img src="photos/coldai.webp" width="1000" height="1175" alt="The green water of Lago Coldai at the foot of Civetta's sheer limestone towers." loading="lazy" decoding="async"></a>
+          <figcaption>
+            <span class="scenery-stage" data-route="his">His Days 3&ndash;4</span>
+            <strong class="scenery-name">Lago Coldai (Lake Coldai) &amp; Civetta</strong>
+            <p>He reaches Coldai and walks below Civetta's northwest wall. We finish at Staulanza and see the mountain from there instead.</p>
+            <small class="scenery-credit"><a href="https://commons.wikimedia.org/wiki/File:Lago_Coldai_6.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="scenery-shared">
+        <h3>Views both routes share</h3>
+        <p>Our Day 5 and his Day 2 follow the same trail from Lago Federa over Forcella Ambrizzola (Ambrizzola Pass) and past Monte Pelmo (Mount Pelmo) to Staulanza.</p>
+        <div class="scenery-grid">
+          <figure>
+            <a class="scenery-image" href="photos/croda.webp"><img src="photos/croda.webp" width="720" height="468" alt="Golden larches and the Croda da Lago hut reflected in Lago Federa." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="scenery-name">Lago Federa (Lake Federa)</strong>
+              <p>We pass the lake on Days 4 and 5 and sleep downhill at Malga Federa. He sleeps right by the lake at Rifugio Croda da Lago.</p>
+              <small class="scenery-credit"><a href="https://commons.wikimedia.org/wiki/File:Lago_federa.jpg">Julius Silver</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="scenery-image" href="photos/staulanza.webp"><img src="photos/staulanza.webp" width="720" height="452" alt="Sunlit ridges of Monte Civetta above a dark band of forest, seen from Staulanza." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="scenery-name">Monte Civetta from Passo Staulanza</strong>
+              <p>Both see Civetta from the pass. This is where we finish and where he spends his second night.</p>
+              <small class="scenery-credit"><a href="https://commons.wikimedia.org/wiki/File:Monte_Civetta_from_Passo_Staulanza.jpg">kallerna</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1204,7 +1288,7 @@
   <footer class="wrap">
     <p>Route references: <a href="https://www.prenotarifugi.cai.it/itinerario/alta-via-n-1-dolomiti/">Club Alpino Italiano</a>, <a href="https://openair.tools/itinerary-planners/alta-via-1#trail-guide">Dibona variant</a>, <a href="https://cortinadelicious.it/EN/e55-tema-2-Discovering-Lake-Federa">Lake Federa trail guide</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Check current conditions, dates and maps before departure.</p>
     <p class="photo-credit">Cover: <a href="https://commons.wikimedia.org/wiki/File:Blick_aufs_Tofane-Felsenfenster_in_den_Dolomiten,_Tofana_di_Mezzo_und_Tofana_di_Rozes_-_Cinque_Torri_am_Morgen_-_5torri_illuminate_dal_rifugio_Nuvolau_(cropped).jpg">Madame74, Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &middot; displayed cropped.</p>
-    <p class="photo-credit">Day, activity and meal photos are from Wikimedia Commons, resized and displayed cropped. Each caption links to the original and its license.</p>
+    <p class="photo-credit">Scenery, day, activity and meal photos are from Wikimedia Commons, resized and displayed cropped. Each caption links to the original and its license.</p>
   </footer>
 </body>
 </html>

@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script defer src="route-map.js?v=6"></script>
+  <link rel="stylesheet" href="route-diagram.css">
+  <script defer src="route-diagram.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -470,6 +472,7 @@
     <p>Alta Via 1 &middot; Northern section</p>
     <nav aria-label="Guide sections">
       <a href="#route">Route map</a>
+      <a href="#route-diagram">Terrain diagram</a>
       <a href="#days">Day plan</a>
       <a href="#reels">Route videos</a>
       <a href="#logistics">What to book</a>
@@ -496,7 +499,7 @@
     <section id="route" class="route" aria-labelledby="route-title">
       <div class="route-head">
         <h2 id="route-title">The route</h2>
-        <p class="route-summary">About 38 mi &middot; 5 walking days &middot; 4 hut nights</p>
+        <p class="route-summary">About 38 mi &middot; 5 walking days &middot; 4 hut nights <a class="diagram-jump" href="#route-diagram">Compare both routes</a></p>
       </div>
       <div id="map-picker" class="map-picker" role="group" aria-label="Choose a day to show on the map" hidden>
         <button type="button" data-stage="0" aria-pressed="true">All days</button>
@@ -565,6 +568,51 @@
         <li><a href="#day-5"><small>Day 5 finish</small>Passo Staulanza<small class="place-alias">Staulanza Pass</small></a></li>
       </ol>
       <p class="map-caption" id="map-caption">The colored lines show the September 24&ndash;28 walk, not the <a href="#trailhead-bus">bus to Braies</a> or routes to alternative huts. The walk down to Malga Federa is retraced the next morning. Use this map for planning, not navigation. <a href="https://openair.tools/itinerary-planners/alta-via-1#trail-guide">Alta Via 1 and Dibona variant</a></p>
+    </section>
+
+    <section id="route-diagram" class="route-diagram" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">Terrain diagram</h2>
+      <p class="diagram-intro">Our hike ends at Passo Staulanza (Staulanza Pass); his continues to Agordo. Overlay the routes to see where they share the trail.</p>
+      <p id="diagram-fallback">See <a href="#days">our five-day itinerary</a> or <a href="https://claude.ai/artifact/FNtikXHhqPF1HySz86sT8H">his six-day itinerary</a>. The interactive diagram needs JavaScript.</p>
+      <div id="diagram-interactive" hidden>
+        <div class="diagram-toolbar">
+          <div class="diagram-picker" role="group" aria-label="Routes shown in the terrain diagram">
+            <button type="button" data-diagram="ours" aria-pressed="true" aria-controls="terrain-map diagram-itineraries">Our 5 days</button>
+            <button type="button" data-diagram="his" aria-pressed="false" aria-controls="terrain-map diagram-itineraries">His 6 days</button>
+            <button type="button" data-diagram="both" aria-pressed="false" aria-controls="terrain-map diagram-itineraries">Overlay both</button>
+          </div>
+          <ul class="diagram-legend" aria-label="Line key">
+            <li data-line="ours"><span class="diagram-line diagram-line-ours" aria-hidden="true"></span><span id="diagram-our-key">Our route</span></li>
+            <li data-line="his" hidden><span class="diagram-line diagram-line-his" aria-hidden="true"></span><span id="diagram-his-key">His route</span></li>
+            <li data-line="both" hidden><span class="diagram-line diagram-line-both" aria-hidden="true"></span>Shared trail</li>
+          </ul>
+        </div>
+        <div class="diagram-layout">
+          <figure class="diagram-figure">
+            <svg id="terrain-map" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="terrain-title terrain-description" viewBox="76 0 572 662">
+              <title id="terrain-title">Our five-day Dolomites hike</title>
+              <desc id="terrain-description">The route runs south from Lago di Braies to Passo Staulanza.</desc>
+              <image class="diagram-relief" href="terrain-relief.webp" width="720" height="930" />
+            </svg>
+            <figcaption><a href="https://www.openstreetmap.org/copyright">Map data &copy; OpenStreetMap contributors</a>. Relief produced using <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus WorldDEM-30</a> &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</figcaption>
+          </figure>
+          <div id="diagram-itineraries" class="diagram-itineraries">
+            <p id="diagram-change" class="diagram-visually-hidden" role="status"></p>
+            <p id="diagram-overlap" class="diagram-note" hidden><strong>Same trail, different day.</strong> From Rifugio Croda da Lago by Lago Federa (Lake Federa) to Passo Staulanza, our Day 5 follows his Day 2. We start that day lower down at Malga Federa.</p>
+            <div id="diagram-ours" class="diagram-plan">
+              <h3>Lago di Braies to Staulanza</h3>
+              <p>Sep 24&ndash;28, 2027 &middot; about 38 mi &middot; 4 hut nights</p>
+              <ol aria-label="Our stages in walking order"></ol>
+            </div>
+            <div id="diagram-his" class="diagram-plan" hidden>
+              <h3>Passo Falzarego to Agordo</h3>
+              <p>Sep 20&ndash;25, 2027 &middot; about 36 mi &middot; 5 hut nights</p>
+              <ol aria-label="His stages in walking order"></ol>
+            </div>
+            <p class="diagram-source">The trail lines are approximate and meant for planning, not navigation. <a href="https://claude.ai/artifact/FNtikXHhqPF1HySz86sT8H">See his original itinerary</a>.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="reels" class="trail-video" aria-labelledby="reels-title">
